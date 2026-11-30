@@ -62,12 +62,12 @@ export default function CollaborationPage() {
           <figure className={styles.photo}>
             <img
               src={`${deployment.basePath}/images/games/kazino-mefisa/0019.webp`}
-              alt="Участники «Казино Мефиса» собрались за столом во время игры"
+              alt="Участники «Казино Мефиса» в игровых костюмах"
               width={1440}
               height={960}
             />
             <figcaption className={styles.photoCredit}>
-              За игровым столом «Эдема». «Казино Мефиса»
+              «Казино Мефиса». Игра мастерской группы «Эдем»
             </figcaption>
           </figure>
           <div className={styles.heroCopy}>
