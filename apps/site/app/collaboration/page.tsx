@@ -56,31 +56,39 @@ export default function CollaborationPage() {
 
   return (
     <PageShell
-      eyebrow="ЭДЕМ / СОТРУДНИЧЕСТВО"
       title="Сотрудничество"
-      description="Для мастерских групп, которым интересно знакомиться, рассказывать о своих играх и создавать новые истории вместе."
-    >
-      <div className={styles.hero}>
-        <Heading level={2}>Давайте делать игры вместе</Heading>
-        <figure className={styles.photo}>
-          <img
-            src={`${deployment.basePath}/images/games/kazino-mefisa/0008.webp`}
-            alt="Участники игры «Казино Мефиса» общаются во время сцены"
-            width={1200}
-            height={800}
-          />
-          <figcaption>Игра «Казино Мефиса» мастерской группы «Эдем»</figcaption>
-        </figure>
-        <div className={styles.heroAction}>
-          <Text>
-            Расскажем о вашей команде и её играх на нашем сайте. Размещение для
-            партнёров бесплатное, в том числе для игр, которые вы проводите
-            самостоятельно.
-          </Text>
-          <ButtonLink href="#proposal">Познакомиться</ButtonLink>
+      intro={
+        <div className={styles.hero} data-framed-copy>
+          <figure className={styles.photo}>
+            <img
+              src={`${deployment.basePath}/images/games/kazino-mefisa/0019.webp`}
+              alt="Участники «Казино Мефиса» собрались за столом во время игры"
+              width={1440}
+              height={960}
+            />
+            <figcaption className={styles.photoCredit}>
+              За игровым столом «Эдема». «Казино Мефиса»
+            </figcaption>
+          </figure>
+          <div className={styles.heroCopy}>
+            <Heading level={2}>
+              Расскажем о вашей команде и её играх на нашем сайте
+            </Heading>
+            <Text>
+              <strong>Размещение для партнёров бесплатное</strong>, в том числе
+              для игр, которые вы проводите самостоятельно.
+            </Text>
+            <ButtonLink
+              href="#proposal"
+              size="lg"
+              className={styles.heroButton}
+            >
+              Познакомиться
+            </ButtonLink>
+          </div>
         </div>
-      </div>
-
+      }
+    >
       <section aria-labelledby="opportunities">
         <Heading level={2} id="opportunities" className={layout.sectionHeading}>
           Что получит ваша команда
