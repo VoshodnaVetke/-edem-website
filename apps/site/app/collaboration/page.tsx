@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import {
   Button,
   ButtonLink,
   Card,
+  Frame,
   Grid,
   Heading,
   Text,
@@ -23,6 +24,7 @@ const destinations: Record<Channel, string> = {
 };
 
 export default function CollaborationPage() {
+  const photoClipId = useId();
   const [channel, setChannel] = useState<Channel>("telegram");
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
@@ -58,7 +60,14 @@ export default function CollaborationPage() {
     <PageShell
       title="Сотрудничество"
       intro={
-        <div className={styles.hero} data-framed-copy>
+        <div
+          className={styles.hero}
+          data-framed-copy
+          style={{ clipPath: `url("#${photoClipId}")` }}
+        >
+          <div className={styles.photoMask}>
+            <Frame variant="asym" mediaClipId={photoClipId} />
+          </div>
           <figure className={styles.photo}>
             <img
               src={`${deployment.basePath}/images/games/kazino-mefisa/0019.webp`}
