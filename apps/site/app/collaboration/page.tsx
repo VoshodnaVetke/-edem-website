@@ -213,26 +213,37 @@ export default function CollaborationPage() {
         <Heading level={2} id="terms">
           Условия сотрудничества
         </Heading>
-        <Text>
-          Мы рассчитываем на взаимную поддержку. Просим партнёров{" "}
-          <strong>делиться анонсами «Эдема» в своих соцсетях</strong> и быть
-          открытыми к тому, чтобы{" "}
-          <strong>
-            обмениваться опытом, вместе организовывать и проводить игры
-          </strong>
-          .
-        </Text>
-        <Text>
-          Для каждой совместной игры заранее договариваемся, какие задачи берёт
-          на себя каждая команда.
-        </Text>
+        <Card
+          frame="system"
+          telemetry
+          reveal={false}
+          className={styles.benefit}
+        >
+          <div className={styles.benefitCopy}>
+            <Text>Мы рассчитываем на взаимную поддержку.</Text>
+            <ul className={styles.termsList}>
+              <li>
+                <strong>Делиться анонсами «Эдема»</strong> в своих соцсетях.
+              </li>
+              <li>
+                Быть открытыми к тому, чтобы{" "}
+                <strong>обмениваться опытом</strong>, вместе организовывать и
+                проводить игры.
+              </li>
+            </ul>
+            <Text>
+              Для каждой совместной игры заранее договариваемся, какие задачи
+              берёт на себя каждая команда.
+            </Text>
+          </div>
+        </Card>
       </section>
 
       <section aria-labelledby="steps" className={layout.stack}>
         <Heading level={2} id="steps">
           Как начнём
         </Heading>
-        <ol className={layout.steps}>
+        <ol className={`${layout.steps} ${styles.steps}`}>
           <li>Вы расскажете о команде и о том, что вам интересно.</li>
           <li>Мы обсудим размещение или идею общей игры.</li>
           <li>Согласуем материалы и следующий шаг.</li>
@@ -247,7 +258,9 @@ export default function CollaborationPage() {
         <Heading level={2} id="proposal">
           Познакомимся?
         </Heading>
-        <Text>Пары строк достаточно для начала разговора.</Text>
+        <Text className={styles.proposalIntro}>
+          Пары строк достаточно для начала разговора.
+        </Text>
         <form
           className={styles.form}
           onSubmit={prepareMessage}
