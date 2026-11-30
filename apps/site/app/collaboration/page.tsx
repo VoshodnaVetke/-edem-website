@@ -104,7 +104,12 @@ export default function CollaborationPage() {
           Что даёт партнёрство с «Эдемом»
         </Heading>
         <div className={styles.benefits}>
-          <Card frame="system" reveal={false} className={styles.benefit}>
+          <Card
+            frame="system"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
             <div className={styles.benefitLayout}>
               <Heading level={3}>Своя страница мастерской группы</Heading>
               <figure className={styles.benefitMedia}>
@@ -135,7 +140,12 @@ export default function CollaborationPage() {
               </Text>
             </div>
           </Card>
-          <Card frame="double" reveal={false} className={styles.benefit}>
+          <Card
+            frame="double"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
             <div className={styles.benefitLayout}>
               <Heading level={3}>
                 <strong>Бесплатное продвижение</strong> ваших игр
@@ -156,7 +166,12 @@ export default function CollaborationPage() {
               </Text>
             </div>
           </Card>
-          <Card frame="asym" reveal={false} className={styles.benefit}>
+          <Card
+            frame="asym"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
             <div className={styles.benefitLayout}>
               <Heading level={3}>Совместные игры</Heading>
               <figure className={styles.benefitMedia}>

@@ -90,11 +90,6 @@
 
 .benefit {
   --edem-surface-fill: var(--edem-color-surface-raised);
-  --edem-color-outline-sketch: color-mix(
-    in srgb,
-    var(--edem-color-text-telemetry) 58%,
-    var(--edem-color-surface-raised)
-  );
 }
 
 .benefitLayout {
