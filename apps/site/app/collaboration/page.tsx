@@ -1,16 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import {
-  Button,
-  ButtonLink,
-  Card,
-  Frame,
-  Grid,
-  Heading,
-  Text,
-  TextField,
-} from "@edem/ui";
+import { Button, ButtonLink, Frame, Heading, Text, TextField } from "@edem/ui";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
 import layout from "../../styles/page-layout.module.css";
@@ -100,38 +91,46 @@ export default function CollaborationPage() {
     >
       <section aria-labelledby="opportunities">
         <Heading level={2} id="opportunities" className={layout.sectionHeading}>
-          Что получит ваша команда
+          Что даёт партнёрство с «Эдемом»
         </Heading>
-        <Grid>
-          <Card
-            telemetry
-            frame="double"
-            className="edem-span--half"
-            reveal={false}
-          >
-            <div className={layout.cardBody}>
-              <Heading level={3}>Своя страница и анонсы</Heading>
+        <div className={styles.benefits} data-framed-copy>
+          <div className={styles.benefit}>
+            <Heading level={3}>Своя страница мастерской группы</Heading>
+            <Text>
+              На <strong>сайте «Эдема»</strong> у вашей команды будет отдельная
+              страница с описанием, контактами и играми. Игроки смогут узнать,
+              что вы проводите, и связаться с вами. Ссылкой на страницу можно
+              делиться со своей аудиторией.
+            </Text>
+          </div>
+          <div className={styles.benefit}>
+            <Heading level={3}>
+              <strong>Бесплатное продвижение</strong> ваших игр
+            </Heading>
+            <Text>
+              Размещаем анонсы игр партнёров <strong>на сайте «Эдема»</strong> и
+              бесплатно рассказываем о них <strong>в наших соцсетях</strong>.
+              Это касается и игр, которые ваша мастерская группа проводит
+              самостоятельно.
+            </Text>
+          </div>
+          <div className={styles.benefit}>
+            <Heading level={3}>Совместные игры</Heading>
+            <div className={styles.benefitCopy}>
               <Text>
-                Разместим рассказ о вашей МГ, контакты и игры на сайте «Эдема».
-                Ваши самостоятельные проекты тоже могут появиться у нас.
+                Придумываем и проводим игры вместе, делимся опытом и знакомим
+                игроков наших команд.
+              </Text>
+              <Text>
+                От «Эдема» — опыт создания кабинетных игр,{" "}
+                <strong>помощь в написании сценария и персонажей</strong>,
+                участие опытных мастеров в подготовке. От вашей команды — свои
+                форматы, идеи и подходы. Вместе решаем, во что хотим сыграть и
+                какие задачи возьмёт на себя каждая команда.
               </Text>
             </div>
-          </Card>
-          <Card
-            telemetry
-            frame="asym"
-            className="edem-span--half"
-            reveal={false}
-          >
-            <div className={layout.cardBody}>
-              <Heading level={3}>Совместная игра</Heading>
-              <Text>
-                Объединим идеи и опыт, распределим организационные задачи и
-                расскажем об игре на сайте и в других наших каналах.
-              </Text>
-            </div>
-          </Card>
-        </Grid>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="together" className={layout.stack}>

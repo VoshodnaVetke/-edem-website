@@ -82,6 +82,46 @@
   color: var(--edem-color-background);
 }
 
+.benefits,
+.benefitCopy {
+  display: grid;
+  gap: var(--edem-card-gap);
+}
+
+.benefit {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--edem-color-surface-raised);
+}
+
+.benefit h3,
+.benefit p {
+  margin: 0;
+}
+
+.benefit h3 {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.benefit p {
+  max-inline-size: 58ch;
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+}
+
+.benefit strong {
+  color: var(--edem-color-accent-primary);
+}
+
+@media (width >= 48rem) {
+  .benefit {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+}
+
 @media (width < 48rem) {
   .photo img {
     object-position: 62% 42%;
