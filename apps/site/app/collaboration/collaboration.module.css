@@ -1,0 +1,88 @@
+.hero {
+  display: grid;
+  gap: var(--edem-card-gap);
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.photo figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--edem-color-text-metadata);
+  font-size: var(--edem-type-system-size);
+}
+
+.heroAction {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: var(--edem-card-gap);
+}
+
+.heroAction p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  gap: var(--edem-card-gap);
+  max-width: 44rem;
+}
+
+.channels,
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.channels legend,
+.interests legend {
+  margin-block-end: 0.75rem;
+}
+
+.channels label,
+.interests label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comment {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.comment textarea,
+.draft textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--edem-color-outline-sketch);
+  background: var(--edem-color-surface);
+  color: var(--edem-color-text-primary);
+  font: inherit;
+}
+
+.draft {
+  display: grid;
+  gap: var(--edem-card-gap);
+  max-width: 44rem;
+}
+
+.draftActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--edem-card-gap);
+}

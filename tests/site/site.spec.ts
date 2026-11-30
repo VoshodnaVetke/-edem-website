@@ -1633,7 +1633,9 @@ test("public pages and their internal links resolve @published", async ({
   await page.goto(exportedPath("/order"));
   await expect(page.locator("form")).toHaveCount(0);
   await page.goto(exportedPath("/collaboration"));
-  await expect(page.locator("form")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Подготовить сообщение" }),
+  ).toBeVisible();
 });
 
 test("the world overview introduces six encyclopedia sections", async ({
@@ -2305,4 +2307,32 @@ test("removed and unavailable routes return 404", async ({ request }) => {
     const response = await request.get(exportedPath(path));
     expect(response.status(), path).toBe(404);
   }
+});
+
+test("collaboration form prepares a message for the selected contact channel", async ({
+  page,
+}) => {
+  await page.goto(exportedPath("/collaboration"));
+  await page
+    .getByRole("textbox", { name: "Ваше имя или название МГ" })
+    .fill("Мастерская Север");
+  await page.getByRole("radio", { name: "ВК" }).check();
+  await page
+    .getByRole("textbox", { name: "Ваша страница ВК" })
+    .fill("https://vk.ru/sever");
+  await page
+    .getByRole("checkbox", { name: "Разместить команду или игру" })
+    .check();
+  await page.getByRole("button", { name: "Подготовить сообщение" }).click();
+
+  const message = page.getByRole("textbox", {
+    name: "Подготовленное сообщение",
+  });
+  await expect(message).toHaveValue(/Мастерская Север/);
+  await expect(message).toHaveValue(/Ответить в ВК: https:\/\/vk.ru\/sever/);
+  await expect(message).toHaveValue(/Разместить команду или игру/);
+  await expect(page.getByRole("link", { name: "Открыть ВК" })).toHaveAttribute(
+    "href",
+    "https://vk.ru/alyapyatnitskaya",
+  );
 });
