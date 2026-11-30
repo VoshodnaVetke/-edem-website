@@ -291,7 +291,9 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
     await page.goto(exportedPath(route));
     const cards = page.locator("main .edem-card");
     await expect(cards.locator(".edem-card-telemetry")).toHaveCount(
-      route === "/world" ? 0 : await cards.count(),
+      route === "/world" || route === "/collaboration"
+        ? 0
+        : await cards.count(),
     );
     await expect(page.locator("main .edem-vector-divider")).toHaveCount(0);
     const footerDivider = page.locator("footer .edem-vector-divider");
