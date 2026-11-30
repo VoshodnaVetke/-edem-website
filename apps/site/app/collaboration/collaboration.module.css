@@ -89,11 +89,18 @@
 }
 
 .benefit {
+  --edem-surface-fill: var(--edem-color-surface-raised);
+  --edem-color-outline-sketch: color-mix(
+    in srgb,
+    var(--edem-color-text-telemetry) 58%,
+    var(--edem-color-surface-raised)
+  );
+}
+
+.benefitLayout {
   display: grid;
   align-items: start;
-  gap: clamp(0.75rem, 3vw, 2.5rem);
-  padding: clamp(1.25rem, 4vw, 3rem);
-  background: var(--edem-color-surface-raised);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .benefit h3,
@@ -116,9 +123,68 @@
   color: var(--edem-color-accent-primary);
 }
 
+.benefitMedia {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.benefitMedia > :is(img, .teamVisual) {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  clip-path: polygon(0 11%, 7% 0, 100% 0, 100% 87%, 92% 100%, 0 100%);
+}
+
+.benefitMedia > img {
+  object-fit: cover;
+}
+
+.benefitMedia figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--edem-color-text-metadata);
+  font-size: var(--edem-type-system-size);
+}
+
+.teamVisual {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.teamVisual img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.teamVisual img:first-child {
+  grid-row: span 2;
+}
+
 @media (width >= 48rem) {
-  .benefit {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  .benefitLayout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    grid-template-areas:
+      "title media"
+      "copy media";
+    grid-template-rows: auto 1fr;
+  }
+
+  .benefitLayout h3 {
+    grid-area: title;
+  }
+
+  .benefitLayout > :is(p, .benefitCopy) {
+    grid-area: copy;
+  }
+
+  .benefitMedia {
+    grid-area: media;
+    align-self: center;
+  }
+
+  .benefit[data-frame="double"] .benefitMedia {
+    padding-block-start: 1.25rem;
   }
 }
 
