@@ -115,7 +115,7 @@ export default function CollaborationPage() {
               <figure className={styles.benefitMedia}>
                 <div className={styles.teamVisual}>
                   <img
-                    src={`${gameImages}/kazino-mefisa/0136-thumb.webp`}
+                    src={`${gameImages}/kazino-mefisa/0001.webp`}
                     alt="Восход"
                     loading="lazy"
                   />
@@ -125,12 +125,11 @@ export default function CollaborationPage() {
                     loading="lazy"
                   />
                   <img
-                    src={`${gameImages}/teni-vostochnogo-goroda.webp`}
-                    alt="Обложка игры «Тени Восточного города»"
+                    src={`${gameImages}/kazn-ognya-vechnogo/0587-thumb.webp`}
+                    alt="Лина"
                     loading="lazy"
                   />
                 </div>
-                <figcaption>Мастера и игры «Эдема»</figcaption>
               </figure>
               <Text>
                 На сайте «Эдема» у вашей команды будет{" "}
@@ -158,12 +157,22 @@ export default function CollaborationPage() {
                 />
                 <figcaption>Обложка игры «Казнь Огня Вечного»</figcaption>
               </figure>
-              <Text>
-                Размещаем анонсы игр партнёров <strong>на сайте «Эдема»</strong>{" "}
-                и бесплатно рассказываем о них <strong>в наших соцсетях</strong>
-                . Это касается и игр, которые ваша мастерская группа проводит
-                самостоятельно.
-              </Text>
+              <div className={styles.benefitCopy}>
+                <Text>
+                  Размещаем анонсы игр партнёров{" "}
+                  <strong>на сайте «Эдема»</strong> и бесплатно рассказываем о
+                  них <strong>в наших соцсетях</strong>. Это касается и игр,
+                  которые ваша мастерская группа проводит самостоятельно.
+                </Text>
+                <nav aria-label="Соцсети «Эдема»" className={layout.actions}>
+                  <ButtonLink href="https://t.me/grand_eden" size="sm">
+                    Telegram
+                  </ButtonLink>
+                  <ButtonLink href="https://vk.ru/grandeden" size="sm">
+                    ВК
+                  </ButtonLink>
+                </nav>
+              </div>
             </div>
           </Card>
           <Card

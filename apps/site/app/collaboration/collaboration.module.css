@@ -92,6 +92,25 @@
   --edem-surface-fill: var(--edem-color-surface-raised);
 }
 
+.benefits .benefit :global(.edem-card-content__inner) {
+  padding-block: clamp(3.5rem, 5cqi, 4.5rem);
+  padding-inline: clamp(2.25rem, 5.25cqi, 4.5rem);
+}
+
+.benefit :global(.edem-card-telemetry) {
+  margin-block-end: 1.25rem;
+}
+
+.benefit
+  :is(
+    :global(.edem-card-glitch),
+    :global(.edem-frame__glitch),
+    :global(.edem-frame__detail2),
+    :global(.edem-card-effects__scan)
+  ) {
+  display: none;
+}
+
 .benefitLayout {
   display: grid;
   align-items: start;
