@@ -1,7 +1,15 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { Button, ButtonLink, Frame, Heading, Text, TextField } from "@edem/ui";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  Frame,
+  Heading,
+  Text,
+  TextField,
+} from "@edem/ui";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
 import layout from "../../styles/page-layout.module.css";
@@ -13,6 +21,8 @@ const destinations: Record<Channel, string> = {
   telegram: "https://t.me/VoshodnaVetke",
   vk: "https://vk.ru/alyapyatnitskaya",
 };
+
+const gameImages = `${deployment.basePath}/images/games`;
 
 export default function CollaborationPage() {
   const photoClipId = useId();
@@ -93,43 +103,100 @@ export default function CollaborationPage() {
         <Heading level={2} id="opportunities" className={layout.sectionHeading}>
           Что даёт партнёрство с «Эдемом»
         </Heading>
-        <div className={styles.benefits} data-framed-copy>
-          <div className={styles.benefit}>
-            <Heading level={3}>Своя страница мастерской группы</Heading>
-            <Text>
-              На <strong>сайте «Эдема»</strong> у вашей команды будет отдельная
-              страница с описанием, контактами и играми. Игроки смогут узнать,
-              что вы проводите, и связаться с вами. Ссылкой на страницу можно
-              делиться со своей аудиторией.
-            </Text>
-          </div>
-          <div className={styles.benefit}>
-            <Heading level={3}>
-              <strong>Бесплатное продвижение</strong> ваших игр
-            </Heading>
-            <Text>
-              Размещаем анонсы игр партнёров <strong>на сайте «Эдема»</strong> и
-              бесплатно рассказываем о них <strong>в наших соцсетях</strong>.
-              Это касается и игр, которые ваша мастерская группа проводит
-              самостоятельно.
-            </Text>
-          </div>
-          <div className={styles.benefit}>
-            <Heading level={3}>Совместные игры</Heading>
-            <div className={styles.benefitCopy}>
+        <div className={styles.benefits}>
+          <Card
+            frame="system"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
+            <div className={styles.benefitLayout}>
+              <Heading level={3}>Своя страница мастерской группы</Heading>
+              <figure className={styles.benefitMedia}>
+                <div className={styles.teamVisual}>
+                  <img
+                    src={`${gameImages}/kazino-mefisa/0136-thumb.webp`}
+                    alt="Восход"
+                    loading="lazy"
+                  />
+                  <img
+                    src={`${gameImages}/kazino-mefisa/0141-thumb.webp`}
+                    alt="Найт"
+                    loading="lazy"
+                  />
+                  <img
+                    src={`${gameImages}/teni-vostochnogo-goroda.webp`}
+                    alt="Обложка игры «Тени Восточного города»"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Мастера и игры «Эдема»</figcaption>
+              </figure>
               <Text>
-                Придумываем и проводим игры вместе, делимся опытом и знакомим
-                игроков наших команд.
-              </Text>
-              <Text>
-                От «Эдема» — опыт создания кабинетных игр,{" "}
-                <strong>помощь в написании сценария и персонажей</strong>,
-                участие опытных мастеров в подготовке. От вашей команды — свои
-                форматы, идеи и подходы. Вместе решаем, во что хотим сыграть и
-                какие задачи возьмёт на себя каждая команда.
+                На сайте «Эдема» у вашей команды будет{" "}
+                <strong>отдельная страница</strong> с описанием, контактами и
+                играми. Игроки смогут узнать, что вы проводите, и связаться с
+                вами. Ссылкой на страницу можно делиться со своей аудиторией.
               </Text>
             </div>
-          </div>
+          </Card>
+          <Card
+            frame="double"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
+            <div className={styles.benefitLayout}>
+              <Heading level={3}>
+                <strong>Бесплатное продвижение</strong> ваших игр
+              </Heading>
+              <figure className={styles.benefitMedia}>
+                <img
+                  src={`${gameImages}/kazn-ognya-vechnogo.webp`}
+                  alt="Герои игры позируют на фоне красных и синих огней"
+                  loading="lazy"
+                />
+                <figcaption>Обложка игры «Казнь Огня Вечного»</figcaption>
+              </figure>
+              <Text>
+                Размещаем анонсы игр партнёров <strong>на сайте «Эдема»</strong>{" "}
+                и бесплатно рассказываем о них <strong>в наших соцсетях</strong>
+                . Это касается и игр, которые ваша мастерская группа проводит
+                самостоятельно.
+              </Text>
+            </div>
+          </Card>
+          <Card
+            frame="asym"
+            telemetry
+            reveal={false}
+            className={styles.benefit}
+          >
+            <div className={styles.benefitLayout}>
+              <Heading level={3}>Совместные игры</Heading>
+              <figure className={styles.benefitMedia}>
+                <img
+                  src={`${gameImages}/parad-tehnologiy/0007.webp`}
+                  alt="Участники ролевой игры собрались у стола"
+                  loading="lazy"
+                />
+                <figcaption>Кадр с игры «Парад технологий»</figcaption>
+              </figure>
+              <div className={styles.benefitCopy}>
+                <Text>
+                  Придумываем и проводим игры вместе, делимся опытом и знакомим
+                  игроков наших команд.
+                </Text>
+                <Text>
+                  От «Эдема» — опыт создания кабинетных игр,{" "}
+                  <strong>помощь в написании сценария и персонажей</strong>,
+                  участие опытных мастеров в подготовке. От вашей команды — свои
+                  форматы, идеи и подходы. Вместе решаем, во что хотим сыграть и
+                  какие задачи возьмёт на себя каждая команда.
+                </Text>
+              </div>
+            </div>
+          </Card>
         </div>
       </section>
 
