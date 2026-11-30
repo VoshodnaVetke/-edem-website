@@ -1,75 +1,261 @@
 "use client";
 
-import { Card, Grid, Heading, LinkCard, Text } from "@edem/ui";
+import { useState, type FormEvent } from "react";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  Grid,
+  Heading,
+  Text,
+  TextField,
+} from "@edem/ui";
 import { PageShell } from "../../components/layout/PageShell";
-import styles from "../../styles/page-layout.module.css";
+import deployment from "../../config/deployment.json";
+import layout from "../../styles/page-layout.module.css";
+import styles from "./collaboration.module.css";
+
+type Channel = "telegram" | "vk";
+
+const destinations: Record<Channel, string> = {
+  telegram: "https://t.me/VoshodnaVetke",
+  vk: "https://vk.ru/alyapyatnitskaya",
+};
 
 export default function CollaborationPage() {
+  const [channel, setChannel] = useState<Channel>("telegram");
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  function prepareMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const interests = data.getAll("interest").join(", ");
+    const message = [
+      "Здравствуйте! Хочу познакомиться с мастерской группой «Эдем».",
+      `Имя или МГ: ${data.get("name")}`,
+      `Ответить в ${channel === "telegram" ? "Telegram" : "ВК"}: ${data.get("contact")}`,
+      interests && `Интересует: ${interests}`,
+      data.get("link") && `Ссылка: ${data.get("link")}`,
+      data.get("comment") && `О нас и идее: ${data.get("comment")}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    setDraft(message);
+    setCopied(false);
+  }
+
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
     <PageShell
       eyebrow="ЭДЕМ / СОТРУДНИЧЕСТВО"
       title="Сотрудничество"
-      description="Для авторов ролевых игр, мастерских групп и организаторов, которые хотят сделать совместный проект."
+      description="Для мастерских групп, которым интересно знакомиться, рассказывать о своих играх и создавать новые истории вместе."
     >
-      <section aria-labelledby="partnerships">
-        <Heading level={2} id="partnerships" className={styles.sectionHeading}>
-          Варианты сотрудничества
+      <div className={styles.hero}>
+        <Heading level={2}>Давайте делать игры вместе</Heading>
+        <figure className={styles.photo}>
+          <img
+            src={`${deployment.basePath}/images/games/kazino-mefisa/0008.webp`}
+            alt="Участники игры «Казино Мефиса» общаются во время сцены"
+            width={1200}
+            height={800}
+          />
+          <figcaption>Игра «Казино Мефиса» мастерской группы «Эдем»</figcaption>
+        </figure>
+        <div className={styles.heroAction}>
+          <Text>
+            Расскажем о вашей команде и её играх на нашем сайте. Размещение для
+            партнёров бесплатное, в том числе для игр, которые вы проводите
+            самостоятельно.
+          </Text>
+          <ButtonLink href="#proposal">Познакомиться</ButtonLink>
+        </div>
+      </div>
+
+      <section aria-labelledby="opportunities">
+        <Heading level={2} id="opportunities" className={layout.sectionHeading}>
+          Что получит ваша команда
         </Heading>
         <Grid>
-          <LinkCard
+          <Card
             telemetry
-            href="#proposal"
             frame="double"
             className="edem-span--half"
+            reveal={false}
           >
-            <div className={styles.cardBody}>
-              <Heading level={3}>Создавайте игры</Heading>
+            <div className={layout.cardBody}>
+              <Heading level={3}>Своя страница и анонсы</Heading>
               <Text>
-                Если у вас есть идея, сценарий или механика, расскажите, на
-                какой стадии работа и в чём хотите объединить усилия.
+                Разместим рассказ о вашей МГ, контакты и игры на сайте «Эдема».
+                Ваши самостоятельные проекты тоже могут появиться у нас.
               </Text>
-              <Text variant="system">Подготовить предложение об игре</Text>
             </div>
-          </LinkCard>
-          <LinkCard
+          </Card>
+          <Card
             telemetry
-            href="#proposal"
             frame="asym"
             className="edem-span--half"
+            reveal={false}
           >
-            <div className={styles.cardBody}>
-              <Heading level={3}>Совместные проекты</Heading>
+            <div className={layout.cardBody}>
+              <Heading level={3}>Совместная игра</Heading>
               <Text>
-                Для фестивалей, команд и площадок. Если вы ищете партнёров для
-                события, опишите его аудиторию и предполагаемую роль мастерской.
-              </Text>
-              <Text variant="system">
-                Подготовить предложение о партнёрстве
+                Объединим идеи и опыт, распределим организационные задачи и
+                расскажем об игре на сайте и в других наших каналах.
               </Text>
             </div>
-          </LinkCard>
+          </Card>
         </Grid>
       </section>
 
-      <section aria-labelledby="proposal">
-        <Heading level={2} id="proposal" className={styles.sectionHeading}>
-          Обсудим сотрудничество
+      <section aria-labelledby="together" className={layout.stack}>
+        <Heading level={2} id="together">
+          Что можем объединить
         </Heading>
-        <Card telemetry reveal={false}>
-          <div className={styles.cardBody}>
+        <Text>
+          Мы создаём кабинетные ролевые игры и открыты к командам с другими
+          форматами: полигонными играми, ролевыми балами и настольными
+          приключениями. Вы знаете своих игроков и свой формат, мы привносим
+          свой опыт и площадку для анонсов. Начать можно с размещения игры или
+          разговора о совместном проекте.
+        </Text>
+      </section>
+
+      <section aria-labelledby="steps" className={layout.stack}>
+        <Heading level={2} id="steps">
+          Как начнём
+        </Heading>
+        <ol className={layout.steps}>
+          <li>Вы расскажете о команде и о том, что вам интересно.</li>
+          <li>Мы обсудим размещение или идею общей игры.</li>
+          <li>Согласуем материалы и следующий шаг.</li>
+        </ol>
+      </section>
+
+      <section
+        aria-labelledby="proposal"
+        id="proposal"
+        className={layout.stack}
+      >
+        <Heading level={2} id="proposal">
+          Познакомимся?
+        </Heading>
+        <Text>Пары строк достаточно для начала разговора.</Text>
+        <form
+          className={styles.form}
+          onSubmit={prepareMessage}
+          onChange={() => setDraft("")}
+        >
+          <TextField
+            label="Ваше имя или название МГ"
+            name="name"
+            required
+            maxLength={120}
+          />
+          <fieldset className={styles.channels}>
+            <legend>Где вам ответить?</legend>
+            <label>
+              <input
+                type="radio"
+                name="channel"
+                value="telegram"
+                checked={channel === "telegram"}
+                onChange={() => setChannel("telegram")}
+              />{" "}
+              Telegram
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="channel"
+                value="vk"
+                checked={channel === "vk"}
+                onChange={() => setChannel("vk")}
+              />{" "}
+              ВК
+            </label>
+          </fieldset>
+          <TextField
+            label={channel === "telegram" ? "Ваш Telegram" : "Ваша страница ВК"}
+            name="contact"
+            required
+            maxLength={200}
+            placeholder={
+              channel === "telegram"
+                ? "@username или ссылка"
+                : "Ссылка на профиль"
+            }
+          />
+          <fieldset className={styles.interests}>
+            <legend>Что вам интересно?</legend>
+            <label>
+              <input type="checkbox" name="interest" value="Познакомиться" />{" "}
+              Познакомиться
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="interest"
+                value="Разместить команду или игру"
+              />{" "}
+              Разместить команду или игру
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="interest"
+                value="Сделать игру вместе"
+              />{" "}
+              Сделать игру вместе
+            </label>
+          </fieldset>
+          <TextField
+            label="Ссылка на команду или игру"
+            name="link"
+            type="url"
+            placeholder="https://"
+          />
+          <label className={styles.comment}>
+            Что ещё нам стоит знать?
+            <textarea name="comment" rows={4} maxLength={1500} />
+          </label>
+          <Button type="submit">Подготовить сообщение</Button>
+        </form>
+        {draft && (
+          <div className={styles.draft} role="status">
             <Text>
-              В предложении укажите, кто вы и какой результат хотите получить
-              вместе.
+              Сообщение готово. Скопируйте его и отправьте нам в{" "}
+              {channel === "telegram" ? "Telegram" : "ВК"}.
             </Text>
-            <ul className={styles.steps}>
-              <li>Ваше имя или название команды и удобный способ связи.</li>
-              <li>Краткое описание идеи и то, что уже готово.</li>
-              <li>Что вы готовы взять на себя и какая помощь вам нужна.</li>
-              <li>Ориентировочные сроки и площадку, если они известны.</li>
-            </ul>
-            <Text>Отправка предложений с этой страницы пока недоступна.</Text>
+            <textarea
+              aria-label="Подготовленное сообщение"
+              value={draft}
+              readOnly
+              rows={8}
+            />
+            <div className={styles.draftActions}>
+              <Button onClick={copyMessage}>
+                {copied ? "Скопировано" : "Скопировать"}
+              </Button>
+              <ButtonLink
+                href={destinations[channel]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Открыть {channel === "telegram" ? "Telegram" : "ВК"}
+              </ButtonLink>
+            </div>
           </div>
-        </Card>
+        )}
       </section>
     </PageShell>
   );
