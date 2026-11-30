@@ -17,7 +17,6 @@ const publicPages = [
   ["/order", "Заказать игру", "Заказать игру"],
   ["/collaboration", "Сотрудничество", "Сотрудничество"],
   ["/about", "О мастерской группе", "Мастерская группа «Эдем»"],
-  ["/account", "Личный кабинет", "Личный кабинет"],
   ["/", "Главная", "Миры, в которые можно войти."],
 ] as const;
 const articlePath = "/world/neurochip";
@@ -1187,6 +1186,11 @@ test("only implemented pages appear in site navigation", async ({ page }) => {
   await expect(page.locator(`a[href^="${pagesBasePath}/events/"]`)).toHaveCount(
     0,
   );
+  await page.getByRole("button", { name: "Меню" }).click();
+  await expect(page.getByRole("dialog", { name: "Меню" })).toBeVisible();
+  await expect(page.locator(`a[href^="${pagesBasePath}/account"]`)).toHaveCount(
+    0,
+  );
 });
 
 test("removed demonstration routes return 404", async ({ request }) => {
@@ -2287,6 +2291,7 @@ test("public routes remain responsive without horizontal overflow", async ({
 
 test("removed and unavailable routes return 404", async ({ request }) => {
   for (const path of [
+    "/account",
     "/wiki",
     "/team",
     "/contacts",
