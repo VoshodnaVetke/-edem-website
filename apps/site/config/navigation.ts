@@ -5,10 +5,6 @@ import { siteHref } from "./site-href";
 const home: NavigationItem = { label: "Главная", href: siteHref("/") };
 const games: NavigationItem = { label: "Наши игры", href: siteHref("/games") };
 const world: NavigationItem = { label: "Вселенная", href: siteHref("/world") };
-const account: NavigationItem = {
-  label: "Личный кабинет",
-  href: siteHref("/account"),
-};
 const order: NavigationItem = {
   label: "Заказать игру",
   href: siteHref("/order"),
@@ -30,7 +26,6 @@ export const siteNavigation: readonly NavigationItem[] = [
   order,
   about,
   collaboration,
-  account,
 ];
 
 /** Primary desktop navigation from the Figma UX map. */

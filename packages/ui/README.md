@@ -77,7 +77,6 @@ const search = async (
   brand="ЭДЕМ"
   items={[{ label: "Игры", href: "/games" }]}
   bottomItems={[{ label: "Игры", href: "/games" }]}
-  account={{ label: "Кабинет", href: "/account" }}
   currentHref="/games"
   onSearch={search}
 />;
