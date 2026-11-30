@@ -69,7 +69,6 @@
 
 .heroCopy p {
   max-inline-size: 37ch;
-  font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
 .heroCopy strong {
@@ -92,7 +91,7 @@
   --edem-surface-fill: var(--edem-color-surface-raised);
 }
 
-.benefits .benefit :global(.edem-card-content__inner) {
+.benefit:global(.edem-card)[data-frame] :global(.edem-card-content__inner) {
   padding-block: clamp(4rem, 6cqi, 5.25rem);
   padding-inline: clamp(2.625rem, 7cqi, 5.5rem);
 }
@@ -128,9 +127,29 @@
   text-wrap: balance;
 }
 
-.benefit p {
+.benefit p,
+.termsList {
   max-inline-size: 58ch;
+}
+
+.heroCopy p,
+.benefit p,
+.termsList,
+.steps,
+.proposalIntro {
   font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+}
+
+.termsList {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-inline-start: 1.5em;
+  line-height: var(--edem-type-body-leading);
+}
+
+.termsList li::marker {
+  color: var(--edem-color-accent-primary);
 }
 
 .benefit strong {
