@@ -1638,8 +1638,15 @@ test("public pages and their internal links resolve @published", async ({
     page.getByRole("dialog", { name: "Создадим вашу историю" }),
   ).toBeHidden();
   await page.goto(exportedPath("/collaboration"));
+  const proposal = page.getByRole("dialog", {
+    name: "Заявка на сотрудничество",
+  });
+  await expect(proposal).toBeHidden();
+  await page
+    .getByRole("button", { name: "Познакомиться", exact: true })
+    .click();
   await expect(
-    page.getByRole("button", { name: "Отправить", exact: true }),
+    proposal.getByRole("button", { name: "Отправить", exact: true }),
   ).toBeVisible();
 });
 
