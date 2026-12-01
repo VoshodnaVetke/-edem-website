@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { MouseEventHandler } from "react";
 import { Button, ButtonLink, Card, Heading, Text } from "@edem/ui";
 import {
   discounts,
@@ -27,6 +27,24 @@ function List({ items }: { items: readonly string[] }) {
   );
 }
 
+export function OrderButton({
+  onClick,
+}: {
+  onClick: MouseEventHandler<HTMLButtonElement>;
+}) {
+  return (
+    <Button
+      size="lg"
+      className={styles.primary}
+      aria-haspopup="dialog"
+      aria-controls="request"
+      onClick={onClick}
+    >
+      Заказать игру
+    </Button>
+  );
+}
+
 export function Tariffs({
   selected,
   onSelect,
@@ -34,7 +52,7 @@ export function Tariffs({
 }: {
   selected: string;
   onSelect: (id: string) => void;
-  onRequest: (event: MouseEvent<HTMLButtonElement>) => void;
+  onRequest: MouseEventHandler<HTMLButtonElement>;
 }) {
   return (
     <section
@@ -106,14 +124,10 @@ export function Tariffs({
         отдельно. <a href="#expenses-title">Подробнее о доплатах</a>.
       </Text>
       <div className={styles.heroActions}>
-        <ButtonLink href="#calculator">К калькулятору</ButtonLink>
-        <Button
-          aria-haspopup="dialog"
-          aria-controls="request"
-          onClick={onRequest}
-        >
-          Заказать игру
-        </Button>
+        <OrderButton onClick={onRequest} />
+        <ButtonLink size="lg" href="#calculator">
+          К калькулятору
+        </ButtonLink>
       </div>
       <details className={styles.details}>
         <summary>Сравнить тарифы</summary>

@@ -1,9 +1,4 @@
-import {
-  ControlBorder,
-  GameFocusDisplay,
-  TextField,
-  type GameFocus,
-} from "@edem/ui";
+import { ControlBorder, TextField, type GameFocus } from "@edem/ui";
 import { useId, type ReactNode } from "react";
 import deployment from "../../config/deployment.json";
 import { extras, formats, occasions, tiers } from "./order-data";
@@ -110,30 +105,28 @@ export function FocusEditor({
       </label>
       {focus && (
         <div className={styles.focus}>
-          <GameFocusDisplay focus={focus} />
-          <div className={styles.stack}>
-            <p id={hintId}>
-              Всего 10 баллов, до 5 на шкалу. При изменении одной шкалы баллы
-              перераспределяются между остальными.
-            </p>
-            {axes.map(([key, label]) => (
-              <label className={styles.range} key={key}>
-                <span>{label}</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={5}
-                  step={1}
-                  value={focus[key]}
-                  aria-describedby={hintId}
-                  onChange={(event) =>
-                    onChange(rebalance(focus, key, Number(event.target.value)))
-                  }
-                />
-                <output aria-hidden="true">{focus[key]}/5</output>
-              </label>
-            ))}
-          </div>
+          <p id={hintId}>
+            Всего 10 баллов. Двигайте ползунки, остальные значения подстроятся.
+          </p>
+          {axes.map(([key, label]) => (
+            <label className={styles.range} key={key}>
+              <span>{label}</span>
+              <span className={styles.rangeValue} aria-hidden="true">
+                {focus[key]}/5
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={5}
+                step={1}
+                value={focus[key]}
+                aria-describedby={hintId}
+                onChange={(event) =>
+                  onChange(rebalance(focus, key, Number(event.target.value)))
+                }
+              />
+            </label>
+          ))}
         </div>
       )}
     </fieldset>

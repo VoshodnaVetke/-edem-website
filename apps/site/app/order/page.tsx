@@ -41,7 +41,12 @@ import {
   parseParticipants,
   rubles,
 } from "./order-pricing";
-import { PricingNotes, ProcessAndFaq, Tariffs } from "./OrderSections";
+import {
+  OrderButton,
+  PricingNotes,
+  ProcessAndFaq,
+  Tariffs,
+} from "./OrderSections";
 import styles from "./order.module.css";
 
 const frames = ["system", "asym", "double", "system"] as const;
@@ -170,16 +175,10 @@ export default function OrderPage() {
             <li>Стандартный срок подготовки — один месяц</li>
           </ul>
           <div className={`${styles.heroActions} ${styles.heroCtas}`}>
-            <ButtonLink className={styles.primary} size="lg" href="#tariffs">
+            <OrderButton onClick={showForm} />
+            <ButtonLink size="lg" href="#tariffs">
               Рассчитать стоимость
             </ButtonLink>
-            <Button
-              aria-haspopup="dialog"
-              aria-controls="request"
-              onClick={showForm}
-            >
-              Заказать игру
-            </Button>
           </div>
           <figure className={styles.heroPhoto}>
             <img
@@ -232,9 +231,12 @@ export default function OrderPage() {
             </li>
           ))}
         </ul>
-        <ButtonLink href={siteHref("/games")}>
-          Посмотреть примеры наших работ
-        </ButtonLink>
+        <div className={styles.heroActions}>
+          <OrderButton onClick={showForm} />
+          <ButtonLink size="lg" href={siteHref("/games")}>
+            Посмотреть примеры наших работ
+          </ButtonLink>
+        </div>
       </section>
 
       <Tariffs
@@ -401,14 +403,7 @@ export default function OrderPage() {
                   <Text>{nextTier.features.slice(0, 3).join(" ")}</Text>
                 </div>
               )}
-              <Button
-                className={styles.primary}
-                aria-haspopup="dialog"
-                aria-controls="request"
-                onClick={(event) => showForm(event, true)}
-              >
-                Заказать игру
-              </Button>
+              <OrderButton onClick={(event) => showForm(event, true)} />
             </div>
           </Card>
         </div>
@@ -423,15 +418,7 @@ export default function OrderPage() {
           Расскажите о мероприятии. Мы обсудим идею, формат и итоговую
           стоимость.
         </Text>
-        <Button
-          size="lg"
-          className={styles.primary}
-          aria-haspopup="dialog"
-          aria-controls="request"
-          onClick={showForm}
-        >
-          Заказать игру
-        </Button>
+        <OrderButton onClick={showForm} />
       </section>
 
       <dialog

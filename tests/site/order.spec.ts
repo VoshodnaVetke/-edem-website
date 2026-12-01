@@ -56,6 +56,16 @@ test("the order calculator applies eligible discounts and carries choices into t
 
   const dialog = page.getByRole("dialog", { name: "Создадим вашу историю" });
   await expect(dialog).toBeHidden();
+  await expect(page.getByRole("button", { name: "Заказать игру" })).toHaveCount(
+    5,
+  );
+  const formatsButton = page
+    .getByRole("region", { name: "Форматы игры" })
+    .getByRole("button", { name: "Заказать игру" });
+  await formatsButton.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(formatsButton).toBeFocused();
   const orderButton = calculator.getByRole("button", { name: "Заказать игру" });
   await orderButton.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => scrollY);
@@ -67,15 +77,16 @@ test("the order calculator applies eligible discounts and carries choices into t
   await form
     .getByRole("checkbox", { name: "Указать предпочтительный баланс" })
     .check();
-  const social = page.getByRole("slider", {
+  const social = form.getByRole("slider", {
     name: "Социальное взаимодействие",
   });
   await social.press("End");
-  const points = await page
-    .getByRole("slider")
-    .evaluateAll((sliders) =>
-      sliders.map((slider) => Number((slider as HTMLInputElement).value)),
-    );
+  await expect(social).toHaveValue("5");
+  const sliders = form.getByRole("slider");
+  await expect(sliders).toHaveCount(3);
+  const points = await sliders.evaluateAll((sliders) =>
+    sliders.map((slider) => Number((slider as HTMLInputElement).value)),
+  );
   expect(points.reduce((sum, point) => sum + point, 0)).toBe(10);
 
   await expect(form.getByLabel("Повод мероприятия")).toHaveValue("birthday");
