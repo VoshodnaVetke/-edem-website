@@ -48,7 +48,10 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(result.getByText("Рассчитывается индивидуально")).toBeVisible();
   await expect(result.getByText(/^72\s000\s₽$/)).toBeVisible();
 
-  await page
+  await calculator.getByRole("link", { name: "Обсудить заказ" }).click();
+  const form = page.getByRole("form", { name: "Создадим вашу историю" });
+  await form.getByText("Параметры игры", { exact: true }).click();
+  await form
     .getByRole("checkbox", { name: "Указать предпочтительный баланс" })
     .check();
   const social = page.getByRole("slider", {
@@ -62,8 +65,6 @@ test("the order calculator applies eligible discounts and carries choices into t
     );
   expect(points.reduce((sum, point) => sum + point, 0)).toBe(10);
 
-  await calculator.getByRole("link", { name: "Обсудить заказ" }).click();
-  const form = page.getByRole("form", { name: "Создадим вашу историю" });
   await expect(form.getByLabel("Повод мероприятия")).toHaveValue("birthday");
   await expect(form.getByLabel("Тариф", { exact: true })).toHaveValue("vip");
   await expect(form.getByLabel("Промокод")).toHaveValue("FRIEND");

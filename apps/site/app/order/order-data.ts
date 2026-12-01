@@ -230,18 +230,22 @@ export const formats = [
   {
     id: "chamber",
     label: "Кабинетная ролевая игра.",
+    shortLabel: "Кабинетная",
   },
   {
     id: "tabletop",
     label: "Настольная ролевая игра.",
+    shortLabel: "Настольная",
   },
   {
     id: "field",
     label: "Полигонная ролевая игра.",
+    shortLabel: "Полигонная",
   },
   {
     id: "ball",
     label: "Тематический бал.",
+    shortLabel: "Тематический бал",
   },
 ] as const;
 
