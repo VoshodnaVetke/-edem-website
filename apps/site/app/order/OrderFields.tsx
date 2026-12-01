@@ -96,7 +96,7 @@ export function FocusEditor({
 }) {
   const hintId = useId();
   return (
-    <fieldset className={styles.fieldset} id="game-focus">
+    <fieldset className={styles.fieldset}>
       <legend>Игровой акцент</legend>
       <label className={styles.check}>
         <input

@@ -159,7 +159,7 @@ export default function OrderPage() {
             </li>
             <li>Стандартный срок подготовки — один месяц</li>
           </ul>
-          <div className={styles.heroActions}>
+          <div className={`${styles.heroActions} ${styles.heroCtas}`}>
             <ButtonLink className={styles.primary} size="lg" href="#tariffs">
               Рассчитать стоимость
             </ButtonLink>
@@ -207,56 +207,15 @@ export default function OrderPage() {
       </section>
 
       <section aria-labelledby="preferences-title" className={styles.stack}>
-        <Heading id="preferences-title">
-          Вы определяете направление. Мы создаём историю.
-        </Heading>
-        <Text>
-          Мы не ограничиваемся готовыми сценариями или собственной вселенной.
-          Каждая игра разрабатывается индивидуально с учётом ваших пожеланий.
-        </Text>
-        <Card frame="system" telemetry reveal={false}>
-          <div className={styles.stack}>
-            <div className={styles.two}>
-              <div className={styles.stack}>
-                <Heading level={3}>Сеттинг</Heading>
-                <Text>
-                  Киберпанк, фэнтези, научная фантастика, исторические эпохи,
-                  современность, постапокалипсис или ваш собственный мир.
-                </Text>
-              </div>
-              <div className={styles.stack}>
-                <Heading level={3}>Тематика</Heading>
-                <Text>
-                  Детективы, политические интриги, криминальные истории,
-                  приключения, корпоративные конфликты и другие сюжетные
-                  направления.
-                </Text>
-              </div>
-            </div>
-            <CreativeFields choices={choices} update={update} />
-            <fieldset className={styles.fieldset}>
-              <legend>Формат</legend>
-              <div className={styles.formatChoices}>
-                {formats.map(({ id, label }) => (
-                  <Button
-                    key={id}
-                    selected={choices.format === id}
-                    onClick={() =>
-                      update("format", choices.format === id ? "" : id)
-                    }
-                  >
-                    <FormatIcon format={id} />
-                    {label.replace(/\.$/, "")}
-                  </Button>
-                ))}
-              </div>
-            </fieldset>
-            <FocusEditor
-              focus={choices.focus}
-              onChange={(focus) => update("focus", focus)}
-            />
-          </div>
-        </Card>
+        <Heading id="preferences-title">Форматы игры</Heading>
+        <ul className={styles.formatList}>
+          {formats.map(({ id, shortLabel }) => (
+            <li key={id}>
+              <FormatIcon format={id} />
+              <span>{shortLabel}</span>
+            </li>
+          ))}
+        </ul>
         <ButtonLink href={siteHref("/games")}>
           Посмотреть примеры наших работ
         </ButtonLink>
@@ -476,24 +435,28 @@ export default function OrderPage() {
                 />
               </div>
               <EventFields choices={choices} update={update} today={today} />
-              <SelectField
-                label="Формат игры"
-                value={choices.format}
-                onChange={(value) => update("format", value)}
-              >
-                <option value="">Не выбран</option>
-                {formats.map(({ id, label }) => (
-                  <option value={id} key={id}>
-                    {label.replace(/\.$/, "")}
-                  </option>
-                ))}
-              </SelectField>
-              <CreativeFields choices={choices} update={update} />
-              <Text>
-                Игровой акцент:{" "}
-                {choices.focus ? focusDescription(choices.focus) : "не указан"}.{" "}
-                <a href="#game-focus">Указать баланс</a>
-              </Text>
+              <details className={styles.details}>
+                <summary>Параметры игры</summary>
+                <div className={styles.stack}>
+                  <SelectField
+                    label="Формат игры"
+                    value={choices.format}
+                    onChange={(value) => update("format", value)}
+                  >
+                    <option value="">Не выбран</option>
+                    {formats.map(({ id, label }) => (
+                      <option value={id} key={id}>
+                        {label.replace(/\.$/, "")}
+                      </option>
+                    ))}
+                  </SelectField>
+                  <CreativeFields choices={choices} update={update} />
+                  <FocusEditor
+                    focus={choices.focus}
+                    onChange={(focus) => update("focus", focus)}
+                  />
+                </div>
+              </details>
               <ExtraFields
                 choices={choices}
                 update={update}
