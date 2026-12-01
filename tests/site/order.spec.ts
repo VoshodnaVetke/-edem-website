@@ -82,11 +82,22 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(
     page.getByRole("button", { name: "Заказать игру", exact: true }),
   ).toHaveCount(3);
+  const formats = page.getByRole("region", { name: "Форматы игры" });
   await expect(
-    page
-      .getByRole("region", { name: "Форматы игры" })
-      .getByRole("link", { name: "Посмотреть примеры наших работ" }),
+    formats.getByRole("link", { name: "Посмотреть примеры наших работ" }),
   ).toBeVisible();
+  await expect(formats.locator("summary")).toHaveCount(4);
+  const active = formats.getByText(/страйкбол, пейнтбол, мягкие мечи/);
+  const tabletop = formats.getByText(/не вставая из-за стола/);
+  await expect(active).toBeHidden();
+  await formats.getByText("Активная командная игра", { exact: true }).click();
+  await expect(active).toBeVisible();
+  await formats
+    .locator("summary")
+    .filter({ hasText: "Настольная ролевая игра (ДНД)" })
+    .press("Enter");
+  await expect(tabletop).toBeVisible();
+  await expect(active).toBeHidden();
   const orderButton = calculator.getByRole("button", { name: "Заказать игру" });
   await orderButton.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => scrollY);
@@ -94,6 +105,9 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(dialog).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
   await form.getByText("Параметры игры", { exact: true }).click();
+  await form
+    .getByLabel("Формат игры")
+    .selectOption({ label: "Настольная ролевая игра (ДНД)" });
   await form
     .getByRole("checkbox", { name: "Указать предпочтительный баланс" })
     .check();
@@ -120,6 +134,7 @@ test("the order calculator applies eligible discounts and carries choices into t
 
   const draft = page.getByRole("textbox", { name: "Текст заявки" });
   await expect(draft).toHaveValue(/Повод: День рождения/);
+  await expect(draft).toHaveValue(/Формат: Настольная ролевая игра \(ДНД\)/);
   await expect(draft).toHaveValue(/Социальное взаимодействие: 5\/5/);
   await expect(draft).toHaveValue(/Дополнительные услуги: Требуется площадка/);
   await expect(draft).toHaveValue(/Предварительная стоимость игры: 72\s000\s₽/);
