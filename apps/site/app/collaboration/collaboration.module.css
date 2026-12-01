@@ -76,7 +76,7 @@
   font-size: 1.15em;
 }
 
-.heroCopy .heroButton,
+.proposalButton:global(.edem-button),
 .form .formSubmit {
   --edem-surface-fill: var(--edem-color-accent-primary);
   color: var(--edem-color-background);
@@ -240,8 +240,50 @@
   }
 }
 
-.formPanel {
+.proposal {
+  display: grid;
+  justify-items: start;
+  gap: var(--edem-card-gap);
+}
+
+.proposal :is(h2, p) {
+  margin: 0;
+}
+
+:global(html):has(.formPanel[open]) {
+  overflow: hidden;
+}
+
+.formPanel:global(.edem-dialog) {
+  max-inline-size: min(52rem, calc(100vw - 1.25rem));
   --edem-surface-fill: var(--edem-color-background-top);
+}
+
+.dialogBody:global(.edem-dialog__body) {
+  padding: clamp(1rem, 4vw, 2rem);
+  overscroll-behavior: contain;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dialogHeader button {
+  flex: none;
+}
+
+@media (width < 25rem) {
+  .dialogHeader {
+    display: grid;
+  }
+
+  .dialogHeader button {
+    grid-row: 1;
+    justify-self: end;
+  }
 }
 
 .formHeader {

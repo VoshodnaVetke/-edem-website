@@ -81,14 +81,12 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(dialog).toBeHidden();
   await expect(
     page.getByRole("button", { name: "Заказать игру", exact: true }),
-  ).toHaveCount(5);
-  const formatsButton = page
-    .getByRole("region", { name: "Форматы игры" })
-    .getByRole("button", { name: "Заказать игру" });
-  await formatsButton.click();
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(formatsButton).toBeFocused();
+  ).toHaveCount(3);
+  await expect(
+    page
+      .getByRole("region", { name: "Форматы игры" })
+      .getByRole("link", { name: "Посмотреть примеры наших работ" }),
+  ).toBeVisible();
   const orderButton = calculator.getByRole("button", { name: "Заказать игру" });
   await orderButton.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => scrollY);

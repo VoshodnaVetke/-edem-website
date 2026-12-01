@@ -2318,26 +2318,48 @@ test("collaboration form prepares a message for the selected contact channel", a
   page,
 }) => {
   await page.goto(exportedPath("/collaboration"));
-  await page
-    .getByRole("textbox", { name: "Ваше имя или название МГ" })
-    .fill("Мастерская Север");
-  await page.getByRole("radio", { name: "ВК" }).check();
-  await page
+  const dialog = page.getByRole("dialog", { name: "Заявка на сотрудничество" });
+  const hello = page.getByRole("button", {
+    name: "Познакомиться",
+    exact: true,
+  });
+  await expect(dialog).toBeHidden();
+  await hello.scrollIntoViewIfNeeded();
+  const scrollBefore = await page.evaluate(() => scrollY);
+  await hello.click();
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
+  const name = dialog.getByRole("textbox", {
+    name: "Ваше имя или название МГ",
+  });
+  await name.fill("Мастерская Север");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(hello).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
+  const proposal = page.getByRole("button", { name: "Оставить заявку" });
+  await proposal.click();
+  await expect(dialog).toBeVisible();
+  await expect(name).toHaveValue("Мастерская Север");
+  await dialog.getByRole("radio", { name: "ВК" }).check();
+  await dialog
     .getByRole("textbox", { name: "Ваша страница ВК" })
     .fill("https://vk.ru/sever");
-  await page
+  await dialog
     .getByRole("checkbox", { name: "Разместить команду или игру" })
     .check();
-  await page.getByRole("button", { name: "Отправить", exact: true }).click();
+  await dialog.getByRole("button", { name: "Отправить", exact: true }).click();
 
-  const message = page.getByRole("textbox", {
+  const message = dialog.getByRole("textbox", {
     name: "Подготовленное сообщение",
   });
   await expect(message).toHaveValue(/Мастерская Север/);
   await expect(message).toHaveValue(/Ответить в ВК: https:\/\/vk.ru\/sever/);
   await expect(message).toHaveValue(/Разместить команду или игру/);
-  await expect(page.getByRole("link", { name: "Открыть ВК" })).toHaveAttribute(
-    "href",
-    "https://vk.ru/alyapyatnitskaya",
-  );
+  await expect(
+    dialog.getByRole("link", { name: "Открыть ВК" }),
+  ).toHaveAttribute("href", "https://vk.ru/alyapyatnitskaya");
+  await dialog.getByRole("button", { name: "Закрыть" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(proposal).toBeFocused();
 });
