@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { MouseEvent, MouseEventHandler } from "react";
 import { Button, ButtonLink, Card, Heading, Text } from "@edem/ui";
 import {
   discounts,
@@ -27,14 +27,31 @@ function List({ items }: { items: readonly string[] }) {
   );
 }
 
+export function OrderButton({
+  label,
+  onClick,
+}: {
+  label?: string;
+  onClick: MouseEventHandler<HTMLButtonElement>;
+}) {
+  return (
+    <Button
+      size="lg"
+      className={styles.primary}
+      aria-haspopup="dialog"
+      aria-controls="request"
+      aria-label={label}
+      onClick={onClick}
+    >
+      Заказать игру
+    </Button>
+  );
+}
+
 export function Tariffs({
-  selected,
-  onSelect,
   onRequest,
 }: {
-  selected: string;
-  onSelect: (id: string) => void;
-  onRequest: (event: MouseEvent<HTMLButtonElement>) => void;
+  onRequest: (event: MouseEvent<HTMLButtonElement>, tier?: string) => void;
 }) {
   return (
     <section
@@ -86,13 +103,10 @@ export function Tariffs({
                   </li>
                 ))}
               </ul>
-              <Button
-                aria-label={`Выбрать тариф «${tier.name}»`}
-                selected={selected === tier.id}
-                onClick={() => onSelect(tier.id)}
-              >
-                {selected === tier.id ? "Тариф выбран" : "Выбрать тариф"}
-              </Button>
+              <OrderButton
+                label={`Заказать игру — тариф «${tier.name}»`}
+                onClick={(event) => onRequest(event, tier.id)}
+              />
             </div>
           </Card>
         ))}
@@ -106,14 +120,10 @@ export function Tariffs({
         отдельно. <a href="#expenses-title">Подробнее о доплатах</a>.
       </Text>
       <div className={styles.heroActions}>
-        <ButtonLink href="#calculator">К калькулятору</ButtonLink>
-        <Button
-          aria-haspopup="dialog"
-          aria-controls="request"
-          onClick={onRequest}
-        >
-          Заказать игру
-        </Button>
+        <OrderButton onClick={onRequest} />
+        <ButtonLink size="lg" href="#calculator">
+          К калькулятору
+        </ButtonLink>
       </div>
       <details className={styles.details}>
         <summary>Сравнить тарифы</summary>
