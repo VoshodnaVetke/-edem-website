@@ -51,7 +51,7 @@ export function OrderButton({
 export function Tariffs({
   onRequest,
 }: {
-  onRequest: (event: MouseEvent<HTMLButtonElement>, tier?: string) => void;
+  onRequest: (event: MouseEvent<HTMLButtonElement>, tier: string) => void;
 }) {
   return (
     <section
@@ -119,12 +119,7 @@ export function Tariffs({
         Аренда площадки, кейтеринг и услуги сверх выбранного тарифа оплачиваются
         отдельно. <a href="#expenses-title">Подробнее о доплатах</a>.
       </Text>
-      <div className={styles.heroActions}>
-        <OrderButton onClick={onRequest} />
-        <ButtonLink size="lg" href="#calculator">
-          К калькулятору
-        </ButtonLink>
-      </div>
+      <ButtonLink href="#calculator">К калькулятору</ButtonLink>
       <details className={styles.details}>
         <summary>Сравнить тарифы</summary>
         <div

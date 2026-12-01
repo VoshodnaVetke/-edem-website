@@ -233,17 +233,14 @@ export default function OrderPage() {
             </li>
           ))}
         </ul>
-        <div className={styles.heroActions}>
-          <OrderButton onClick={showForm} />
-          <ButtonLink size="lg" href={siteHref("/games")}>
-            Посмотреть примеры наших работ
-          </ButtonLink>
-        </div>
+        <ButtonLink href={siteHref("/games")}>
+          Посмотреть примеры наших работ
+        </ButtonLink>
       </section>
 
       <Tariffs
         onRequest={(event, tierId) =>
-          showForm(event, tierId ? { key: "tier", value: tierId } : undefined)
+          showForm(event, { key: "tier", value: tierId })
         }
       />
 

@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
 import {
   Button,
   ButtonLink,
@@ -30,6 +36,15 @@ export default function CollaborationPage() {
   const [channel, setChannel] = useState<Channel>("telegram");
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
+  const proposalDialog = useRef<HTMLDialogElement>(null);
+  const proposalOpener = useRef<HTMLButtonElement>(null);
+
+  function showProposal(event: MouseEvent<HTMLButtonElement>) {
+    const dialog = proposalDialog.current;
+    if (!dialog || dialog.open) return;
+    proposalOpener.current = event.currentTarget;
+    dialog.showModal();
+  }
 
   function prepareMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,13 +104,15 @@ export default function CollaborationPage() {
               <strong>Размещение для партнёров бесплатное</strong>, в том числе
               для игр, которые вы проводите самостоятельно.
             </Text>
-            <ButtonLink
-              href="#proposal"
+            <Button
               size="lg"
-              className={styles.heroButton}
+              className={styles.proposalButton}
+              aria-haspopup="dialog"
+              aria-controls="proposal-dialog"
+              onClick={showProposal}
             >
               Познакомиться
-            </ButtonLink>
+            </Button>
           </div>
         </div>
       }
@@ -240,18 +257,46 @@ export default function CollaborationPage() {
         </Card>
       </section>
 
-      <section aria-labelledby="proposal-title" id="proposal">
-        <Card
-          frame="system"
-          telemetry
-          reveal={false}
-          className={`${styles.benefit} ${styles.formPanel}`}
+      <section
+        aria-labelledby="proposal-title"
+        id="proposal"
+        className={styles.proposal}
+      >
+        <Heading level={2} id="proposal-title">
+          Хотите сотрудничать?
+        </Heading>
+        <Text>Оставьте заявку, и мы напишем вам в Telegram или ВК.</Text>
+        <Button
+          size="lg"
+          className={styles.proposalButton}
+          aria-haspopup="dialog"
+          aria-controls="proposal-dialog"
+          onClick={showProposal}
         >
+          Оставить заявку
+        </Button>
+      </section>
+
+      <dialog
+        id="proposal-dialog"
+        ref={proposalDialog}
+        className={`edem-dialog ${styles.formPanel}`}
+        aria-labelledby="proposal-dialog-title"
+        aria-describedby="proposal-dialog-intro"
+        onClose={() => proposalOpener.current?.focus({ preventScroll: true })}
+      >
+        <ControlBorder />
+        <div className={`edem-dialog__body ${styles.dialogBody}`}>
           <div className={styles.formHeader}>
-            <Heading level={2} id="proposal-title">
-              Хотите сотрудничать?
-            </Heading>
-            <Text>
+            <div className={styles.dialogHeader}>
+              <Heading level={2} id="proposal-dialog-title">
+                Заявка на сотрудничество
+              </Heading>
+              <Button size="sm" onClick={() => proposalDialog.current?.close()}>
+                Закрыть
+              </Button>
+            </div>
+            <Text id="proposal-dialog-intro">
               Заполните заявку и отправьте её в Telegram или ВК. Мы напишем вам
               по указанному контакту.
             </Text>
@@ -378,8 +423,8 @@ export default function CollaborationPage() {
               </div>
             </div>
           )}
-        </Card>
-      </section>
+        </div>
+      </dialog>
     </PageShell>
   );
 }
