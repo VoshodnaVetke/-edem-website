@@ -14,7 +14,7 @@ const worldTitle = "Добро пожаловать в Эдем.";
 const publicPages = [
   ["/games", "Наши игры", gamesTitle],
   ["/world", "Вселенная", worldTitle],
-  ["/order", "Заказать игру", "Заказать игру"],
+  ["/order", "Заказать игру", "Ролевая игра, созданная для вас"],
   ["/collaboration", "Сотрудничество", "Сотрудничество"],
   ["/about", "О мастерской группе", "Мастерская группа «Эдем»"],
   ["/", "Главная", "Миры, в которые можно войти."],
@@ -1631,7 +1631,9 @@ test("public pages and their internal links resolve @published", async ({
   }
 
   await page.goto(exportedPath("/order"));
-  await expect(page.locator("form")).toHaveCount(0);
+  await expect(
+    page.getByRole("form", { name: "Создадим вашу историю" }),
+  ).toBeVisible();
   await page.goto(exportedPath("/collaboration"));
   await expect(
     page.getByRole("button", { name: "Отправить", exact: true }),
