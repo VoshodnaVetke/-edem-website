@@ -394,7 +394,7 @@
     gap: 0.85rem;
   }
 
-  .stack + .stack {
+  section.stack + section.stack {
     margin-block-start: 2rem;
   }
 
