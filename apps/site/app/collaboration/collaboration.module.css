@@ -76,7 +76,8 @@
   font-size: 1.15em;
 }
 
-.heroCopy .heroButton {
+.heroCopy .heroButton,
+.form .formSubmit {
   --edem-surface-fill: var(--edem-color-accent-primary);
   color: var(--edem-color-background);
 }
@@ -134,9 +135,7 @@
 
 .heroCopy p,
 .benefit p,
-.termsList,
-.steps,
-.proposalIntro {
+.termsList {
   font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
 }
 
@@ -240,10 +239,32 @@
     padding-block-start: 9rem;
   }
 }
-.form {
+
+.formPanel {
+  --edem-surface-fill: var(--edem-color-background-top);
+  --edem-color-outline-sketch: var(--edem-color-accent-primary);
+}
+
+.formHeader {
   display: grid;
   gap: var(--edem-card-gap);
-  max-width: 44rem;
+  margin-block-end: clamp(1.75rem, 4vw, 2.75rem);
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--edem-color-accent-primary);
+}
+
+.formHeader h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.form {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.form > :global(.edem-field) {
+  min-inline-size: 0;
 }
 
 .channels,
@@ -254,6 +275,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+  min-inline-size: 0;
 }
 
 .channels legend,
@@ -265,7 +287,42 @@
 .interests label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  gap: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edem-color-text-telemetry);
+  background: var(--edem-color-surface);
+  cursor: pointer;
+}
+
+.form :is(input[type="radio"], input[type="checkbox"]) {
+  flex: none;
+  margin: 0;
+  accent-color: var(--edem-color-accent-primary);
+}
+
+.form fieldset label:has(input:checked) {
+  border-color: var(--edem-color-accent-primary);
+  background: var(--edem-color-surface-raised);
+}
+
+.form fieldset label:has(input:focus-visible) {
+  outline: 2px solid var(--edem-color-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (width >= 48rem) {
+  .form {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .form > :not(.formName, .channels) {
+    grid-column: 1 / -1;
+  }
+
+  .formSubmit {
+    justify-self: start;
+  }
 }
 
 .comment {
@@ -286,7 +343,9 @@
 .draft {
   display: grid;
   gap: var(--edem-card-gap);
-  max-width: 44rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--edem-color-accent-primary);
 }
 
 .draftActions {

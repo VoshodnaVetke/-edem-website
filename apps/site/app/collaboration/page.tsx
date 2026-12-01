@@ -239,134 +239,134 @@ export default function CollaborationPage() {
         </Card>
       </section>
 
-      <section aria-labelledby="steps" className={layout.stack}>
-        <Heading level={2} id="steps">
-          Как начнём
-        </Heading>
-        <ol className={`${layout.steps} ${styles.steps}`}>
-          <li>Вы расскажете о команде и о том, что вам интересно.</li>
-          <li>Мы обсудим размещение или идею общей игры.</li>
-          <li>Согласуем материалы и следующий шаг.</li>
-        </ol>
-      </section>
-
-      <section
-        aria-labelledby="proposal"
-        id="proposal"
-        className={layout.stack}
-      >
-        <Heading level={2} id="proposal">
-          Познакомимся?
-        </Heading>
-        <Text className={styles.proposalIntro}>
-          Пары строк достаточно для начала разговора.
-        </Text>
-        <form
-          className={styles.form}
-          onSubmit={prepareMessage}
-          onChange={() => setDraft("")}
+      <section aria-labelledby="proposal-title" id="proposal">
+        <Card
+          frame="system"
+          telemetry
+          reveal={false}
+          className={`${styles.benefit} ${styles.formPanel}`}
         >
-          <TextField
-            label="Ваше имя или название МГ"
-            name="name"
-            required
-            maxLength={120}
-          />
-          <fieldset className={styles.channels}>
-            <legend>Где вам ответить?</legend>
-            <label>
-              <input
-                type="radio"
-                name="channel"
-                value="telegram"
-                checked={channel === "telegram"}
-                onChange={() => setChannel("telegram")}
-              />{" "}
-              Telegram
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="channel"
-                value="vk"
-                checked={channel === "vk"}
-                onChange={() => setChannel("vk")}
-              />{" "}
-              ВК
-            </label>
-          </fieldset>
-          <TextField
-            label={channel === "telegram" ? "Ваш Telegram" : "Ваша страница ВК"}
-            name="contact"
-            required
-            maxLength={200}
-            placeholder={
-              channel === "telegram"
-                ? "@username или ссылка"
-                : "Ссылка на профиль"
-            }
-          />
-          <fieldset className={styles.interests}>
-            <legend>Что вам интересно?</legend>
-            <label>
-              <input type="checkbox" name="interest" value="Познакомиться" />{" "}
-              Познакомиться
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="interest"
-                value="Разместить команду или игру"
-              />{" "}
-              Разместить команду или игру
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="interest"
-                value="Сделать игру вместе"
-              />{" "}
-              Сделать игру вместе
-            </label>
-          </fieldset>
-          <TextField
-            label="Ссылка на команду или игру"
-            name="link"
-            type="url"
-            placeholder="https://"
-          />
-          <label className={styles.comment}>
-            Что ещё нам стоит знать?
-            <textarea name="comment" rows={4} maxLength={1500} />
-          </label>
-          <Button type="submit">Подготовить сообщение</Button>
-        </form>
-        {draft && (
-          <div className={styles.draft} role="status">
+          <div className={styles.formHeader}>
+            <Heading level={2} id="proposal-title">
+              Хотите сотрудничать?
+            </Heading>
             <Text>
-              Сообщение готово. Скопируйте его и отправьте нам в{" "}
-              {channel === "telegram" ? "Telegram" : "ВК"}.
+              Заполните заявку и отправьте её в Telegram или ВК. Мы напишем вам
+              по указанному контакту.
             </Text>
-            <textarea
-              aria-label="Подготовленное сообщение"
-              value={draft}
-              readOnly
-              rows={8}
-            />
-            <div className={styles.draftActions}>
-              <Button onClick={copyMessage}>
-                {copied ? "Скопировано" : "Скопировать"}
-              </Button>
-              <ButtonLink
-                href={destinations[channel]}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Открыть {channel === "telegram" ? "Telegram" : "ВК"}
-              </ButtonLink>
-            </div>
           </div>
-        )}
+          <form
+            className={styles.form}
+            onSubmit={prepareMessage}
+            onChange={() => setDraft("")}
+          >
+            <TextField
+              label="Ваше имя или название МГ"
+              className={styles.formName}
+              name="name"
+              required
+              maxLength={120}
+            />
+            <fieldset className={styles.channels}>
+              <legend>Где вам ответить?</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="channel"
+                  value="telegram"
+                  checked={channel === "telegram"}
+                  onChange={() => setChannel("telegram")}
+                />{" "}
+                Telegram
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="channel"
+                  value="vk"
+                  checked={channel === "vk"}
+                  onChange={() => setChannel("vk")}
+                />{" "}
+                ВК
+              </label>
+            </fieldset>
+            <TextField
+              label={
+                channel === "telegram" ? "Ваш Telegram" : "Ваша страница ВК"
+              }
+              name="contact"
+              required
+              maxLength={200}
+              placeholder={
+                channel === "telegram"
+                  ? "@username или ссылка"
+                  : "Ссылка на профиль"
+              }
+            />
+            <fieldset className={styles.interests}>
+              <legend>Что вам интересно?</legend>
+              <label>
+                <input type="checkbox" name="interest" value="Познакомиться" />{" "}
+                Познакомиться
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  name="interest"
+                  value="Разместить команду или игру"
+                />{" "}
+                Разместить команду или игру
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  name="interest"
+                  value="Сделать игру вместе"
+                />{" "}
+                Сделать игру вместе
+              </label>
+            </fieldset>
+            <TextField
+              label="Ссылка на команду или игру"
+              name="link"
+              type="url"
+              placeholder="https://"
+            />
+            <label className={styles.comment}>
+              Что ещё нам стоит знать?
+              <textarea name="comment" rows={4} maxLength={1500} />
+            </label>
+            <Button type="submit" size="lg" className={styles.formSubmit}>
+              Подготовить сообщение
+            </Button>
+          </form>
+          {draft && (
+            <div className={styles.draft} role="status">
+              <Text>
+                Сообщение готово. Скопируйте его и отправьте нам в{" "}
+                {channel === "telegram" ? "Telegram" : "ВК"}.
+              </Text>
+              <textarea
+                aria-label="Подготовленное сообщение"
+                value={draft}
+                readOnly
+                rows={8}
+              />
+              <div className={styles.draftActions}>
+                <Button onClick={copyMessage}>
+                  {copied ? "Скопировано" : "Скопировать"}
+                </Button>
+                <ButtonLink
+                  href={destinations[channel]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Открыть {channel === "telegram" ? "Telegram" : "ВК"}
+                </ButtonLink>
+              </div>
+            </div>
+          )}
+        </Card>
       </section>
     </PageShell>
   );
