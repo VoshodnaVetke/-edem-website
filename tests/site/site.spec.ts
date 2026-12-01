@@ -1632,8 +1632,11 @@ test("public pages and their internal links resolve @published", async ({
 
   await page.goto(exportedPath("/order"));
   await expect(
-    page.getByRole("form", { name: "Создадим вашу историю" }),
+    page.getByRole("button", { name: "Заказать игру", exact: true }).first(),
   ).toBeVisible();
+  await expect(
+    page.getByRole("dialog", { name: "Создадим вашу историю" }),
+  ).toBeHidden();
   await page.goto(exportedPath("/collaboration"));
   await expect(
     page.getByRole("button", { name: "Отправить", exact: true }),

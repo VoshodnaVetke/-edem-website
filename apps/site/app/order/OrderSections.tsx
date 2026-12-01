@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { Button, ButtonLink, Card, Heading, Text } from "@edem/ui";
 import {
   discounts,
@@ -5,7 +6,6 @@ import {
   expenses,
   faq,
   referralConditions,
-  referralSteps,
   stages,
   tiers,
 } from "./order-data";
@@ -30,9 +30,11 @@ function List({ items }: { items: readonly string[] }) {
 export function Tariffs({
   selected,
   onSelect,
+  onRequest,
 }: {
   selected: string;
   onSelect: (id: string) => void;
+  onRequest: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <section
@@ -46,6 +48,7 @@ export function Tariffs({
         ролевой игры. Тарифы отличаются продолжительностью, количеством
         реквизита, антуражем и дополнительными услугами.
       </Text>
+      <PricingOffers />
       <div className={styles.four}>
         {tiers.map((tier, index) => (
           <Card
@@ -98,7 +101,20 @@ export function Tariffs({
         Все цены предварительные. Итоговая стоимость утверждается после
         согласования технического задания и сметы.
       </Text>
-      <ButtonLink href="#calculator">К калькулятору</ButtonLink>
+      <Text>
+        Аренда площадки, кейтеринг и услуги сверх выбранного тарифа оплачиваются
+        отдельно. <a href="#expenses-title">Подробнее о доплатах</a>.
+      </Text>
+      <div className={styles.heroActions}>
+        <ButtonLink href="#calculator">К калькулятору</ButtonLink>
+        <Button
+          aria-haspopup="dialog"
+          aria-controls="request"
+          onClick={onRequest}
+        >
+          Заказать игру
+        </Button>
+      </div>
       <details className={styles.details}>
         <summary>Сравнить тарифы</summary>
         <div
@@ -185,101 +201,76 @@ export function Tariffs({
   );
 }
 
-export function Offers() {
+function PricingOffers() {
+  const referral = discounts.find(({ id }) => id === "referral")!;
+
   return (
-    <>
-      <section aria-labelledby="expenses-title" className={styles.stack}>
-        <Heading id="expenses-title">Что оплачивается отдельно?</Heading>
-        <Card telemetry reveal={false} frame="system">
-          <div className={styles.stack}>
-            <Text>
-              В стоимость каждого тарифа входит разработка, подготовка и
-              проведение игры. Дополнительные организационные расходы
-              обсуждаются индивидуально и оплачиваются отдельно.
-            </Text>
-            <List items={expenses} />
-            <Text>
-              В тарифы «Премиум» и VIP входит работа фотографа. В тариф VIP
-              также входит предусмотренная комплектацией видеосъёмка. Все
-              дополнительные расходы согласовываются заранее.
-            </Text>
-          </div>
-        </Card>
-      </section>
-      <section aria-labelledby="discounts-title" className={styles.stack}>
-        <Heading id="discounts-title">Больше поводов — больше выгода</Heading>
-        <Text>
-          Суммируйте скидки и экономьте до {discountLimit}% стоимости игры.
-        </Text>
-        <div className={styles.four}>
-          {discounts.map(({ id, title, percent, text }) => (
-            <Card key={id} telemetry reveal={false} frame="system">
-              <div className={styles.stack}>
-                <Text className={styles.price}>−{percent}%</Text>
-                <Heading level={3}>{title}</Heading>
-                <Text>{text}</Text>
-              </div>
-            </Card>
-          ))}
-        </div>
-        <List items={discountConditions} />
-      </section>
-      <section aria-labelledby="referral-title" className={styles.stack}>
-        <Heading id="referral-title">Рекомендуйте нас друзьям</Heading>
-        <Text>
-          После проведения игры вы получите персональный промокод. Передайте его
-          друзьям: они получат скидку 5% на первый заказ, а вы — дополнительные
-          5% на следующее мероприятие.
-        </Text>
-        <ol className={styles.timeline}>
-          {referralSteps.map(({ title, text }) => (
-            <li key={title}>
-              <strong>{title}</strong>
-              <Text>{text}</Text>
-            </li>
-          ))}
-        </ol>
-        <details className={styles.details}>
-          <summary>Условия программы</summary>
+    <aside
+      className={styles.pricingOffers}
+      aria-labelledby="discounts-title"
+      data-framed-copy
+    >
+      <Heading level={3} id="discounts-title">
+        Скидки до <span className={styles.accent}>{discountLimit}%</span> на
+        любой тариф
+      </Heading>
+      <ul className={styles.discountGrid}>
+        {discounts.map(({ id, title, percent, text }) => (
+          <li key={id}>
+            <strong className={styles.discountValue}>−{percent}%</strong>
+            <strong>{title}</strong>
+            <Text>{text}</Text>
+          </li>
+        ))}
+      </ul>
+      <Text>
+        <strong className={styles.accent}>Бонус за рекомендацию.</strong> После
+        игры вы получите промокод. Друг получит скидку {referral.percent}% на
+        первый заказ, а вам начислим ещё {referral.percent}% на следующую игру
+        после проведения его оплаченного мероприятия.
+      </Text>
+      <details className={styles.details}>
+        <summary>Условия скидок и реферальной программы</summary>
+        <div className={styles.stack}>
+          <List items={discountConditions} />
           <List items={referralConditions} />
           <Text>
             Промокоды выдаёт и проверяет мастерская. До проверки скидка
             предварительная.
           </Text>
-        </details>
-      </section>
-      <section aria-labelledby="timing-title" className={styles.stack}>
-        <Heading id="timing-title">Когда можно провести игру?</Heading>
-        <div className={styles.two}>
-          <Card frame="system" telemetry reveal={false}>
-            <div className={styles.stack}>
-              <Heading level={3}>Стандартный заказ</Heading>
-              <Text className={styles.accent}>
-                <strong>От одного месяца</strong>
-              </Text>
-              <Text>
-                Стандартный срок разработки и подготовки индивидуальной игры.
-                Без дополнительных надбавок.
-              </Text>
-            </div>
-          </Card>
-          <Card frame="asym" telemetry reveal={false}>
-            <div className={styles.stack}>
-              <Heading level={3}>Срочный заказ</Heading>
-              <Text className={styles.accent}>
-                <strong>Менее одного месяца</strong>
-              </Text>
-              <Text>
-                Возможна ускоренная разработка. Доплата за срочность —{" "}
-                {rushPercent}% от исходной стоимости тарифа. Возможность заказа
-                зависит от масштаба мероприятия и загруженности мастерской.
-                Надбавка не распространяется на отдельно оплачиваемые услуги.
-              </Text>
-            </div>
-          </Card>
         </div>
-      </section>
-    </>
+      </details>
+    </aside>
+  );
+}
+
+export function PricingNotes() {
+  return (
+    <section className={styles.stack} aria-labelledby="expenses-title">
+      <Heading id="expenses-title">Доплаты и сроки подготовки</Heading>
+      <div className={styles.two}>
+        <div className={styles.pricingNote} data-framed-copy>
+          <Heading level={3}>Что оплачивается отдельно?</Heading>
+          <List items={expenses} />
+          <Text>
+            Фотосъёмка включена в «Премиум» и VIP, видеосъёмка — в VIP.
+            Дополнительные расходы согласовываем заранее.
+          </Text>
+        </div>
+        <div className={styles.pricingNote} data-framed-copy>
+          <Heading level={3}>Когда можно провести игру?</Heading>
+          <Text>
+            <strong>От одного месяца</strong> — стандартный срок подготовки.
+          </Text>
+          <Text>
+            <strong>Менее месяца</strong> — доплата {rushPercent}% от исходной
+            стоимости игры. Срочный заказ зависит от масштаба игры и
+            загруженности мастерской. Надбавка не распространяется на отдельно
+            оплачиваемые услуги.
+          </Text>
+        </div>
+      </div>
+    </section>
   );
 }
 

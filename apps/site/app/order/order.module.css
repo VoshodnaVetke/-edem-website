@@ -343,8 +343,80 @@
   margin: 0;
 }
 
-.requestCard {
+.pricingOffers,
+.pricingNote {
+  display: grid;
+  align-content: start;
+  gap: var(--edem-card-gap);
+  min-inline-size: 0;
+  padding: clamp(0.9rem, 3vw, 2rem);
+  background: var(--edem-color-surface);
+}
+
+.pricingOffers {
+  border-inline-start: 2px solid var(--edem-color-accent-primary);
+}
+
+.pricingOffers :is(h3, p),
+.pricingNote :is(h3, p) {
+  margin: 0;
+}
+
+.discountGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discountGrid li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  padding: clamp(0.6rem, 2vw, 1rem);
+  background: var(--edem-color-surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.discountValue {
+  color: var(--edem-color-accent-primary);
+  font: 700 clamp(1.35rem, 3vw, 2rem) / 1.15 var(--font-display);
+}
+
+.pricingOffers .details {
+  background: var(--edem-color-background-top);
+}
+
+:global(html):has(.orderDialog[open]) {
+  overflow: hidden;
+}
+
+.orderDialog:global(.edem-dialog) {
+  max-inline-size: min(52rem, calc(100vw - 1.25rem));
   --edem-surface-fill: var(--edem-color-background-top);
+}
+
+.dialogBody:global(.edem-dialog__body) {
+  padding: clamp(1rem, 4vw, 2rem);
+  overscroll-behavior: contain;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dialogHeader h2 {
+  margin: 0;
+}
+
+.dialogHeader button {
+  flex: none;
 }
 
 .stack > a:global(.edem-button),
@@ -361,6 +433,10 @@
 }
 
 @media (width >= 56rem) {
+  .discountGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .hero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     gap: 1rem 2rem;
