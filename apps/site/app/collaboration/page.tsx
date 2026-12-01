@@ -346,7 +346,7 @@ export default function CollaborationPage() {
               </span>
             </label>
             <Button type="submit" size="lg" className={styles.formSubmit}>
-              Подготовить сообщение
+              Отправить
             </Button>
           </form>
           {draft && (

@@ -1634,7 +1634,7 @@ test("public pages and their internal links resolve @published", async ({
   await expect(page.locator("form")).toHaveCount(0);
   await page.goto(exportedPath("/collaboration"));
   await expect(
-    page.getByRole("button", { name: "Подготовить сообщение" }),
+    page.getByRole("button", { name: "Отправить", exact: true }),
   ).toBeVisible();
 });
 
@@ -2323,7 +2323,7 @@ test("collaboration form prepares a message for the selected contact channel", a
   await page
     .getByRole("checkbox", { name: "Разместить команду или игру" })
     .check();
-  await page.getByRole("button", { name: "Подготовить сообщение" }).click();
+  await page.getByRole("button", { name: "Отправить", exact: true }).click();
 
   const message = page.getByRole("textbox", {
     name: "Подготовленное сообщение",
