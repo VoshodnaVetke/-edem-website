@@ -5,6 +5,7 @@ import {
   Button,
   ButtonLink,
   Card,
+  ControlBorder,
   Frame,
   Heading,
   Text,
@@ -276,8 +277,9 @@ export default function CollaborationPage() {
                   value="telegram"
                   checked={channel === "telegram"}
                   onChange={() => setChannel("telegram")}
-                />{" "}
-                Telegram
+                />
+                <span>Telegram</span>
+                <ControlBorder />
               </label>
               <label>
                 <input
@@ -286,8 +288,9 @@ export default function CollaborationPage() {
                   value="vk"
                   checked={channel === "vk"}
                   onChange={() => setChannel("vk")}
-                />{" "}
-                ВК
+                />
+                <span>ВК</span>
+                <ControlBorder />
               </label>
             </fieldset>
             <TextField
@@ -306,24 +309,27 @@ export default function CollaborationPage() {
             <fieldset className={styles.interests}>
               <legend>Что вам интересно?</legend>
               <label>
-                <input type="checkbox" name="interest" value="Познакомиться" />{" "}
-                Познакомиться
+                <input type="checkbox" name="interest" value="Познакомиться" />
+                <span>Познакомиться</span>
+                <ControlBorder />
               </label>
               <label>
                 <input
                   type="checkbox"
                   name="interest"
                   value="Разместить команду или игру"
-                />{" "}
-                Разместить команду или игру
+                />
+                <span>Разместить команду или игру</span>
+                <ControlBorder />
               </label>
               <label>
                 <input
                   type="checkbox"
                   name="interest"
                   value="Сделать игру вместе"
-                />{" "}
-                Сделать игру вместе
+                />
+                <span>Сделать игру вместе</span>
+                <ControlBorder />
               </label>
             </fieldset>
             <TextField
@@ -334,7 +340,10 @@ export default function CollaborationPage() {
             />
             <label className={styles.comment}>
               Что ещё нам стоит знать?
-              <textarea name="comment" rows={4} maxLength={1500} />
+              <span className={styles.textareaControl}>
+                <textarea name="comment" rows={4} maxLength={1500} />
+                <ControlBorder />
+              </span>
             </label>
             <Button type="submit" size="lg" className={styles.formSubmit}>
               Подготовить сообщение
@@ -346,12 +355,15 @@ export default function CollaborationPage() {
                 Сообщение готово. Скопируйте его и отправьте нам в{" "}
                 {channel === "telegram" ? "Telegram" : "ВК"}.
               </Text>
-              <textarea
-                aria-label="Подготовленное сообщение"
-                value={draft}
-                readOnly
-                rows={8}
-              />
+              <div className={styles.textareaControl}>
+                <textarea
+                  aria-label="Подготовленное сообщение"
+                  value={draft}
+                  readOnly
+                  rows={8}
+                />
+                <ControlBorder />
+              </div>
               <div className={styles.draftActions}>
                 <Button onClick={copyMessage}>
                   {copied ? "Скопировано" : "Скопировать"}
