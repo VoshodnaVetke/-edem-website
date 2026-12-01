@@ -210,30 +210,61 @@
 
 .formatList {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.formatList li {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.35rem, 1.3vw, 0.9rem);
-  min-inline-size: 0;
-  padding: clamp(0.45rem, 1.3vw, 0.9rem);
+.formatCard {
   background: var(--edem-color-surface-raised);
-  font-weight: 700;
-  font-size: clamp(0.8125rem, 2.8vw, 1rem);
 }
 
-.formatList picture {
+.formatCard[open] {
+  box-shadow: inset 2px 0 var(--edem-color-accent-primary);
+}
+
+.formatCard summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1.3vw, 0.9rem);
+  min-block-size: 3rem;
+  padding: 0.65rem 0.85rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.formatCard summary::-webkit-details-marker {
+  display: none;
+}
+
+.formatCard summary::after {
+  flex: none;
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  margin-inline-start: auto;
+  border: solid var(--edem-color-accent-primary);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.15em) rotate(45deg);
+  content: "";
+}
+
+.formatCard[open] summary::after {
+  transform: translateY(0.15em) rotate(225deg);
+}
+
+.formatCard p {
+  margin: 0;
+  padding: 0 0.85rem 0.85rem;
+}
+
+.formatCard picture {
   flex: none;
   inline-size: clamp(1.75rem, 8vw, 3rem);
 }
 
-.formatList img {
+.formatCard img {
   inline-size: 100%;
 }
 
@@ -437,7 +468,8 @@
 @media (width >= 40rem) {
   .four,
   .two,
-  .fields {
+  .fields,
+  .formatList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -467,8 +499,7 @@
 }
 
 @media (width >= 70rem) {
-  .four,
-  .formatList {
+  .four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

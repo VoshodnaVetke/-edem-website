@@ -226,10 +226,15 @@ export default function OrderPage() {
       <section aria-labelledby="preferences-title" className={styles.stack}>
         <Heading id="preferences-title">Форматы игры</Heading>
         <ul className={styles.formatList}>
-          {formats.map(({ id, shortLabel }) => (
+          {formats.map(({ id, label, description }) => (
             <li key={id}>
-              <FormatIcon format={id} />
-              <span>{shortLabel}</span>
+              <details name="order-formats" className={styles.formatCard}>
+                <summary>
+                  <FormatIcon format={id} />
+                  <span>{label}</span>
+                </summary>
+                <Text>{description}</Text>
+              </details>
             </li>
           ))}
         </ul>
@@ -479,7 +484,7 @@ export default function OrderPage() {
                     <option value="">Не выбран</option>
                     {formats.map(({ id, label }) => (
                       <option value={id} key={id}>
-                        {label.replace(/\.$/, "")}
+                        {label}
                       </option>
                     ))}
                   </SelectField>
