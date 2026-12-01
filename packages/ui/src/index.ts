@@ -2,7 +2,7 @@ export { Button, ButtonLink, Chip } from "./Button";
 export type { ButtonProps, ButtonLinkProps, AsyncState } from "./Button";
 export { Card, LinkCard } from "./Card";
 export type { CardProps, LinkCardProps } from "./Card";
-export { Frame } from "./Sketch";
+export { ControlBorder, Frame } from "./Sketch";
 export type { FrameVariant } from "./geometry";
 export { TextField } from "./TextField";
 export type { TextFieldProps } from "./TextField";
