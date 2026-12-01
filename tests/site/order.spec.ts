@@ -10,6 +10,12 @@ test("the order calculator applies eligible discounts and carries choices into t
   });
   const date = calculator.getByLabel("Желаемая дата");
   await expect(date).toHaveAttribute("min", "2026-01-31");
+  await expect(page.locator("#tariffs + #calculator")).toBeVisible();
+  await expect(
+    page
+      .locator("#tariffs")
+      .getByRole("heading", { name: "Скидки до 20% на любой тариф" }),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "Выбрать повод «День рождения»" })
     .click();
@@ -48,8 +54,15 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(result.getByText("Рассчитывается индивидуально")).toBeVisible();
   await expect(result.getByText(/^72\s000\s₽$/)).toBeVisible();
 
-  await calculator.getByRole("link", { name: "Обсудить заказ" }).click();
-  const form = page.getByRole("form", { name: "Создадим вашу историю" });
+  const dialog = page.getByRole("dialog", { name: "Создадим вашу историю" });
+  await expect(dialog).toBeHidden();
+  const orderButton = calculator.getByRole("button", { name: "Заказать игру" });
+  await orderButton.scrollIntoViewIfNeeded();
+  const scrollBefore = await page.evaluate(() => scrollY);
+  await orderButton.click();
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
+  const form = dialog.getByRole("form", { name: "Создадим вашу историю" });
   await form.getByText("Параметры игры", { exact: true }).click();
   await form
     .getByRole("checkbox", { name: "Указать предпочтительный баланс" })
@@ -79,4 +92,16 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(draft).toHaveValue(/Социальное взаимодействие: 5\/5/);
   await expect(draft).toHaveValue(/Дополнительные услуги: Требуется площадка/);
   await expect(draft).toHaveValue(/Предварительная стоимость игры: 72\s000\s₽/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(orderButton).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
+  await page
+    .getByRole("region", { name: "Готовы обсудить игру?" })
+    .getByRole("button", { name: "Заказать игру" })
+    .click();
+  await expect(dialog).toBeVisible();
+  await expect(form.getByLabel("Имя", { exact: true })).toHaveValue("Тест");
+  await dialog.getByRole("button", { name: "Закрыть" }).click();
+  await expect(dialog).toBeHidden();
 });

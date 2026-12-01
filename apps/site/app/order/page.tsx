@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
 import {
   Button,
   ButtonLink,
@@ -35,7 +41,7 @@ import {
   parseParticipants,
   rubles,
 } from "./order-pricing";
-import { Offers, ProcessAndFaq, Tariffs } from "./OrderSections";
+import { PricingNotes, ProcessAndFaq, Tariffs } from "./OrderSections";
 import styles from "./order.module.css";
 
 const frames = ["system", "asym", "double", "system"] as const;
@@ -46,6 +52,8 @@ export default function OrderPage() {
   const [today, setToday] = useState("");
   const [draft, setDraft] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
+  const requestDialog = useRef<HTMLDialogElement>(null);
+  const requestOpener = useRef<HTMLButtonElement>(null);
   useEffect(() => setToday(moscowDate()), []);
 
   function update<Key extends keyof OrderChoices>(
@@ -136,10 +144,12 @@ export default function OrderPage() {
     }
   }
 
-  function showForm(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-      return;
-    if (!choices.tier) update("tier", tier.id);
+  function showForm(event: MouseEvent<HTMLButtonElement>, useEstimate = false) {
+    const dialog = requestDialog.current;
+    if (!dialog || dialog.open) return;
+    if (useEstimate && !choices.tier) update("tier", tier.id);
+    requestOpener.current = event.currentTarget;
+    dialog.showModal();
   }
 
   return (
@@ -163,7 +173,13 @@ export default function OrderPage() {
             <ButtonLink className={styles.primary} size="lg" href="#tariffs">
               Рассчитать стоимость
             </ButtonLink>
-            <ButtonLink href="#request">Обсудить мероприятие</ButtonLink>
+            <Button
+              aria-haspopup="dialog"
+              aria-controls="request"
+              onClick={showForm}
+            >
+              Заказать игру
+            </Button>
           </div>
           <figure className={styles.heroPhoto}>
             <img
@@ -221,8 +237,11 @@ export default function OrderPage() {
         </ButtonLink>
       </section>
 
-      <Tariffs selected={choices.tier} onSelect={(id) => update("tier", id)} />
-      <Offers />
+      <Tariffs
+        selected={choices.tier}
+        onSelect={(id) => update("tier", id)}
+        onRequest={showForm}
+      />
 
       <section
         id="calculator"
@@ -266,7 +285,8 @@ export default function OrderPage() {
               />
               <Text>
                 Промокод, повторный заказ и накопленную реферальную скидку
-                подтверждает мастерская.
+                подтверждает мастерская.{" "}
+                <a href="#discounts-title">Как получить скидку</a>
               </Text>
               <ExtraFields choices={choices} update={update} tier={tier} />
               <Text>
@@ -381,34 +401,57 @@ export default function OrderPage() {
                   <Text>{nextTier.features.slice(0, 3).join(" ")}</Text>
                 </div>
               )}
-              <ButtonLink
+              <Button
                 className={styles.primary}
-                href="#request"
-                onClick={showForm}
+                aria-haspopup="dialog"
+                aria-controls="request"
+                onClick={(event) => showForm(event, true)}
               >
-                Обсудить заказ
-              </ButtonLink>
+                Заказать игру
+              </Button>
             </div>
           </Card>
         </div>
       </section>
 
+      <PricingNotes />
       <ProcessAndFaq />
 
-      <section
-        id="request"
-        aria-labelledby="request-title"
-        className={styles.stack}
-      >
-        <Card
-          frame="system"
-          telemetry
-          reveal={false}
-          className={styles.requestCard}
+      <section aria-labelledby="request-action-title" className={styles.stack}>
+        <Heading id="request-action-title">Готовы обсудить игру?</Heading>
+        <Text>
+          Расскажите о мероприятии. Мы обсудим идею, формат и итоговую
+          стоимость.
+        </Text>
+        <Button
+          size="lg"
+          className={styles.primary}
+          aria-haspopup="dialog"
+          aria-controls="request"
+          onClick={showForm}
         >
+          Заказать игру
+        </Button>
+      </section>
+
+      <dialog
+        id="request"
+        ref={requestDialog}
+        aria-labelledby="request-title"
+        aria-describedby="request-intro"
+        className={`edem-dialog ${styles.orderDialog}`}
+        onClose={() => requestOpener.current?.focus({ preventScroll: true })}
+      >
+        <ControlBorder />
+        <div className={`edem-dialog__body ${styles.dialogBody}`}>
           <div className={styles.stack}>
-            <Heading id="request-title">Создадим вашу историю</Heading>
-            <Text>
+            <div className={styles.dialogHeader}>
+              <Heading id="request-title">Создадим вашу историю</Heading>
+              <Button size="sm" onClick={() => requestDialog.current?.close()}>
+                Закрыть
+              </Button>
+            </div>
+            <Text id="request-intro">
               Расскажите о вашем мероприятии. Мы обсудим детали, предложим
               концепцию и согласуем итоговую стоимость.
             </Text>
@@ -518,8 +561,8 @@ export default function OrderPage() {
               </div>
             )}
           </div>
-        </Card>
-      </section>
+        </div>
+      </dialog>
     </PageShell>
   );
 }
