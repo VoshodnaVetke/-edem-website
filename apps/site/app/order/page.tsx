@@ -149,10 +149,15 @@ export default function OrderPage() {
     }
   }
 
-  function showForm(event: MouseEvent<HTMLButtonElement>, useEstimate = false) {
+  function showForm(
+    event: MouseEvent<HTMLButtonElement>,
+    selection?: { key: "occasion" | "tier"; value: string },
+  ) {
     const dialog = requestDialog.current;
     if (!dialog || dialog.open) return;
-    if (useEstimate && !choices.tier) update("tier", tier.id);
+    if (selection && choices[selection.key] !== selection.value) {
+      update(selection.key, selection.value);
+    }
     requestOpener.current = event.currentTarget;
     dialog.showModal();
   }
@@ -206,15 +211,12 @@ export default function OrderPage() {
                   </Text>
                 )}
                 <Text>{text}</Text>
-                <Button
-                  aria-label={`Выбрать повод «${title}»`}
-                  selected={choices.occasion === id}
-                  onClick={() =>
-                    update("occasion", choices.occasion === id ? "" : id)
+                <OrderButton
+                  label={`Заказать игру — повод «${title}»`}
+                  onClick={(event) =>
+                    showForm(event, { key: "occasion", value: id })
                   }
-                >
-                  {choices.occasion === id ? "Повод выбран" : "Выбрать повод"}
-                </Button>
+                />
               </div>
             </Card>
           ))}
@@ -240,9 +242,9 @@ export default function OrderPage() {
       </section>
 
       <Tariffs
-        selected={choices.tier}
-        onSelect={(id) => update("tier", id)}
-        onRequest={showForm}
+        onRequest={(event, tierId) =>
+          showForm(event, tierId ? { key: "tier", value: tierId } : undefined)
+        }
       />
 
       <section
@@ -403,7 +405,11 @@ export default function OrderPage() {
                   <Text>{nextTier.features.slice(0, 3).join(" ")}</Text>
                 </div>
               )}
-              <OrderButton onClick={(event) => showForm(event, true)} />
+              <OrderButton
+                onClick={(event) =>
+                  showForm(event, { key: "tier", value: tier.id })
+                }
+              />
             </div>
           </Card>
         </div>

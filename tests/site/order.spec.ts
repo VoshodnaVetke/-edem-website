@@ -16,10 +16,34 @@ test("the order calculator applies eligible discounts and carries choices into t
       .locator("#tariffs")
       .getByRole("heading", { name: "Скидки до 20% на любой тариф" }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Выбрать повод «День рождения»" })
-    .click();
-  await page.getByRole("button", { name: "Выбрать тариф «Эконом»" }).click();
+  const dialog = page.getByRole("dialog", { name: "Создадим вашу историю" });
+  const form = dialog.getByRole("form", { name: "Создадим вашу историю" });
+  await expect(dialog).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: /^Заказать игру — повод/ }),
+  ).toHaveCount(4);
+  await expect(
+    page.getByRole("button", { name: /^Заказать игру — тариф/ }),
+  ).toHaveCount(4);
+  const birthdayButton = page.getByRole("button", {
+    name: "Заказать игру — повод «День рождения»",
+  });
+  await birthdayButton.click();
+  await expect(dialog).toBeVisible();
+  await expect(form.getByLabel("Повод мероприятия")).toHaveValue("birthday");
+  await page.keyboard.press("Escape");
+  await expect(birthdayButton).toBeFocused();
+  const economyButton = page.getByRole("button", {
+    name: "Заказать игру — тариф «Эконом»",
+  });
+  await economyButton.click();
+  await expect(dialog).toBeVisible();
+  await expect(form.getByLabel("Тариф", { exact: true })).toHaveValue(
+    "economy",
+  );
+  await expect(form.getByLabel("Повод мероприятия")).toHaveValue("birthday");
+  await page.keyboard.press("Escape");
+  await expect(economyButton).toBeFocused();
 
   const result = calculator.getByRole("article").nth(1);
   await calculator
@@ -54,11 +78,10 @@ test("the order calculator applies eligible discounts and carries choices into t
   await expect(result.getByText("Рассчитывается индивидуально")).toBeVisible();
   await expect(result.getByText(/^72\s000\s₽$/)).toBeVisible();
 
-  const dialog = page.getByRole("dialog", { name: "Создадим вашу историю" });
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("button", { name: "Заказать игру" })).toHaveCount(
-    5,
-  );
+  await expect(
+    page.getByRole("button", { name: "Заказать игру", exact: true }),
+  ).toHaveCount(5);
   const formatsButton = page
     .getByRole("region", { name: "Форматы игры" })
     .getByRole("button", { name: "Заказать игру" });
@@ -72,7 +95,6 @@ test("the order calculator applies eligible discounts and carries choices into t
   await orderButton.click();
   await expect(dialog).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBefore);
-  const form = dialog.getByRole("form", { name: "Создадим вашу историю" });
   await form.getByText("Параметры игры", { exact: true }).click();
   await form
     .getByRole("checkbox", { name: "Указать предпочтительный баланс" })

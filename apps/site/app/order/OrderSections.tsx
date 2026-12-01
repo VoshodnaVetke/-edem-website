@@ -1,4 +1,4 @@
-import type { MouseEventHandler } from "react";
+import type { MouseEvent, MouseEventHandler } from "react";
 import { Button, ButtonLink, Card, Heading, Text } from "@edem/ui";
 import {
   discounts,
@@ -28,8 +28,10 @@ function List({ items }: { items: readonly string[] }) {
 }
 
 export function OrderButton({
+  label,
   onClick,
 }: {
+  label?: string;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   return (
@@ -38,6 +40,7 @@ export function OrderButton({
       className={styles.primary}
       aria-haspopup="dialog"
       aria-controls="request"
+      aria-label={label}
       onClick={onClick}
     >
       Заказать игру
@@ -46,13 +49,9 @@ export function OrderButton({
 }
 
 export function Tariffs({
-  selected,
-  onSelect,
   onRequest,
 }: {
-  selected: string;
-  onSelect: (id: string) => void;
-  onRequest: MouseEventHandler<HTMLButtonElement>;
+  onRequest: (event: MouseEvent<HTMLButtonElement>, tier?: string) => void;
 }) {
   return (
     <section
@@ -104,13 +103,10 @@ export function Tariffs({
                   </li>
                 ))}
               </ul>
-              <Button
-                aria-label={`Выбрать тариф «${tier.name}»`}
-                selected={selected === tier.id}
-                onClick={() => onSelect(tier.id)}
-              >
-                {selected === tier.id ? "Тариф выбран" : "Выбрать тариф"}
-              </Button>
+              <OrderButton
+                label={`Заказать игру — тариф «${tier.name}»`}
+                onClick={(event) => onRequest(event, tier.id)}
+              />
             </div>
           </Card>
         ))}
