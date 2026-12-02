@@ -19,6 +19,7 @@ import {
 } from "@edem/ui";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
+import { socialLinks } from "../../config/social-links";
 import layout from "../../styles/page-layout.module.css";
 import styles from "./collaboration.module.css";
 
@@ -180,10 +181,10 @@ export default function CollaborationPage() {
                   которые ваша мастерская группа проводит самостоятельно.
                 </Text>
                 <nav aria-label="Соцсети «Эдема»" className={layout.actions}>
-                  <ButtonLink href="https://t.me/grand_eden" size="sm">
+                  <ButtonLink href={socialLinks.telegram} size="sm">
                     Telegram
                   </ButtonLink>
-                  <ButtonLink href="https://vk.ru/grandeden" size="sm">
+                  <ButtonLink href={socialLinks.vk} size="sm">
                     ВК
                   </ButtonLink>
                 </nav>

@@ -6,6 +6,7 @@ export const photoPath = `${deployment.basePath}/images/games`;
 export const games: {
   slug: string;
   title: string;
+  archiveCover?: string;
   frame: CardProps["frame"];
   albums: string[];
   summary: string;
@@ -57,6 +58,7 @@ export const games: {
   },
   {
     slug: "parad-tehnologiy",
+    archiveCover: "parad-tehnologiy/0073.webp",
     title: "Парад технологий",
     frame: "double",
     albums: ["https://vk.ru/album-224149467_305437371"],
@@ -78,6 +80,7 @@ export const games: {
   },
   {
     slug: "teni-vostochnogo-goroda",
+    archiveCover: "teni-vostochnogo-goroda/0135.webp",
     title: "Тени Восточного города",
     frame: "system",
     albums: ["https://vk.ru/album-224149467_308118503"],
@@ -114,3 +117,10 @@ export const games: {
     focus: { social: 5, combat: 2, systems: 3 },
   },
 ];
+
+export function gameArchiveCover({
+  slug,
+  archiveCover,
+}: (typeof games)[number]) {
+  return `${photoPath}/${archiveCover ?? `${slug}.webp`}`;
+}

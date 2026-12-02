@@ -5,7 +5,7 @@ import { siteHref } from "./site-href";
 const home: NavigationItem = { label: "Главная", href: siteHref("/") };
 const games: NavigationItem = { label: "Наши игры", href: siteHref("/games") };
 const world: NavigationItem = { label: "Вселенная", href: siteHref("/world") };
-const order: NavigationItem = {
+export const order: NavigationItem = {
   label: "Заказать игру",
   href: siteHref("/order"),
 };

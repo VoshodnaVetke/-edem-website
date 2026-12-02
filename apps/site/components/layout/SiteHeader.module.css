@@ -2,3 +2,24 @@
   inline-size: auto;
   block-size: clamp(2.75rem, 4vw, 3rem);
 }
+
+@media (max-width: 40.625rem) {
+  .header :global(.edem-navigation__bar) {
+    padding-inline: 0;
+    gap: 0.5rem;
+  }
+
+  .header :global(.edem-navigation__actions) {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .logo {
+    block-size: 2.125rem;
+  }
+
+  .header :global(.edem-navigation__actions .edem-button) {
+    padding-inline: 0.5rem;
+  }
+}
