@@ -6,6 +6,7 @@ import deployment from "../../config/deployment.json";
 import {
   desktopSiteNavigation,
   mobileSiteNavigation,
+  order,
   siteNavigation,
 } from "../../config/navigation";
 import { siteHref } from "../../config/site-href";
@@ -14,12 +15,12 @@ import styles from "./SiteHeader.module.css";
 
 /** Single approved Navigation C for desktop, dialogs and fixed mobile tabs. */
 export function SiteHeader() {
-  const pathname = usePathname();
+  const currentHref = siteHref(usePathname());
 
   return (
     <div className="site-header-shell">
       <Navigation
-        className="edem-layout site-header"
+        className={`edem-layout site-header ${styles.header}`}
         brand={
           <img
             className={styles.logo}
@@ -31,9 +32,10 @@ export function SiteHeader() {
         }
         brandHref={siteHref("/")}
         items={siteNavigation}
+        primaryAction={currentHref === order.href ? undefined : order}
         desktopItems={desktopSiteNavigation}
         bottomItems={mobileSiteNavigation}
-        currentHref={siteHref(pathname)}
+        currentHref={currentHref}
       />
       <SiteProgress />
     </div>

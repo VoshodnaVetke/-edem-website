@@ -55,12 +55,6 @@
   margin: 0;
 }
 
-.announcementCover {
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
 .teamCard:global(.edem-card) {
   --edem-surface-fill: var(--edem-color-background);
 }

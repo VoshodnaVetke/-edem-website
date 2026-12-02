@@ -29,6 +29,7 @@ export interface NavigationProps
   bottomItems?: readonly NavigationItem[];
   currentHref?: string;
   account?: NavigationItem;
+  primaryAction?: NavigationItem;
   onSearch?: (
     query: string,
     signal: AbortSignal,
@@ -141,6 +142,7 @@ export function Navigation({
   bottomItems = [],
   currentHref,
   account,
+  primaryAction,
   onSearch,
   className,
   ...props
@@ -227,6 +229,11 @@ export function Navigation({
           {links(desktopItems ?? items)}
         </nav>
         <div className="edem-navigation__actions">
+          {primaryAction && (
+            <ButtonLink href={primaryAction.href} size="sm">
+              {primaryAction.label}
+            </ButtonLink>
+          )}
           <Button
             ref={menuButton}
             aria-controls={menuId}

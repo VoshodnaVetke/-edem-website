@@ -1,20 +1,81 @@
 .home {
   display: grid;
   gap: var(--edem-site-section-space);
-  padding-block: var(--edem-site-section-space);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) var(--edem-site-section-space);
 }
 
-.heroTitle {
-  text-transform: uppercase;
+.split {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.heroActions {
+@media (min-width: 48rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+}
+
+.media {
+  position: relative;
+  min-inline-size: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.media img,
+.storyCover {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+.media img {
+  block-size: 100%;
+}
+
+.storyCover {
+  aspect-ratio: 3 / 2;
+}
+
+.panel,
+.storyCard {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+  --edem-surface-fill: var(--edem-color-background);
+}
+
+.accent,
+.actions > a:not(:global(.edem-button)) {
+  color: var(--edem-color-accent-primary);
+}
+
+.actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--edem-card-gap);
 }
 
-.accent {
-  color: var(--edem-color-accent-primary);
+.actions > a {
+  max-inline-size: 100%;
+}
+
+.offerFeatures {
+  padding-inline-start: 1.25em;
+  margin-block: 0;
+}
+
+.review,
+.review blockquote {
+  margin: 0;
+}
+
+.review figcaption {
+  margin-block-start: 0.75em;
+  color: var(--edem-color-text-secondary);
+}
+
+.firstGameIntro:global(.edem-card) :global(.edem-card-content__inner) {
+  padding: 48px clamp(28px, 4vw, 56px) 64px;
 }
