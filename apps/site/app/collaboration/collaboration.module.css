@@ -209,22 +209,33 @@
 }
 
 @media (width < 48rem) {
+  .hero {
+    min-block-size: auto;
+    padding: 0;
+  }
+
+  .photo {
+    position: relative;
+    inset: auto;
+  }
+
   .photo img {
-    object-position: 62% 42%;
+    display: block;
+    height: auto;
+    filter: brightness(1.16);
   }
 
   .photo::after {
     background: linear-gradient(
       to bottom,
-      rgb(5 7 12 / 10%),
-      rgb(5 7 12 / 24%) 23%,
-      rgb(5 7 12 / 92%) 38%,
-      rgb(5 7 12 / 98%) 92%
+      transparent 72%,
+      var(--edem-color-surface)
     );
   }
 
   .heroCopy {
-    padding-block-start: 9rem;
+    margin-block-start: -1.25rem;
+    padding: 0 1.25rem 1.5rem;
   }
 }
 
