@@ -92,9 +92,6 @@ export default function CollaborationPage() {
               width={1440}
               height={960}
             />
-            <figcaption className={styles.photoCredit}>
-              «Казино Мефиса». Игра мастерской группы «Эдем»
-            </figcaption>
           </figure>
           <div className={styles.heroCopy}>
             <Heading level={2}>

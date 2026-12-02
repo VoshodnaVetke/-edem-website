@@ -38,18 +38,6 @@
   content: "";
 }
 
-.photoCredit {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 8%;
-  inset-inline-end: 1.25rem;
-  max-inline-size: calc(100% - 2.5rem);
-  padding: 0.3rem 0.55rem;
-  background: rgb(5 7 12 / 86%);
-  color: var(--edem-color-text-primary);
-  font-size: var(--edem-type-system-size);
-}
-
 .heroCopy {
   display: grid;
   justify-items: start;

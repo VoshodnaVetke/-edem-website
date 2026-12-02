@@ -187,13 +187,13 @@ export default function OrderPage() {
           </div>
           <figure className={styles.heroPhoto}>
             <img
-              src={`${deployment.basePath}/images/games/parad-tehnologiy/0004.webp`}
-              width={1440}
-              height={960}
-              alt="Участники ролевой игры разговаривают в зале"
+              src={`${deployment.basePath}/images/games/kazn-ognya-vechnogo.webp`}
+              width={1600}
+              height={1066}
+              alt="Четыре участника в образах персонажей позируют на красном диване"
               fetchPriority="high"
             />
-            <figcaption>Кадр с игры «Парад технологий»</figcaption>
+            <figcaption>Обложка игры «Казнь Огня Вечного»</figcaption>
           </figure>
         </>
       }
