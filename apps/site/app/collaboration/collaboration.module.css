@@ -78,11 +78,9 @@
 
 .benefit {
   --edem-surface-fill: var(--edem-color-surface-raised);
-}
-
-.benefit:global(.edem-card)[data-frame] :global(.edem-card-content__inner) {
-  padding-block: clamp(4rem, 6cqi, 5.25rem);
-  padding-inline: clamp(2.625rem, 7cqi, 5.5rem);
+  --site-frame-min-start: clamp(4rem, 6cqi, 5.25rem);
+  --site-frame-min-end: var(--site-frame-min-start);
+  --site-frame-padding-inline: clamp(2.625rem, 7cqi, 5.5rem);
 }
 
 .benefit :global(.edem-card-telemetry) {

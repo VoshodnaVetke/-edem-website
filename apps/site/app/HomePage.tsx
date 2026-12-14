@@ -120,7 +120,7 @@ function TopicCards({
         <Card
           telemetry
           key={title}
-          className={`edem-span--${span} ${styles.panel}`}
+          className={`edem-span--${span} ${styles.panel} ${layout.frameClearance}`}
         >
           <div className={layout.cardBody}>
             <Heading level={3}>{title}</Heading>
@@ -285,7 +285,7 @@ export function HomePage() {
                   key={game.slug}
                   href={siteHref(`/games/${game.slug}`)}
                   frame={game.frame}
-                  className={`edem-span--third ${styles.storyCard}`}
+                  className={`edem-span--third ${styles.storyCard} ${layout.frameClearance}`}
                 >
                   <div className={layout.cardBody}>
                     <img
@@ -353,7 +353,7 @@ export function HomePage() {
               telemetry
               frame="double"
               accent="cyan"
-              className={`edem-span--intro ${styles.panel}`}
+              className={`edem-span--intro ${styles.panel} ${layout.frameClearance}`}
             >
               <div className={layout.cardBody}>
                 <Heading level={3}>
@@ -391,7 +391,10 @@ export function HomePage() {
                 </div>
               </div>
             </Card>
-            <Card telemetry className={`edem-span--aside ${styles.panel}`}>
+            <Card
+              telemetry
+              className={`edem-span--aside ${styles.panel} ${layout.frameClearance}`}
+            >
               <div className={layout.cardBody}>
                 <Heading level={3}>Станьте частью нашего мира</Heading>
                 <Text>

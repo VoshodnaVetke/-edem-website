@@ -70,6 +70,15 @@
   min-inline-size: 0;
 }
 
+.calculator > :global(.edem-card) {
+  --site-frame-padding-inline: clamp(2rem, 11cqi, 4.5rem);
+  --site-frame-min-end: clamp(3rem, 8cqi, 4.5rem);
+}
+
+.calculator :global(.edem-field) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tier {
   --edem-surface-fill: var(--edem-color-surface);
 }
@@ -511,6 +520,10 @@
 
   section.stack + section.stack {
     margin-block-start: 2rem;
+  }
+
+  .calculator > :global(.edem-card) {
+    --site-frame-min-end: 2.5rem;
   }
 
   .heroCtas {

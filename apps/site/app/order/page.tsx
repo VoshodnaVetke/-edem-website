@@ -47,6 +47,7 @@ import {
   ProcessAndFaq,
   Tariffs,
 } from "./OrderSections";
+import layout from "../../styles/page-layout.module.css";
 import styles from "./order.module.css";
 
 const frames = ["system", "asym", "double", "system"] as const;
@@ -262,7 +263,12 @@ export default function OrderPage() {
           стоимость разработки и проведения.
         </Text>
         <div className={styles.calculator}>
-          <Card frame="system" telemetry reveal={false}>
+          <Card
+            frame="system"
+            telemetry
+            reveal={false}
+            className={layout.frameClearance}
+          >
             <div className={styles.stack}>
               <Heading level={3}>Параметры мероприятия</Heading>
               <EventFields

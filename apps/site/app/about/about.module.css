@@ -110,9 +110,10 @@
   padding: clamp(1.5rem, 8cqi, 2.75rem);
 }
 
-.member:global(.edem-card[data-frame="asym"])
-  :global(.edem-card-content__inner) {
-  padding: clamp(1.5rem, 3cqi, 2.5rem) clamp(2rem, 5cqi, 4rem);
+.member:global(.edem-card[data-frame="asym"]) {
+  --site-frame-min-start: clamp(1.5rem, 3cqi, 2.5rem);
+  --site-frame-min-end: var(--site-frame-min-start);
+  --site-frame-padding-inline: clamp(2rem, 5cqi, 4rem);
 }
 
 .formatLayers {
@@ -272,6 +273,7 @@
 
 .profile {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   min-inline-size: 0;
   align-self: stretch;
@@ -299,7 +301,8 @@
   color: var(--edem-color-background);
   font: 700 0.75rem/1.4 var(--font-mono);
   letter-spacing: 0.04em;
-  white-space: nowrap;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 .roleNote::before {

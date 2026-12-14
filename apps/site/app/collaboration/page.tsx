@@ -124,7 +124,7 @@ export default function CollaborationPage() {
             frame="system"
             telemetry
             reveal={false}
-            className={styles.benefit}
+            className={`${styles.benefit} ${layout.frameClearance}`}
           >
             <div className={styles.benefitLayout}>
               <Heading level={3}>Своя страница мастерской группы</Heading>
@@ -159,7 +159,7 @@ export default function CollaborationPage() {
             frame="double"
             telemetry
             reveal={false}
-            className={styles.benefit}
+            className={`${styles.benefit} ${layout.frameClearance}`}
           >
             <div className={styles.benefitLayout}>
               <Heading level={3}>
@@ -195,7 +195,7 @@ export default function CollaborationPage() {
             frame="asym"
             telemetry
             reveal={false}
-            className={styles.benefit}
+            className={`${styles.benefit} ${layout.frameClearance}`}
           >
             <div className={styles.benefitLayout}>
               <Heading level={3}>Совместные игры</Heading>
@@ -233,7 +233,7 @@ export default function CollaborationPage() {
           frame="system"
           telemetry
           reveal={false}
-          className={styles.benefit}
+          className={`${styles.benefit} ${layout.frameClearance}`}
         >
           <div className={styles.benefitCopy}>
             <Text>Мы рассчитываем на взаимную поддержку.</Text>
