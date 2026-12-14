@@ -83,7 +83,6 @@
   :is(
     :global(.edem-card-glitch),
     :global(.edem-frame__glitch),
-    :global(.edem-frame__detail2),
     :global(.edem-card-effects__scan)
   ) {
   display: none;

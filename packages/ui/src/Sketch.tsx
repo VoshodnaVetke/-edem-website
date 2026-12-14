@@ -175,7 +175,7 @@ export function Frame({
             key={i}
             className={`edem-frame__${p.kind}`}
             d={p.d}
-            seed={stableSeed(seed) + i}
+            seed={stableSeed(seed) + (p.kind === "inner" ? 4 : i)}
             preset={
               p.kind === "border"
                 ? "border"
