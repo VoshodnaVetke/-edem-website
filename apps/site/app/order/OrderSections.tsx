@@ -88,7 +88,7 @@ export function Tariffs({
               <Text className={styles.price}>{rubles(tier.base)}</Text>
               <Text>+ {rubles(tier.perPerson)} за участника</Text>
               <Text>
-                <strong>{tier.duration}</strong>
+                <strong className="edem-type-accent">{tier.duration}</strong>
               </Text>
               {index > 0 && (
                 <Text>Всё из тарифа «{tiers[index - 1].name}», а также</Text>
@@ -97,7 +97,9 @@ export function Tariffs({
                 {tier.features.map((feature, i) => (
                   <li key={feature}>
                     {tier.id === "premium" && i === 0 ? (
-                      <strong className={styles.accent}>{feature}</strong>
+                      <strong className={`edem-type-accent ${styles.accent}`}>
+                        {feature}
+                      </strong>
                     ) : (
                       feature
                     )}
@@ -224,8 +226,10 @@ function PricingOffers() {
       <ul className={styles.discountGrid}>
         {discounts.map(({ id, title, percent, text }) => (
           <li key={id}>
-            <strong className={styles.discountValue}>−{percent}%</strong>
-            <strong>{title}</strong>
+            <strong className={`edem-type-accent ${styles.discountValue}`}>
+              −{percent}%
+            </strong>
+            <strong className="edem-type-accent">{title}</strong>
             <Text>{text}</Text>
           </li>
         ))}
@@ -267,13 +271,14 @@ export function PricingNotes() {
         <div className={styles.pricingNote} data-framed-copy>
           <Heading level={3}>Когда можно провести игру?</Heading>
           <Text>
-            <strong>От одного месяца</strong> — стандартный срок подготовки.
+            <strong className="edem-type-accent">От одного месяца</strong> —
+            стандартный срок подготовки.
           </Text>
           <Text>
-            <strong>Менее месяца</strong> — доплата {rushPercent}% от исходной
-            стоимости игры. Срочный заказ зависит от масштаба игры и
-            загруженности мастерской. Надбавка не распространяется на отдельно
-            оплачиваемые услуги.
+            <strong className="edem-type-accent">Менее месяца</strong> — доплата{" "}
+            {rushPercent}% от исходной стоимости игры. Срочный заказ зависит от
+            масштаба игры и загруженности мастерской. Надбавка не
+            распространяется на отдельно оплачиваемые услуги.
           </Text>
         </div>
       </div>
@@ -289,7 +294,7 @@ export function ProcessAndFaq() {
         <ol className={styles.timeline}>
           {stages.map(({ title, text }) => (
             <li key={title}>
-              <strong>{title}</strong>
+              <strong className="edem-type-accent">{title}</strong>
               <Text>{text}</Text>
             </li>
           ))}

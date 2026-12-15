@@ -153,7 +153,7 @@ export function HomePage() {
                 Проживите историю, которую{" "}
                 <span className={styles.accent}>создаёте сами</span>
               </Heading>
-              <Text>
+              <Text variant="lead">
                 Станьте детективом, влиятельным политиком, главой преступной
                 организации или героем совершенно другого мира.
               </Text>
@@ -371,10 +371,12 @@ export function HomePage() {
                 </Text>
                 <ul className={styles.offerFeatures}>
                   <li>
-                    <strong>Любой сеттинг</strong>
+                    <strong className="edem-type-accent">Любой сеттинг</strong>
                   </li>
                   <li>
-                    <strong>Индивидуальная разработка</strong>
+                    <strong className="edem-type-accent">
+                      Индивидуальная разработка
+                    </strong>
                   </li>
                   <li>Организация игры под ключ</li>
                   <li>Скидки до {discountLimit}%</li>

@@ -176,8 +176,10 @@ export default function OrderPage() {
             <li>Любой сеттинг</li>
             <li>Индивидуальный сценарий</li>
             <li>
-              <strong>От {rubles(tiers[0].base)}</strong> + стоимость за
-              участников
+              <strong className="edem-type-accent">
+                От {rubles(tiers[0].base)}
+              </strong>{" "}
+              + стоимость за участников
             </li>
             <li>Стандартный срок подготовки — один месяц</li>
           </ul>

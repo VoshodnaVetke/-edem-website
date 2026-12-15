@@ -99,7 +99,7 @@ export default function CollaborationPage() {
             <Heading level={2}>
               Расскажем о вашей команде и её играх на нашем сайте
             </Heading>
-            <Text>
+            <Text variant="lead">
               <strong>Размещение для партнёров бесплатное</strong>, в том числе
               для игр, которые вы проводите самостоятельно.
             </Text>
@@ -164,7 +164,10 @@ export default function CollaborationPage() {
           >
             <div className={styles.benefitLayout}>
               <Heading level={3}>
-                <strong>Бесплатное продвижение</strong> ваших игр
+                <strong className="edem-type-accent">
+                  Бесплатное продвижение
+                </strong>{" "}
+                ваших игр
               </Heading>
               <figure className={styles.benefitMedia}>
                 <img
@@ -240,12 +243,17 @@ export default function CollaborationPage() {
             <Text>Мы рассчитываем на взаимную поддержку.</Text>
             <ul className={styles.termsList}>
               <li>
-                <strong>Делиться анонсами «Эдема»</strong> в своих соцсетях.
+                <strong className="edem-type-accent">
+                  Делиться анонсами «Эдема»
+                </strong>{" "}
+                в своих соцсетях.
               </li>
               <li>
                 Быть открытыми к тому, чтобы{" "}
-                <strong>обмениваться опытом</strong>, вместе организовывать и
-                проводить игры.
+                <strong className="edem-type-accent">
+                  обмениваться опытом
+                </strong>
+                , вместе организовывать и проводить игры.
               </li>
             </ul>
             <Text>
