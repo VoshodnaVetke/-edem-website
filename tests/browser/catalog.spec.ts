@@ -76,6 +76,22 @@ test("buttons distinguish persistent selection, hover and keyboard focus", async
   );
   await expect(chip).toHaveCSS("outline-style", "none");
 });
+test("card hover keeps local shine without scanning across text", async ({
+  page,
+}) => {
+  const card = page
+    .locator(".edem-card")
+    .filter({
+      has: page.locator(".edem-card-effects__shine"),
+    })
+    .first();
+  await card.hover();
+  await expect(card.locator(".edem-card-effects__shine")).toHaveCSS(
+    "opacity",
+    "1",
+  );
+  await expect(page.locator(".edem-card-effects__scan")).toHaveCount(0);
+});
 test("link-card lift and outline never alter its SVG fill", async ({
   page,
 }) => {

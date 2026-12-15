@@ -88,12 +88,7 @@
   padding-block-end: clamp(3rem, 8cqi, 4.5rem);
 }
 
-.stack
-  :is(
-    :global(.edem-card-glitch),
-    :global(.edem-frame__glitch),
-    :global(.edem-card-effects__scan)
-  ) {
+.stack :is(:global(.edem-card-glitch), :global(.edem-frame__glitch)) {
   display: none;
 }
 

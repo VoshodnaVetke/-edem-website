@@ -22,6 +22,7 @@ import { siteHref } from "../config/site-href";
 import { socialLinks } from "../config/social-links";
 import { useUpcomingGame } from "../config/use-upcoming-game";
 import layout from "../styles/page-layout.module.css";
+import { GamePreviewTags } from "./games/GameTagList";
 import { tiers } from "./order/order-data";
 import { discountLimit, rubles } from "./order/order-pricing";
 import styles from "./home.module.css";
@@ -296,6 +297,7 @@ export function HomePage() {
                       decoding="async"
                     />
                     <Heading level={3}>{game.title}</Heading>
+                    <GamePreviewTags tagIds={game.tagIds} />
                     <Text>{game.summary.split("\n\n")[0]}</Text>
                   </div>
                 </LinkCard>

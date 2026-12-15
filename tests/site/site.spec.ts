@@ -92,7 +92,13 @@ test("the homepage leads to the archive and its game galleries", async ({
     const players = slug === "ad-na-zemle" ? "up-to-20" : "20-to-40";
     await expect(card.getByRole("listitem")).toHaveText([
       "Кабинетная",
-      "Москва",
+      slug === "kazn-ognya-vechnogo"
+        ? "Политические интриги"
+        : slug === "kazino-mefisa"
+          ? "Тайны и заговоры"
+          : slug === "parad-tehnologiy"
+            ? "Корпоративная конкуренция"
+            : "Криминальные разборки",
       "16+",
     ]);
     await expect(card.locator("[data-tag-id]")).toHaveCount(3);
@@ -337,7 +343,7 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
     ).toHaveCSS("stroke-width", "2.4px");
     await expect(page.locator(".edem-game-tag").first()).toHaveCSS(
       "min-height",
-      width === 390 ? "15px" : "30px",
+      "30px",
     );
   }
 });
@@ -1110,11 +1116,17 @@ test("homepage sections lead to the published routes", async ({
   await expect(
     main.getByRole("region", { name: "Истории глазами участников" }),
   ).toHaveCount(gameReviews.length >= 3 ? 1 : 0);
-  await expect(
-    main
-      .getByRole("region", { name: "Истории, которые уже случились" })
-      .getByRole("heading", { level: 3 }),
-  ).toHaveCount(3);
+  const pastStories = main.getByRole("region", {
+    name: "Истории, которые уже случились",
+  });
+  await expect(pastStories.getByRole("heading", { level: 3 })).toHaveCount(3);
+  const previewTags = pastStories.getByRole("list", { name: "Теги игры" });
+  await expect(previewTags).toHaveCount(3);
+  await expect(previewTags.nth(1).getByRole("listitem")).toHaveText([
+    "Кабинетная",
+    "Корпоративная конкуренция",
+    "16+",
+  ]);
   await expect(
     main.getByRole("link", { name: "Тарифы и условия" }),
   ).toHaveAttribute("href", `${exportedPath("/order")}#tariffs`);
