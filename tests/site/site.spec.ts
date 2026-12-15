@@ -796,6 +796,34 @@ test("the first and last articles link to the adjacent topic lists", async ({
   );
 });
 
+test("topic covers stack when the article list is narrow relative to the text", async ({
+  page,
+}) => {
+  for (const { width, textSize, stacked } of [
+    { width: 320, textSize: 200, stacked: true },
+    { width: 650, textSize: 200, stacked: true },
+    { width: 768, textSize: 100, stacked: false },
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(exportedPath("/world/topics/geography"));
+    await page.addStyleTag({ content: `html { font-size: ${textSize}%; }` });
+    await page.evaluate(() => document.fonts.ready);
+
+    const card = page.locator("[data-world-article-card]").first();
+    const cover = (await card.locator("img").boundingBox())!;
+    const heading = (await card.getByRole("heading").boundingBox())!;
+    if (stacked) {
+      expect(heading.y).toBeGreaterThanOrEqual(cover.y + cover.height);
+    } else {
+      expect(heading.x).toBeGreaterThanOrEqual(cover.x + cover.width);
+      expect(heading.y).toBeLessThan(cover.y + cover.height);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+});
+
 test("topic lists keep the next section beside the overview link on mobile", async ({
   page,
 }) => {
