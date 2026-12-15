@@ -48,6 +48,7 @@ import {
   Tariffs,
 } from "./OrderSections";
 import layout from "../../styles/page-layout.module.css";
+import requestForm from "../../styles/request-form.module.css";
 import styles from "./order.module.css";
 
 const frames = ["system", "asym", "double", "system"] as const;
@@ -440,13 +441,13 @@ export default function OrderPage() {
         ref={requestDialog}
         aria-labelledby="request-title"
         aria-describedby="request-intro"
-        className={`edem-dialog ${styles.orderDialog}`}
+        className={`edem-dialog ${requestForm.dialog}`}
         onClose={() => requestOpener.current?.focus({ preventScroll: true })}
       >
         <ControlBorder />
-        <div className={`edem-dialog__body ${styles.dialogBody}`}>
+        <div className={`edem-dialog__body ${requestForm.body}`}>
           <div className={styles.stack}>
-            <div className={styles.dialogHeader}>
+            <div className={requestForm.header}>
               <Heading id="request-title">Создадим вашу историю</Heading>
               <Button size="sm" onClick={() => requestDialog.current?.close()}>
                 Закрыть
@@ -514,9 +515,9 @@ export default function OrderPage() {
                   onChange={(event) => update("promo", event.target.value)}
                 />
               </div>
-              <label className={styles.select}>
+              <label className={requestForm.field}>
                 Дополнительные пожелания
-                <span className={styles.control}>
+                <span className={requestForm.control}>
                   <textarea rows={4} name="notes" />
                   <ControlBorder />
                 </span>
@@ -531,7 +532,7 @@ export default function OrderPage() {
                   После заполнения скопируйте готовую заявку и отправьте её в
                   Telegram.
                 </Text>
-                <Button type="submit" size="lg" className={styles.primary}>
+                <Button type="submit" size="lg" className={requestForm.primary}>
                   Подготовить заявку
                 </Button>
               </div>
@@ -541,9 +542,9 @@ export default function OrderPage() {
                 <Text role="status">
                   Заявка готова для отправки в Telegram.
                 </Text>
-                <label className={styles.select}>
+                <label className={requestForm.field}>
                   Текст заявки
-                  <span className={styles.control}>
+                  <span className={requestForm.control}>
                     <textarea readOnly value={draft} rows={8} />
                     <ControlBorder />
                   </span>

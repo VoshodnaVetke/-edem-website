@@ -151,3 +151,49 @@ test("the order calculator applies eligible discounts and carries choices into t
   await dialog.getByRole("button", { name: "Закрыть" }).click();
   await expect(dialog).toBeHidden();
 });
+
+test("request forms keep shared controls and readable mobile actions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/-edem-website/order/");
+  const primary = page
+    .getByRole("button", { name: "Заказать игру", exact: true })
+    .first();
+  const secondary = page.getByRole("link", { name: "Рассчитать стоимость" });
+  await expect(primary).toHaveCSS("font-size", "14px");
+  await expect(secondary).toHaveCSS("font-size", "14px");
+  expect((await primary.boundingBox())!.y).toBeLessThan(
+    (await secondary.boundingBox())!.y,
+  );
+  const primaryColor = await primary.evaluate(
+    (button) => getComputedStyle(button).color,
+  );
+  await primary.click();
+  const orderDialog = page.getByRole("dialog");
+  await expect(orderDialog).toBeVisible();
+  const select = page
+    .getByRole("combobox", { name: "Повод мероприятия" })
+    .last();
+  await select.focus();
+  await expect(select).toBeFocused();
+  await expect(select).toHaveCSS("min-block-size", "48px");
+  const fieldFont = await select.evaluate(
+    (element) => getComputedStyle(element).fontFamily,
+  );
+
+  await page.goto("/-edem-website/collaboration/");
+  const collaborationButton = page
+    .getByRole("button", { name: "Оставить заявку" })
+    .first();
+  await expect(collaborationButton).toHaveCSS("color", primaryColor);
+  await collaborationButton.click();
+  const collaborationDialog = page.getByRole("dialog");
+  const comment = collaborationDialog.getByRole("textbox", {
+    name: "Что ещё нам стоит знать?",
+  });
+  await comment.focus();
+  await expect(comment).toBeFocused();
+  await expect(comment).toHaveCSS("min-block-size", "48px");
+  await expect(comment).toHaveCSS("font-family", fieldFont);
+});

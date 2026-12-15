@@ -21,6 +21,7 @@ import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
 import { socialLinks } from "../../config/social-links";
 import layout from "../../styles/page-layout.module.css";
+import requestForm from "../../styles/request-form.module.css";
 import styles from "./collaboration.module.css";
 
 type Channel = "telegram" | "vk";
@@ -104,7 +105,7 @@ export default function CollaborationPage() {
             </Text>
             <Button
               size="lg"
-              className={styles.proposalButton}
+              className={requestForm.primary}
               aria-haspopup="dialog"
               aria-controls="proposal-dialog"
               onClick={showProposal}
@@ -266,7 +267,7 @@ export default function CollaborationPage() {
         <Text>Оставьте заявку, и мы напишем вам в Telegram или ВК.</Text>
         <Button
           size="lg"
-          className={styles.proposalButton}
+          className={requestForm.primary}
           aria-haspopup="dialog"
           aria-controls="proposal-dialog"
           onClick={showProposal}
@@ -278,15 +279,15 @@ export default function CollaborationPage() {
       <dialog
         id="proposal-dialog"
         ref={proposalDialog}
-        className={`edem-dialog ${styles.formPanel}`}
+        className={`edem-dialog ${requestForm.dialog}`}
         aria-labelledby="proposal-dialog-title"
         aria-describedby="proposal-dialog-intro"
         onClose={() => proposalOpener.current?.focus({ preventScroll: true })}
       >
         <ControlBorder />
-        <div className={`edem-dialog__body ${styles.dialogBody}`}>
+        <div className={`edem-dialog__body ${requestForm.body}`}>
           <div className={styles.formHeader}>
-            <div className={styles.dialogHeader}>
+            <div className={requestForm.header}>
               <Heading level={2} id="proposal-dialog-title">
                 Заявка на сотрудничество
               </Heading>
@@ -381,14 +382,18 @@ export default function CollaborationPage() {
               type="url"
               placeholder="https://"
             />
-            <label className={styles.comment}>
+            <label className={requestForm.field}>
               Что ещё нам стоит знать?
-              <span className={styles.textareaControl}>
+              <span className={requestForm.control}>
                 <textarea name="comment" rows={4} maxLength={1500} />
                 <ControlBorder />
               </span>
             </label>
-            <Button type="submit" size="lg" className={styles.formSubmit}>
+            <Button
+              type="submit"
+              size="lg"
+              className={`${styles.formSubmit} ${requestForm.primary}`}
+            >
               Отправить
             </Button>
           </form>
@@ -398,7 +403,7 @@ export default function CollaborationPage() {
                 Сообщение готово. Скопируйте его и отправьте нам в{" "}
                 {channel === "telegram" ? "Telegram" : "ВК"}.
               </Text>
-              <div className={styles.textareaControl}>
+              <div className={requestForm.control}>
                 <textarea
                   aria-label="Подготовленное сообщение"
                   value={draft}

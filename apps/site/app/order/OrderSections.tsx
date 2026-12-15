@@ -15,6 +15,7 @@ import {
   rubles,
   rushPercent,
 } from "./order-pricing";
+import requestForm from "../../styles/request-form.module.css";
 import styles from "./order.module.css";
 
 function List({ items }: { items: readonly string[] }) {
@@ -37,7 +38,7 @@ export function OrderButton({
   return (
     <Button
       size="lg"
-      className={styles.primary}
+      className={requestForm.primary}
       aria-haspopup="dialog"
       aria-controls="request"
       aria-label={label}
