@@ -796,6 +796,34 @@ test("the first and last articles link to the adjacent topic lists", async ({
   );
 });
 
+test("the icon menu stays beside the order action with enlarged text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(exportedPath("/"));
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const header = page.getByRole("banner");
+  const order = header.getByRole("link", { name: "Заказать игру" });
+  const menu = header.getByRole("button", { name: "Меню" });
+  const orderBox = (await order.boundingBox())!;
+  const menuBox = (await menu.boundingBox())!;
+  expect(menuBox.width).toBe(menuBox.height);
+  expect(menuBox.width).toBeGreaterThanOrEqual(44);
+  expect(menuBox.x).toBeGreaterThanOrEqual(orderBox.x + orderBox.width);
+  expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(320);
+  expect(menuBox.y + menuBox.height / 2).toBeCloseTo(
+    orderBox.y + orderBox.height / 2,
+    0,
+  );
+
+  await menu.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Меню" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+});
+
 test("topic covers stack when the article list is narrow relative to the text", async ({
   page,
 }) => {

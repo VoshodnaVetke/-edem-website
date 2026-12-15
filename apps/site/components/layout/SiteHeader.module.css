@@ -4,22 +4,36 @@
 }
 
 @media (max-width: 40.625rem) {
+  .logo {
+    block-size: min(2.75rem, 44px);
+  }
+
   .header :global(.edem-navigation__bar) {
     padding-inline: 0;
-    gap: 0.5rem;
+    padding-block: min(1rem, 12px);
+    gap: min(0.5rem, 8px);
   }
 
   .header :global(.edem-navigation__actions) {
     margin-inline-start: auto;
+    max-inline-size: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: min(0.5rem, 8px);
   }
 }
 
 @media (max-width: 22.5rem) {
   .logo {
-    block-size: 2.125rem;
+    block-size: min(2.125rem, 34px);
   }
 
-  .header :global(.edem-navigation__actions .edem-button) {
-    padding-inline: 0.5rem;
+  .header :global(.edem-navigation__actions) {
+    gap: min(0.5rem, 4px);
+  }
+
+  .header :global(.edem-navigation__primary-action) {
+    padding-inline: 5px;
+    font-size: 0.8125rem;
   }
 }
