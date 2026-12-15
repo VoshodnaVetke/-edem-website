@@ -132,11 +132,13 @@ export function Frame({
   seed = 1410,
   mediaClipId,
   glitchRef,
+  scanId,
 }: {
   variant?: FrameVariant;
   seed?: number;
   mediaClipId?: string;
   glitchRef?: Ref<SVGPathElement>;
+  scanId?: string;
 }) {
   return (
     <svg
@@ -185,6 +187,41 @@ export function Frame({
             }
           />
         ),
+      )}
+      {scanId && (
+        <>
+          <defs>
+            <linearGradient id={`${scanId}-gradient`} x2="0" y2="1">
+              <stop offset="45%" stopColor="white" stopOpacity="0" />
+              <stop offset="50%" stopColor="white" />
+              <stop offset="55%" stopColor="white" stopOpacity="0" />
+            </linearGradient>
+            <mask
+              id={scanId}
+              x="-8"
+              y="-8"
+              width="456"
+              height="306"
+              maskUnits="userSpaceOnUse"
+              maskContentUnits="userSpaceOnUse"
+            >
+              <rect
+                className="edem-frame__scan-band"
+                x="-8"
+                width="456"
+                height="290"
+                fill={`url("#${scanId}-gradient")`}
+              />
+            </mask>
+          </defs>
+          <g className="edem-frame__scan" mask={`url("#${scanId}")`}>
+            <SketchPath
+              d={frames[variant][0].d}
+              seed={stableSeed(seed) + 1}
+              preset="border"
+            />
+          </g>
+        </>
       )}
       {glitchRef && (
         <path

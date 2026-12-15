@@ -135,6 +135,13 @@
     transparent
   );
 }
+.edem-frame__scan {
+  color: var(--edem-color-accent-primary);
+}
+.edem-frame__scan-band {
+  opacity: 0;
+  transform-box: fill-box;
+}
 .edem-card-glitch {
   position: absolute;
   inset: 0;
@@ -208,9 +215,18 @@
   .edem-card-content[data-revealed="true"] .edem-frame__border path {
     animation: edem-trace 4.3s linear backwards;
   }
+  .edem-card:is(:focus-visible, :has(:focus-visible))
+    > .edem-card-content
+    > .edem-frame
+    .edem-frame__scan-band {
+    animation: edem-scan 5.8s linear;
+  }
   @media (hover: hover) and (pointer: fine) {
     .edem-link-card:hover {
       transform: translateY(-4px);
+    }
+    .edem-card:hover > .edem-card-content > .edem-frame .edem-frame__scan-band {
+      animation: edem-scan 5.8s linear;
     }
   }
   @media (hover: none), (pointer: coarse) {
@@ -240,6 +256,21 @@
     stroke-dashoffset: 0;
   }
 }
+@keyframes edem-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
 .edem-card-telemetry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(7ch, auto);

@@ -67,6 +67,7 @@ function Contents({
         variant={frame}
         mediaClipId={cover ? id : undefined}
         glitchRef={edgeRef}
+        scanId={`${id}-scan`}
       />
       {effects && (
         <div
