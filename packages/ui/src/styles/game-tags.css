@@ -24,6 +24,7 @@
 
 .edem-game-focus {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.05rem;
   min-width: 0;
   inline-size: 100%;
@@ -44,6 +45,7 @@
 
 .edem-game-focus__row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 7px;
 }
 
@@ -55,6 +57,11 @@
   font: 700 0.875rem / 1.4 var(--font-body);
 }
 
+.edem-game-focus__heading > span:first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .edem-game-focus__code {
   margin-inline-end: 0.65rem;
   color: var(--edem-tag-neon);
@@ -62,6 +69,7 @@
 }
 
 .edem-game-focus__heading > span:last-child {
+  flex: none;
   color: var(--edem-tag-neon);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

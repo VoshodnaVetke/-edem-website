@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { gameReviews } from "../../apps/site/config/game-reviews";
+import { games } from "../../apps/site/config/past-games";
 import { socialLinks } from "../../apps/site/config/social-links";
 import { upcomingGame } from "../../apps/site/config/upcoming-game";
 import {
@@ -283,6 +284,45 @@ test("Parade displays its taxonomy and game focus above the gallery", async ({
     } else {
       expect(summaryBox.y).toBeGreaterThanOrEqual(tagsBox.y + tagsBox.height);
     }
+  }
+});
+
+test("game detail focus bars and scores fit with enlarged text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+
+  for (const { slug } of games) {
+    await page.goto(exportedPath(`/games/${slug}`));
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const focus = page.getByRole("region", { name: "Игровые акценты" });
+    const panel = focus.locator(".edem-game-focus");
+    const bars = focus.getByRole("img", { name: /: [0-5] из 5$/ });
+    await expect(bars).toHaveCount(3);
+    const metrics = await panel.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return {
+        pageFits:
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+        scaleContentsFit: [
+          ...element.querySelectorAll(
+            ".edem-game-focus__heading > span, .edem-game-focus__segments",
+          ),
+        ].every((cell) => {
+          const content = cell.getBoundingClientRect();
+          return (
+            content.width > 0 &&
+            content.left >= bounds.left &&
+            content.right <= bounds.right &&
+            cell.scrollWidth <= cell.clientWidth + 1
+          );
+        }),
+      };
+    });
+    expect(metrics, slug).toEqual({ pageFits: true, scaleContentsFit: true });
   }
 });
 
