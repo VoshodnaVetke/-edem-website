@@ -54,7 +54,7 @@
   justify-content: space-between;
   gap: 12px;
   color: var(--edem-color-text-primary);
-  font: 700 0.875rem / 1.4 var(--font-body);
+  font: 700 0.875rem / 1.4 var(--font-display);
 }
 
 .edem-game-focus__heading > span:first-child {

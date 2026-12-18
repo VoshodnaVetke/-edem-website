@@ -126,7 +126,8 @@
 
 .details summary {
   cursor: pointer;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .details summary::marker {
@@ -198,7 +199,8 @@
 .fieldset legend {
   margin-block-end: 0.75rem;
   padding: 0;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .checks {
@@ -230,7 +232,8 @@
   padding: 0.65rem 0.85rem;
   list-style: none;
   cursor: pointer;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .formatCard summary::-webkit-details-marker {
@@ -286,7 +289,8 @@
 .rangeValue {
   color: var(--edem-color-accent-primary);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .range input {

@@ -28,11 +28,7 @@
     color-mix(in srgb, var(--edem-color-accent-primary) 62%, transparent);
 }
 
-.subtitle:global(.edem-type-lead) {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.65vw, 1.3125rem);
-  font-weight: var(--edem-font-weight-display);
-  line-height: 1.25;
+.subtitle {
   text-wrap: pretty;
 }
 
@@ -44,11 +40,6 @@
 .summary:global(.edem-type-body),
 .description:global(.edem-type-body) {
   color: var(--edem-color-text-secondary);
-}
-
-.summary:global(.edem-type-body) {
-  font-size: clamp(0.9375rem, 1.6vw, 1rem);
-  line-height: 1.5;
 }
 
 .sectionTitle:global(.edem-type-h2) {
@@ -151,9 +142,5 @@
 @media (min-width: 52rem) {
   .introduction {
     grid-template-columns: minmax(0, 12fr) minmax(0, 13fr);
-  }
-
-  .title:global(.edem-type-h1) {
-    font-size: clamp(2.5rem, 4.2vw, var(--edem-type-h1-size));
   }
 }
