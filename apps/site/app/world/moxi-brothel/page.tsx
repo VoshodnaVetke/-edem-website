@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -17,14 +17,14 @@ export default function MoxiBrothelArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="moxi-brothel">
-          <p>
+          <Text variant="lead">
             Бордель Мокси в <a href={worldArticleHref("pompeii")}>Помпеях</a>{" "}
             считается одним из самых роскошных заведений{" "}
             <a href={worldArticleHref("western-city")}>Западного города</a>.
             Сюда приезжают и из обеспеченных кварталов. На этом заведении Мокси
             сколотила состояние и стала одной из самых влиятельных фигур в
             районе.
-          </p>
+          </Text>
           <section aria-labelledby="evening">
             <Heading level={2} id="evening">
               Вечер у Мокси

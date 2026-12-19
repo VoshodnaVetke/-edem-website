@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,13 +15,13 @@ export default function LicensesArticle() {
       title="Лицензии"
       intro={
         <Reading>
-          <p>
+          <Text variant="lead">
             Лицензии в Эдеме — государственные разрешения на использование
             отдельных видов оружия, транспорта и техники. Разрешение
             привязывается к цифровой личности гражданина, а оборудование
             проверяет его через нейрочип. Получение и сохранение некоторых
             лицензий зависит от социального рейтинга.
-          </p>
+          </Text>
         </Reading>
       }
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function LobosLiberesArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="lobos-libres">
-          <p>
+          <Text variant="lead">
             Lobus Liberos — панк-группа, которую создали музыкант К-рок и
             Мелисса Морган, дочь главы{" "}
             <a href={worldArticleHref("innovatx")}>InnovatX</a>. Группа пела о
             свободе, спорила с порядком Адама и требовала покончить с властью
             корпораций. Эти песни звучали особенно резко в исполнении Мелиссы:
             одну из крупнейших корпораций Эдема возглавлял её отец.
-          </p>
+          </Text>
           <section aria-labelledby="founding">
             <Heading level={2} id="founding">
               Как собралась группа

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,13 +16,13 @@ export default function HistoryBeforeAdamArticle() {
       title="История мира до Адама"
       intro={
         <WorldArticleReading slug="history-before-adam">
-          <p>
+          <Text variant="lead">
             До возникновения Эдема человечество было разделено на независимые
             государства, отличавшиеся языками, религиями, политическими
             устройствами и интересами. Межгосударственная конкуренция и войны
             предшествовали глобальному кризису, который завершился разрушением
             прежнего мирового порядка.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

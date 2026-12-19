@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,13 +15,13 @@ export default function JusticeArticle() {
       title="Правосудие и исправительная система"
       intro={
         <WorldArticleReading slug="justice">
-          <p>
+          <Text variant="lead">
             Система правосудия Эдема охватывает расследование правонарушений,
             рассмотрение дел и исполнение наказаний. За нарушение могут
             назначить денежный штраф, рейтинговое взыскание или оба сразу. Если
             итоговый рейтинг опускается ниже нуля, гражданина направляют в
             учреждение по восстановлению благонадёжности (УВБ).
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

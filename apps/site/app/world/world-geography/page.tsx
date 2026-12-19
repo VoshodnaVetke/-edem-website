@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,14 +15,14 @@ export default function WorldGeographyArticle() {
       title="География мира"
       intro={
         <WorldArticleReading slug="world-geography">
-          <p>
+          <Text variant="lead">
             После{" "}
             <a href={worldArticleHref("history-before-adam")}>Ядерной войны</a>{" "}
             значительная часть поверхности планеты оказалась радиоактивно
             загрязнена. Крупные населённые территории разделены малонаселёнными
             пространствами. Эдем занимает три соседние территории, а между ним и
             Скеосом лежат Нейтральные земли.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

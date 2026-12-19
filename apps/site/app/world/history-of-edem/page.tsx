@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -17,7 +17,7 @@ export default function HistoryOfEdemArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="history-of-edem">
-          <p>
+          <Text variant="lead">
             Третий Адам унаследовал империю с армией, промышленностью и
             законами, созданными в эпоху{" "}
             <a href={worldArticleHref("founding-of-edem")}>Строителя</a>. При
@@ -27,7 +27,7 @@ export default function HistoryOfEdemArticle() {
             доступ к льготам. Большинство жителей привыкло к этому порядку. В
             бедных кварталах, где и раньше было трудно найти работу и выбраться
             из долгов, у реформы оказалось куда больше противников.
-          </p>
+          </Text>
           <section aria-labelledby="pompeii">
             <Heading level={2} id="pompeii">
               Как появились Помпеи

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function MephistoCasinoArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="mephisto-casino">
-          <p>
+          <Text variant="lead">
             Мефис открыл своё казино в{" "}
             <a href={worldArticleHref("pompeii")}>Помпеях</a>, в{" "}
             <a href={worldArticleHref("western-city")}>Западном городе</a>.
             Яркая вывеска освещала серую улицу, а за игровыми столами
             встречались местные жители и гости из обеспеченных кварталов. У
             заведения быстро появилась известность за пределами Помпей.
-          </p>
+          </Text>
           <p>
             В Помпеях казино выделялось роскошью залов. Сотрудников можно было
             узнать по красным и чёрным рубашкам, жилетам и перчаткам.

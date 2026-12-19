@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,7 +16,7 @@ export default function CorporationsArticle() {
       title="Корпорации Эдема"
       intro={
         <WorldArticleReading slug="corporations">
-          <p>
+          <Text variant="lead">
             <a href={worldArticleHref("innovatx")}>InnovatX</a>,{" "}
             <a href={worldArticleHref("holland-industries")}>
               Holland Industries
@@ -25,7 +25,7 @@ export default function CorporationsArticle() {
             частные технологические корпорации Эдема. Государство регулирует их
             деятельность, а каждая из них располагает собственной армией. О том,
             чья техника лучше, в Эдеме спорят и сами владельцы компаний.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,7 +16,7 @@ export default function NeutralLandsArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="neutral-lands">
-          <p>
+          <Text variant="lead">
             Между <a href={worldArticleHref("world-geography")}>Эдемом</a> и{" "}
             <a href={worldArticleHref("skeos")}>Скеосом</a> лежат Нейтральные
             земли, известные также как Радиоактивная пустошь. На одной карте
@@ -24,7 +24,7 @@ export default function NeutralLandsArticle() {
             где без защиты можно погибнуть за несколько часов. От того, какие
             участки можно пересечь или очистить, зависит, где выживают поселения
             и за какие земли соперничают государства и корпорации.
-          </p>
+          </Text>
           <section aria-labelledby="radiation">
             <Heading level={2} id="radiation">
               Где можно жить

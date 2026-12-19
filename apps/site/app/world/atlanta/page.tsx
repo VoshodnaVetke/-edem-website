@@ -1,6 +1,6 @@
 "use client";
 
-import { Reading } from "@edem/ui";
+import { Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,14 +15,14 @@ export default function AtlantaArticle() {
       title="Атланта"
       intro={
         <WorldArticleReading slug="atlanta">
-          <p>
+          <Text variant="lead">
             В{" "}
             <a href={worldArticleHref("world-geography")}>
               географических описаниях Эдема
             </a>{" "}
             рассказ об Атланте умещается в несколько строк. Это далёкий остров.
             Возможно, там существует своя цивилизация.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

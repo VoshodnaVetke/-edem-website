@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonLink, Heading, Reading } from "@edem/ui";
+import { ButtonLink, Heading, Reading, Text } from "@edem/ui";
 import { siteHref } from "../../../config/site-href";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
@@ -16,13 +16,13 @@ export default function NeurochipArticle() {
       title="Социальный рейтинг и нейрочип"
       intro={
         <WorldArticleReading slug="neurochip">
-          <p>
+          <Text variant="lead">
             Социальный рейтинг — государственная система оценки благонадёжности
             граждан Эдема. Она учитывает достижения, общественно полезную
             деятельность и соблюдение закона. Баллы записываются в цифровой
             профиль, связанный с нейрочипом, и влияют на доступ к льготам,
             разрешениям и некоторым гражданским правам.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

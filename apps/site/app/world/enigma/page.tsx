@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
 import { WorldArticleShell } from "../WorldArticleShell";
@@ -16,7 +16,7 @@ export default function EnigmaArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="enigma">
-          <p>
+          <Text variant="lead">
             Enigma появилась в результате объединения трёх сравнительно
             небольших компаний Вольтера Гарсиа, Деборы Бишоп и Эндрю Хольта. До
             объединения они выпускали в основном мелкую бытовую технику. Все
@@ -24,7 +24,7 @@ export default function EnigmaArticle() {
             корпорацией взял на себя Гарсиа. Вместе три производителя смогли
             выйти на рынок с ассортиментом, который позволил им конкурировать с
             двумя прежними лидерами.
-          </p>
+          </Text>
           <WorldSourceExcerpt
             title={"Появление новой корпорации. Ричарду и Дэвиду пора бояться?"}
             paragraphs={[

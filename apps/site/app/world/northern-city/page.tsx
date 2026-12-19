@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function NorthernCityArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="northern-city">
-          <p>
+          <Text variant="lead">
             Северный город занимает крайнюю северную часть{" "}
             <a href={worldArticleHref("world-geography")}>Эдема</a>. Это один из
             трёх городов-территорий государства и единственный из них, закрытый
             для свободного посещения. На севере работают шахты, заводы и
             исследовательские объекты. Там же находятся тюрьмы и колонии для
             особо опасных преступников.
-          </p>
+          </Text>
           <section aria-labelledby="industry">
             <Heading level={2} id="industry">
               Ресурсы и производство

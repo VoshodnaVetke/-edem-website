@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,13 +16,13 @@ export default function CriminalOrganizationsArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="criminal-organizations">
-          <p>
+          <Text variant="lead">
             В Эдеме назвать кого-то Хищником — тяжёлое обвинение. В учении{" "}
             <a href={worldArticleHref("higher-path")}>Высшего Пути</a> за этим
             словом стоят ересь и смута. Так называют тех, в ком власти видят
             угрозу порядку, установленному Адамом. В официальных сообщениях
             Хищниками называли в том числе участников восстаний.
-          </p>
+          </Text>
           <p>
             Любые упоминания магии в Эдеме запрещены. Власти считают их
             намеренным введением населения в заблуждение. Того, кто говорит о

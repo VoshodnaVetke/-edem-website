@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { worldArticleEntries } from "../../apps/site/config/world-articles";
 
 const base = "/-edem-website";
 const display = /Tektur Variable/;
@@ -84,5 +85,63 @@ test("enlarged leads reflow on the main pages without changing form fields", asy
         await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth),
       ).toBe(true);
     }
+  }
+});
+
+test("every published encyclopedia article distinguishes its lead from reading text at 200%", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  const published = worldArticleEntries.filter(
+    ({ status }) => status === "published",
+  );
+
+  for (const { slug } of published) {
+    await test.step(slug, async () => {
+      await page.goto(`${base}/world/${slug}/`);
+      await page.addStyleTag({ content: "html { font-size: 200%; }" });
+      await page.evaluate(() => document.fonts.ready);
+
+      const main = page.getByRole("main");
+      const lead = main.locator("p.edem-type-lead");
+      await expect(lead).toHaveCount(1);
+      await expect(lead).toHaveCSS("font-family", display);
+      await expect(
+        main.locator(".edem-type-reading p:not(.edem-type-lead)").first(),
+      ).toHaveCSS("font-family", body);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+    });
+  }
+});
+
+test("encyclopedia openings retain the illustrated and plain layouts", async ({
+  page,
+}) => {
+  for (const [slug, hasCover] of [
+    ["neurochip", true],
+    ["northern-city", true],
+    ["licenses", false],
+    ["government", false],
+  ] as const) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`${base}/world/${slug}/`);
+    const lead = page.getByRole("main").locator("p.edem-type-lead");
+    await expect(lead).toHaveCSS("font-family", display);
+    const cover = lead.locator("..").locator(":scope > figure");
+    if (!hasCover) {
+      await expect(cover).toHaveCount(0);
+      continue;
+    }
+    await expect(cover).toHaveCSS("float", /^(inline-start|left)$/);
+    await expect(cover.getByRole("img")).toBeVisible();
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    await expect(cover).toHaveCSS("float", "none");
+    const coverBox = (await cover.boundingBox())!;
+    const leadBox = (await lead.boundingBox())!;
+    expect(leadBox.y).toBeGreaterThanOrEqual(coverBox.y + coverBox.height);
   }
 });

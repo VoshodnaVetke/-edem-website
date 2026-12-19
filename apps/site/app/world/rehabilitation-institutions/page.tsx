@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,7 +16,7 @@ export default function RehabilitationInstitutionsArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="rehabilitation-institutions">
-          <p>
+          <Text variant="lead">
             В Эдеме в учреждение по восстановлению благонадёжности — УВБ —
             направляют, когда{" "}
             <a href={worldArticleHref("neurochip")}>социальный рейтинг</a>{" "}
@@ -24,7 +24,7 @@ export default function RehabilitationInstitutionsArticle() {
             дома. По замыслу государства, в УВБ гражданин должен восстановить
             благонадёжность, возместить ущерб обществу и вернуться к обычной
             жизни.
-          </p>
+          </Text>
           <section aria-labelledby="admission">
             <Heading level={2} id="admission">
               Кого направляют в УВБ
