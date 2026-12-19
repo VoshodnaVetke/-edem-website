@@ -99,3 +99,50 @@
   padding-inline-start: 1.25rem;
   margin: 0;
 }
+
+/* Frame paths scale with the card height. The fractional tracks keep the
+   reserved space proportional when longer text makes a card taller. */
+.frameClearance:global(.edem-card)[data-frame] > :global(.edem-card-content) {
+  display: grid;
+  grid-template-rows:
+    minmax(
+      var(--site-frame-min-start, var(--site-frame-padding-start, 34px)),
+      var(--site-frame-start-track, 0.04fr)
+    )
+    minmax(0, 1fr)
+    minmax(
+      var(--site-frame-min-end, var(--site-frame-padding-end, 44px)),
+      0.06fr
+    );
+}
+
+.frameClearance[data-frame="double"] {
+  --site-frame-start-track: 0.14fr;
+  --site-frame-padding-start: 46px;
+  --site-frame-padding-end: 48px;
+}
+
+.frameClearance[data-frame="asym"] {
+  --site-frame-start-track: 0.08fr;
+  --site-frame-padding-start: 2.5rem;
+  --site-frame-padding-end: 2.75rem;
+}
+
+.frameClearance:global(.edem-card)[data-frame]
+  > :global(.edem-card-content)
+  > :global(.edem-card-content__inner) {
+  grid-row: 2;
+  min-inline-size: 0;
+  padding: 0 max(var(--site-frame-padding-inline, 30px), min(12cqi, 4rem));
+}
+
+@container edem-card (max-width: 20rem) {
+  .frameClearance:global(.edem-card)[data-frame]
+    > :global(.edem-card-content)
+    > :global(.edem-card-content__inner) {
+    padding-inline: max(
+      var(--site-frame-padding-inline, 24px),
+      min(12cqi, 4rem)
+    );
+  }
+}

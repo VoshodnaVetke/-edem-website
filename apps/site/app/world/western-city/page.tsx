@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,13 +15,13 @@ export default function WesternCityArticle() {
       title="Западный город"
       intro={
         <WorldArticleReading slug="western-city">
-          <p>
+          <Text variant="lead">
             Знакомство с Западным городом можно начать с центра. Среди светлых
             фасадов, стекла и голограмм стоит Головной офис Эдема. Отсюда
             управляют всей страной, а сам Западный — крупнейший по площади из{" "}
             <a href={worldArticleHref("world-geography")}>трёх городов Эдема</a>
             .
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

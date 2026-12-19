@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { gameReviews } from "../../apps/site/config/game-reviews";
+import { games } from "../../apps/site/config/past-games";
 import { socialLinks } from "../../apps/site/config/social-links";
 import { upcomingGame } from "../../apps/site/config/upcoming-game";
 import {
@@ -92,7 +93,13 @@ test("the homepage leads to the archive and its game galleries", async ({
     const players = slug === "ad-na-zemle" ? "up-to-20" : "20-to-40";
     await expect(card.getByRole("listitem")).toHaveText([
       "Кабинетная",
-      "Москва",
+      slug === "kazn-ognya-vechnogo"
+        ? "Политические интриги"
+        : slug === "kazino-mefisa"
+          ? "Тайны и заговоры"
+          : slug === "parad-tehnologiy"
+            ? "Корпоративная конкуренция"
+            : "Криминальные разборки",
       "16+",
     ]);
     await expect(card.locator("[data-tag-id]")).toHaveCount(3);
@@ -280,6 +287,45 @@ test("Parade displays its taxonomy and game focus above the gallery", async ({
   }
 });
 
+test("game detail focus bars and scores fit with enlarged text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+
+  for (const { slug } of games) {
+    await page.goto(exportedPath(`/games/${slug}`));
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const focus = page.getByRole("region", { name: "Игровые акценты" });
+    const panel = focus.locator(".edem-game-focus");
+    const bars = focus.getByRole("img", { name: /: [0-5] из 5$/ });
+    await expect(bars).toHaveCount(3);
+    const metrics = await panel.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return {
+        pageFits:
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+        scaleContentsFit: [
+          ...element.querySelectorAll(
+            ".edem-game-focus__heading > span, .edem-game-focus__segments",
+          ),
+        ].every((cell) => {
+          const content = cell.getBoundingClientRect();
+          return (
+            content.width > 0 &&
+            content.left >= bounds.left &&
+            content.right <= bounds.right &&
+            cell.scrollWidth <= cell.clientWidth + 1
+          );
+        }),
+      };
+    });
+    expect(metrics, slug).toEqual({ pageFits: true, scaleContentsFit: true });
+  }
+});
+
 test("detail cards show telemetry and only the footer uses a decorative divider", async ({
   page,
 }) => {
@@ -337,7 +383,7 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
     ).toHaveCSS("stroke-width", "2.4px");
     await expect(page.locator(".edem-game-tag").first()).toHaveCSS(
       "min-height",
-      width === 390 ? "15px" : "30px",
+      "30px",
     );
   }
 });
@@ -790,6 +836,62 @@ test("the first and last articles link to the adjacent topic lists", async ({
   );
 });
 
+test("the icon menu stays beside the order action with enlarged text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(exportedPath("/"));
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const header = page.getByRole("banner");
+  const order = header.getByRole("link", { name: "Заказать игру" });
+  const menu = header.getByRole("button", { name: "Меню" });
+  const orderBox = (await order.boundingBox())!;
+  const menuBox = (await menu.boundingBox())!;
+  expect(menuBox.width).toBe(menuBox.height);
+  expect(menuBox.width).toBeGreaterThanOrEqual(44);
+  expect(menuBox.x).toBeGreaterThanOrEqual(orderBox.x + orderBox.width);
+  expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(320);
+  expect(menuBox.y + menuBox.height / 2).toBeCloseTo(
+    orderBox.y + orderBox.height / 2,
+    0,
+  );
+
+  await menu.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Меню" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+});
+
+test("topic covers stack when the article list is narrow relative to the text", async ({
+  page,
+}) => {
+  for (const { width, textSize, stacked } of [
+    { width: 320, textSize: 200, stacked: true },
+    { width: 650, textSize: 200, stacked: true },
+    { width: 768, textSize: 100, stacked: false },
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(exportedPath("/world/topics/geography"));
+    await page.addStyleTag({ content: `html { font-size: ${textSize}%; }` });
+    await page.evaluate(() => document.fonts.ready);
+
+    const card = page.locator("[data-world-article-card]").first();
+    const cover = (await card.locator("img").boundingBox())!;
+    const heading = (await card.getByRole("heading").boundingBox())!;
+    if (stacked) {
+      expect(heading.y).toBeGreaterThanOrEqual(cover.y + cover.height);
+    } else {
+      expect(heading.x).toBeGreaterThanOrEqual(cover.x + cover.width);
+      expect(heading.y).toBeLessThan(cover.y + cover.height);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+});
+
 test("topic lists keep the next section beside the overview link on mobile", async ({
   page,
 }) => {
@@ -1110,11 +1212,17 @@ test("homepage sections lead to the published routes", async ({
   await expect(
     main.getByRole("region", { name: "Истории глазами участников" }),
   ).toHaveCount(gameReviews.length >= 3 ? 1 : 0);
-  await expect(
-    main
-      .getByRole("region", { name: "Истории, которые уже случились" })
-      .getByRole("heading", { level: 3 }),
-  ).toHaveCount(3);
+  const pastStories = main.getByRole("region", {
+    name: "Истории, которые уже случились",
+  });
+  await expect(pastStories.getByRole("heading", { level: 3 })).toHaveCount(3);
+  const previewTags = pastStories.getByRole("list", { name: "Теги игры" });
+  await expect(previewTags).toHaveCount(3);
+  await expect(previewTags.nth(1).getByRole("listitem")).toHaveText([
+    "Кабинетная",
+    "Корпоративная конкуренция",
+    "16+",
+  ]);
   await expect(
     main.getByRole("link", { name: "Тарифы и условия" }),
   ).toHaveAttribute("href", `${exportedPath("/order")}#tariffs`);

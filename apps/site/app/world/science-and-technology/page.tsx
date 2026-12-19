@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -17,14 +17,14 @@ export default function ScienceAndTechnologyArticle() {
       title="Наука и технологии Эдема"
       intro={
         <WorldArticleReading slug="science-and-technology">
-          <p>
+          <Text variant="lead">
             В Эдеме техника давно стала частью повседневной жизни. После{" "}
             <a href={worldArticleHref("history-before-adam")}>ядерной войны</a>{" "}
             часть научных знаний и данных была утрачена. Большую часть
             утраченного со временем удалось восстановить. На этой основе Эдем
             продолжил исследования и по многим направлениям далеко ушёл от
             возможностей XXI века.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

@@ -22,6 +22,7 @@ import { siteHref } from "../config/site-href";
 import { socialLinks } from "../config/social-links";
 import { useUpcomingGame } from "../config/use-upcoming-game";
 import layout from "../styles/page-layout.module.css";
+import { GamePreviewTags } from "./games/GameTagList";
 import { tiers } from "./order/order-data";
 import { discountLimit, rubles } from "./order/order-pricing";
 import styles from "./home.module.css";
@@ -120,7 +121,7 @@ function TopicCards({
         <Card
           telemetry
           key={title}
-          className={`edem-span--${span} ${styles.panel}`}
+          className={`edem-span--${span} ${styles.panel} ${layout.frameClearance}`}
         >
           <div className={layout.cardBody}>
             <Heading level={3}>{title}</Heading>
@@ -152,7 +153,7 @@ export function HomePage() {
                 Проживите историю, которую{" "}
                 <span className={styles.accent}>создаёте сами</span>
               </Heading>
-              <Text>
+              <Text variant="lead">
                 Станьте детективом, влиятельным политиком, главой преступной
                 организации или героем совершенно другого мира.
               </Text>
@@ -285,7 +286,7 @@ export function HomePage() {
                   key={game.slug}
                   href={siteHref(`/games/${game.slug}`)}
                   frame={game.frame}
-                  className={`edem-span--third ${styles.storyCard}`}
+                  className={`edem-span--third ${styles.storyCard} ${layout.frameClearance}`}
                 >
                   <div className={layout.cardBody}>
                     <img
@@ -296,6 +297,7 @@ export function HomePage() {
                       decoding="async"
                     />
                     <Heading level={3}>{game.title}</Heading>
+                    <GamePreviewTags tagIds={game.tagIds} />
                     <Text>{game.summary.split("\n\n")[0]}</Text>
                   </div>
                 </LinkCard>
@@ -353,7 +355,7 @@ export function HomePage() {
               telemetry
               frame="double"
               accent="cyan"
-              className={`edem-span--intro ${styles.panel}`}
+              className={`edem-span--intro ${styles.panel} ${layout.frameClearance}`}
             >
               <div className={layout.cardBody}>
                 <Heading level={3}>
@@ -369,10 +371,12 @@ export function HomePage() {
                 </Text>
                 <ul className={styles.offerFeatures}>
                   <li>
-                    <strong>Любой сеттинг</strong>
+                    <strong className="edem-type-accent">Любой сеттинг</strong>
                   </li>
                   <li>
-                    <strong>Индивидуальная разработка</strong>
+                    <strong className="edem-type-accent">
+                      Индивидуальная разработка
+                    </strong>
                   </li>
                   <li>Организация игры под ключ</li>
                   <li>Скидки до {discountLimit}%</li>
@@ -391,7 +395,10 @@ export function HomePage() {
                 </div>
               </div>
             </Card>
-            <Card telemetry className={`edem-span--aside ${styles.panel}`}>
+            <Card
+              telemetry
+              className={`edem-span--aside ${styles.panel} ${layout.frameClearance}`}
+            >
               <div className={layout.cardBody}>
                 <Heading level={3}>Станьте частью нашего мира</Heading>
                 <Text>

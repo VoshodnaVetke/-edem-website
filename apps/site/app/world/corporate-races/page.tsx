@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
 import { WorldArticleShell } from "../WorldArticleShell";
@@ -16,7 +16,7 @@ export default function CorporateRacesArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="corporate-races">
-          <p>
+          <Text variant="lead">
             Гонки на болидах проходят в Эдеме регулярно и остаются одним из
             самых популярных зрелищ страны. Болельщики следят за пилотами и
             спорят о результатах. Производители получают возможность показать
@@ -24,7 +24,7 @@ export default function CorporateRacesArticle() {
             разгоняется, держит ли дорогу в поворотах и выдерживает ли тяжёлый
             заезд. Удачное выступление рекламирует марку убедительнее
             выставочного стенда.
-          </p>
+          </Text>
           <section aria-labelledby="entrants">
             <Heading level={2} id="entrants">
               Кто выходит на старт

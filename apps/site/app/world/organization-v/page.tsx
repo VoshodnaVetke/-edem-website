@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { siteHref } from "../../../config/site-href";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
@@ -17,13 +17,13 @@ export default function OrganizationVArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="organization-v">
-          <p>
+          <Text variant="lead">
             Точную дату появления V установить трудно: подпольная сеть, с
             которой связывают V, существовала уже примерно с 2210 года. В 2214
             году власти Эдема признали V террористической организацией. Сегодня
             её имя чаще всего всплывает в связи с фантомными профилями и
             вмешательством в систему социального рейтинга.
-          </p>
+          </Text>
           <section aria-labelledby="network">
             <Heading level={2} id="network">
               Подпольная сеть

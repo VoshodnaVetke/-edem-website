@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,13 +15,13 @@ export default function PompeiiArticle() {
       title="Помпеи"
       intro={
         <WorldArticleReading slug="pompeii">
-          <p>
+          <Text variant="lead">
             Помпеи выросли из бедных кварталов{" "}
             <a href={worldArticleHref("western-city")}>Западного города</a>. По
             мере того как у <a href={worldArticleHref("freedom")}>«Свободы»</a>{" "}
             становилось больше сторонников, кварталы обособлялись. Со временем
             их стали называть Помпеями.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

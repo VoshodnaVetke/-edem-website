@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,7 +16,7 @@ export default function MyanmarArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="myanmar">
-          <p>
+          <Text variant="lead">
             «Мьянма» возникла в{" "}
             <a href={worldArticleHref("eastern-city")}>Восточном городе</a> и
             по-прежнему сохраняет там влияние. В{" "}
@@ -28,7 +28,7 @@ export default function MyanmarArticle() {
               «Свободой»
             </a>
             .
-          </p>
+          </Text>
           <section aria-labelledby="origin">
             <Heading level={2} id="origin">
               Как сложился картель

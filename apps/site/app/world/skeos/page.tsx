@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,14 +15,14 @@ export default function SkeosArticle() {
       title="Скеос"
       intro={
         <WorldArticleReading slug="skeos">
-          <p>
+          <Text variant="lead">
             За{" "}
             <a href={worldArticleHref("neutral-lands")}>Нейтральными землями</a>{" "}
             лежит Скеос, самостоятельное государство с холодными равнинами и
             горными районами. В Эдеме о нём известно немного. Торговля идёт
             через уполномоченных представителей, а туристы из Скеоса в Эдеме не
             появляются.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

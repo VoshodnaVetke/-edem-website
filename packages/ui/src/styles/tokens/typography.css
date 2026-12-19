@@ -77,12 +77,18 @@
 .edem-type-lead,
 .edem-type-body,
 .edem-type-reading {
-  font-family: var(--font-body);
-  font-weight: var(--edem-font-weight-body);
   letter-spacing: 0;
   color: var(--edem-color-text-primary);
 }
+.edem-type-body,
+.edem-type-reading {
+  font-family: var(--font-body);
+  font-weight: var(--edem-font-weight-body);
+}
 .edem-type-lead {
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
+  overflow-wrap: anywhere;
   font-size: var(--edem-type-lead-size);
   line-height: var(--edem-type-lead-leading);
   max-width: var(--edem-type-lead-max-width);
@@ -95,6 +101,13 @@
   font-size: var(--edem-type-reading-size);
   line-height: var(--edem-type-reading-leading);
   max-width: var(--edem-type-reading-max-width);
+}
+/* Editorial emphasis; controls and quoted character voices keep their own fonts. */
+.edem-type-accent,
+:where(.edem-type-lead, .edem-type-body, .edem-type-reading)
+  strong:not(:where(blockquote *, form *, dialog *)) {
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 .edem-type-reading p {
   margin: 0 0 1em;
