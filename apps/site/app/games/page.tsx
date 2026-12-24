@@ -2,15 +2,7 @@
 
 import { SiteBreadcrumbs } from "../../components/layout/SiteBreadcrumbs";
 import { SiteTriangle } from "../../components/layout/SiteTriangle";
-import {
-  ButtonLink,
-  Card,
-  Frame,
-  Grid,
-  Heading,
-  LinkCard,
-  Text,
-} from "@edem/ui";
+import { ButtonLink, Frame, Grid, Heading, LinkCard, Text } from "@edem/ui";
 import { useId } from "react";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
@@ -28,9 +20,10 @@ export default function GamesPage() {
 
   return (
     <PageShell
-      title="Истории, которые мы пишем вместе"
+      title="Наши игры"
+      headerClassName={styles.archiveHeader}
       breadcrumbs={<SiteBreadcrumbs current="Наши игры" />}
-      description="Мы создаём мир, его правила и конфликты, но не решаем, чем всё закончится. Здесь каждый персонаж может изменить ход истории, независимо от своего положения, а решения игроков оставляют след в мире и определяют его будущее."
+      description="Архив проведённых ролевых игр мастерской „Эдем“: сценарии, игровые форматы и фотографии с мероприятий"
     >
       {upcomingGame && <UpcomingGameCard game={upcomingGame} />}
 
@@ -41,19 +34,22 @@ export default function GamesPage() {
         <Grid>
           {games.map((game) => (
             <LinkCard
-              telemetry
               key={game.slug}
               href={siteHref(`/games/${game.slug}`)}
-              frame={game.frame}
+              frame={game.frame === "double" ? "asym" : game.frame}
               reveal={false}
-              className={`edem-span--half ${styles.gameCard}`}
-              cover={
-                <div className={styles.cover}>
-                  <img src={gameArchiveCover(game)} alt="" />
-                </div>
-              }
+              className={`edem-span--half ${styles.gameCard} ${layout.frameClearance}`}
             >
               <div className={styles.caption}>
+                <img
+                  className={styles.archivePhoto}
+                  src={gameArchiveCover(game)}
+                  alt=""
+                  width={1440}
+                  height={960}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <Heading level={3}>{game.title}</Heading>
                 <GamePreviewTags tagIds={game.tagIds} />
               </div>
@@ -63,12 +59,7 @@ export default function GamesPage() {
       </section>
 
       <section aria-labelledby="games-team">
-        <Card
-          frame="double"
-          className={styles.teamCard}
-          telemetry
-          reveal={false}
-        >
+        <div className={styles.teamCard} data-framed-copy>
           <Grid>
             <div className={`edem-span--half ${styles.teamPhoto}`}>
               <img
@@ -95,7 +86,7 @@ export default function GamesPage() {
               </div>
             </div>
           </Grid>
-        </Card>
+        </div>
       </section>
     </PageShell>
   );

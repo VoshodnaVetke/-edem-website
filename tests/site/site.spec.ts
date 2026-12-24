@@ -10,7 +10,7 @@ import {
 
 const pagesBasePath = "/-edem-website";
 const expectedRevision = process.env.EDEM_SITE_REVISION;
-const gamesTitle = "Истории, которые мы пишем вместе";
+const gamesTitle = "Наши игры";
 const worldTitle = "Добро пожаловать в Эдем.";
 
 const publicPages = [
@@ -42,7 +42,7 @@ test("the homepage leads to the archive and its game galleries", async ({
   ).toBeVisible();
   await expect(
     page.getByText(
-      "Мы создаём мир, его правила и конфликты, но не решаем, чем всё закончится. Здесь каждый персонаж может изменить ход истории, независимо от своего положения, а решения игроков оставляют след в мире и определяют его будущее.",
+      "Архив проведённых ролевых игр мастерской „Эдем“: сценарии, игровые форматы и фотографии с мероприятий",
     ),
   ).toBeVisible();
   await expect(
@@ -119,11 +119,12 @@ test("the homepage leads to the archive and its game galleries", async ({
         return image.naturalWidth;
       }),
     ).toBeGreaterThan(0);
-    const media = card.locator(".edem-card-media");
-    expect(await media.boundingBox()).toEqual(
-      await card.locator(".edem-frame").boundingBox(),
-    );
-    await expect(media).toHaveCSS("clip-path", /url\(/);
+    const coverBox = (await cover.boundingBox())!;
+    const titleBox = (await card
+      .getByRole("heading", { level: 3 })
+      .boundingBox())!;
+    expect(coverBox.y + coverBox.height).toBeLessThan(titleBox.y);
+    await expect(card.locator(".edem-card-telemetry")).toHaveCount(0);
     if (slug === "kazn-ognya-vechnogo") {
       const border = card.locator(".edem-frame__border");
       const title = card.getByRole("heading", { level: 3 });
@@ -251,7 +252,13 @@ test("Parade displays its taxonomy and game focus above the gallery", async ({
     name: "Парад технологий",
   });
   const tags = page.getByRole("list", { name: "Теги игры" });
-  const summary = page.getByText(/^Парад технологий — одно из главных событий/);
+  const summary = page
+    .getByRole("region", { name: "Завязка" })
+    .getByText(/^Парад технологий — одно из главных событий/);
+  const order = page
+    .getByRole("region", { name: "Игра для вашей компании" })
+    .getByRole("link", { name: "Заказать игру" });
+  await expect(order).toHaveAttribute("href", exportedPath("/order"));
   const photo = page.getByRole("img", {
     name: "«Парад технологий», фото 1",
     exact: true,
@@ -288,13 +295,9 @@ test("Parade displays its taxonomy and game focus above the gallery", async ({
     expect(chartBox.width).toBeCloseTo(regionBox.width, 0);
     const photoBox = (await photo.boundingBox())!;
     expect(tagsBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+    expect(summaryBox.y).toBeGreaterThanOrEqual(tagsBox.y + tagsBox.height);
     expect(photoBox.y).toBeGreaterThanOrEqual(summaryBox.y + summaryBox.height);
     expect(photoBox.width).toBeLessThan(width / 2);
-    if (width === 1440) {
-      expect(summaryBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
-    } else {
-      expect(summaryBox.y).toBeGreaterThanOrEqual(tagsBox.y + tagsBox.height);
-    }
   }
 });
 
@@ -349,8 +352,16 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
   ]) {
     await page.goto(exportedPath(route));
     const cards = page.locator("main .edem-card");
+    const withTelemetry =
+      route === "/about"
+        ? cards.filter({ has: page.locator("[aria-expanded]") })
+        : cards;
     await expect(cards.locator(".edem-card-telemetry")).toHaveCount(
-      route === "/" || route === "/world" ? 0 : await cards.count(),
+      route === "/" ||
+        route === "/world" ||
+        (route === "/games" && !upcomingGame)
+        ? 0
+        : await withTelemetry.count(),
     );
     await expect(page.locator("main .edem-vector-divider")).toHaveCount(0);
     const footerDivider = page.locator("footer .edem-vector-divider");
@@ -369,14 +380,15 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
   await page.goto(exportedPath("/games"));
   await page.mouse.move(0, 0);
   const card = page.locator("main .edem-link-card").first();
-  await expect(card.locator(".edem-card-telemetry__standby")).toBeVisible();
+  const outline = card.locator(".edem-frame__border");
+  await expect(outline).toHaveCSS("color", "rgb(255, 255, 255)");
   await card.hover();
-  await expect(card.locator(".edem-card-telemetry__active")).toBeVisible();
+  await expect(outline).toHaveCSS("color", "rgb(37, 244, 255)");
   await page.mouse.move(0, 0);
   await card.press("Tab");
   await page.keyboard.press("Shift+Tab");
   await expect(card).toBeFocused();
-  await expect(card.locator(".edem-card-telemetry__active")).toBeVisible();
+  await expect(outline).toHaveCSS("color", "rgb(37, 244, 255)");
 
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 850 });
@@ -1574,6 +1586,19 @@ test("workshop formats expand exclusively and the team and contact links fit mob
   ).toBe(320);
 
   const team = mobile.getByRole("region", { name: "Наша команда" });
+  await expect(team.locator(".edem-card-telemetry")).toHaveCount(0);
+  for (const card of await team.getByRole("article").all()) {
+    const identity = card.getByRole("heading", { level: 3 });
+    const quote = card.locator("blockquote");
+    if (await quote.count()) {
+      expect((await identity.boundingBox())!.y).toBeLessThan(
+        (await quote.boundingBox())!.y,
+      );
+      for (const line of await quote.locator("p").all()) {
+        await expect(line).toHaveCSS("font-family", /Caveat/);
+      }
+    }
+  }
   await expect(team.getByRole("heading", { level: 3 })).toHaveText([
     "Найт",
     "Алина",

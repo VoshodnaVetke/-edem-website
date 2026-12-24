@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ButtonLink,
-  Card,
-  Frame,
-  GlitchText,
-  Heading,
-  Reading,
-  Text,
-} from "@edem/ui";
+import { ButtonLink, Frame, Heading, Reading, Text } from "@edem/ui";
 import { useId } from "react";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
@@ -255,17 +247,16 @@ export default function AboutPage() {
               vkHref,
               telegramUsername,
             }) => (
-              <Card
+              <article
                 key={name}
-                className={`${styles.member} ${layout.frameClearance} ${restricted ? styles.restrictedMember : ""}`}
-                telemetry
-                frame="asym"
+                className={`${styles.member} ${restricted ? styles.restrictedMember : ""}`}
+                data-framed-copy
               >
                 {restricted ? (
                   <div className={styles.restrictedPortrait}>
-                    <GlitchText className={styles.errorCode}>
+                    <Text variant="system" className={styles.errorCode}>
                       ERROR 403
-                    </GlitchText>
+                    </Text>
                     <Text variant="system">
                       Доступ к внешности владельца ограничен.
                     </Text>
@@ -282,7 +273,6 @@ export default function AboutPage() {
                       <span className={styles.roleNote}>{roleNote}</span>
                     )}
                   </div>
-                  <MemberStory story={story} />
                   {(vkHref || telegramUsername) && (
                     <div className={styles.memberLinks}>
                       {vkHref && (
@@ -311,8 +301,9 @@ export default function AboutPage() {
                       )}
                     </div>
                   )}
+                  <MemberStory story={story} />
                 </div>
-              </Card>
+              </article>
             ),
           )}
         </div>

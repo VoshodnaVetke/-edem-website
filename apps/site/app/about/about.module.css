@@ -110,12 +110,6 @@
   padding: clamp(1.5rem, 8cqi, 2.75rem);
 }
 
-.member:global(.edem-card[data-frame="asym"]) {
-  --site-frame-min-start: clamp(1.5rem, 3cqi, 2.5rem);
-  --site-frame-min-end: var(--site-frame-min-start);
-  --site-frame-padding-inline: clamp(2rem, 5cqi, 4rem);
-}
-
 .formatLayers {
   display: grid;
 }
@@ -198,27 +192,22 @@
     color-mix(in srgb, var(--edem-color-outline-sketch) 35%, transparent);
 }
 
-.member :global(.edem-card-content) {
-  min-block-size: 0;
-}
-
-.member :global(.edem-card-content__inner) {
+.member {
+  container: team-member / inline-size;
   display: grid;
   grid-template-columns: minmax(0, clamp(5.5rem, 23%, 15rem)) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.75rem, 3cqi, 2rem);
+  align-items: start;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--edem-color-outline-sketch);
+  background: var(--edem-color-surface);
+  overflow-wrap: anywhere;
 }
 
-.member :global(.edem-card-telemetry) {
-  grid-column: 1 / -1;
-  margin-block-end: 0;
-}
-
-/* On phones the media leads each team card; the profile follows below it. */
 @media (max-width: 40.625rem) {
-  .member :global(.edem-card-content__inner) {
+  .member {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
     gap: 0.875rem;
   }
 
@@ -226,10 +215,6 @@
   .member .restrictedPortrait {
     justify-self: center;
     inline-size: min(100%, 21rem);
-  }
-
-  .member .profile {
-    grid-column: 1;
   }
 }
 
@@ -443,8 +428,8 @@
   hyphens: auto;
 }
 
-.errorCode {
-  --edem-glitch-color: var(--edem-color-state-error);
+.restrictedPortrait > .errorCode {
+  color: var(--edem-color-state-error);
   font-size: clamp(0.75rem, 2.6cqi, 1.5rem);
   white-space: nowrap;
   font-weight: 700;

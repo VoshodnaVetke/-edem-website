@@ -1,24 +1,44 @@
-.gameCard :global(.edem-card-content__inner) {
-  min-block-size: 19rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  justify-items: start;
+:global(body):has(.archiveHeader) :global(.site-tree.edem-tree--viewport) {
+  --edem-tree-viewport-opacity: 0.06;
+  position: absolute;
+  inset-block-end: auto;
+  overflow: clip;
+  mask-image: linear-gradient(black 45%, transparent 90%);
+}
+
+.archiveHeader > p::before {
+  content: none;
+}
+
+.gameCard:global(.edem-card) {
+  --edem-surface-fill: var(--edem-color-background);
+  --site-frame-min-start: 3rem;
+}
+
+.gameCard :global(.edem-frame__border) path {
+  stroke-width: 1.25px;
 }
 
 .caption {
-  align-self: end;
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
   overflow-wrap: anywhere;
 }
 
-.caption > :is(h3, p) {
+.caption > h3 {
   margin: 0;
 }
 
-.teamCard:global(.edem-card) {
-  --edem-surface-fill: var(--edem-color-background);
+.archivePhoto {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.teamCard {
+  background: var(--edem-color-surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .teamPhoto {
@@ -35,31 +55,12 @@
 
 .teamCopy {
   align-self: center;
+  overflow-wrap: anywhere;
 }
 
-.cover,
-.cover img,
-.cover::after {
-  position: absolute;
-  inset: 0;
-}
-
-.cover img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.cover::after {
-  z-index: 2;
-  content: "";
-  background: linear-gradient(
-    to bottom,
-    rgb(5 7 12 / 70%) 0%,
-    transparent 30%,
-    rgb(5 7 12 / 65%) 56%,
-    var(--edem-color-background) 82%
-  );
+.premise {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .gallery:global(.edem-gallery) {
