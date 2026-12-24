@@ -429,11 +429,20 @@ export default function OrderPage() {
                 Расчёт предварительный. Доплаты за услуги вне тарифа
                 согласовываются отдельно.
               </Text>
-              <OrderButton
-                onClick={(event) =>
-                  showForm(event, { key: "tier", value: tier.id })
-                }
-              />
+              <div className={styles.heroActions}>
+                <ButtonLink
+                  href={quickContact}
+                  className={requestForm.primary}
+                  size="lg"
+                >
+                  Обсудить игру
+                </ButtonLink>
+                <OrderButton
+                  onClick={(event) =>
+                    showForm(event, { key: "tier", value: tier.id })
+                  }
+                />
+              </div>
             </div>
           </article>
         </div>

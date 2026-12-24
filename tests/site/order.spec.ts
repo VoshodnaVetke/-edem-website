@@ -216,13 +216,25 @@ test("quick contact and the local draft keep personal data out of Telegram links
   });
   await page.goto("/-edem-website/order/");
   const quick = page.getByRole("link", { name: "Обсудить игру", exact: true });
-  await expect(quick).toHaveCount(2);
+  await expect(quick).toHaveCount(3);
   for (const link of await quick.all()) {
     const url = new URL((await link.getAttribute("href"))!);
     expect(url.origin + url.pathname).toBe("https://t.me/VoshodnaVetke");
     expect([...url.searchParams]).toEqual([
       ["text", "Здравствуйте! Хочу обсудить заказ ролевой игры."],
     ]);
+  }
+  const draftButtons = page.getByRole("button", {
+    name: /^Подготовить черновик/,
+  });
+  await expect(draftButtons).toHaveCount(10);
+  const primaryFill = await quick
+    .first()
+    .evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--edem-surface-fill"),
+    );
+  for (const button of await draftButtons.all()) {
+    await expect(button).not.toHaveCSS("--edem-surface-fill", primaryFill);
   }
   await expect(
     page.getByRole("link", { name: "Открыть Telegram без черновика" }),
@@ -361,6 +373,12 @@ test("capture the order page for visual review", async ({ page }, testInfo) => {
       fullPage: true,
       path: testInfo.outputPath(`after-order-${name}-full-page.png`),
     });
+    await page
+      .locator("#request-action-title")
+      .evaluate((node) => node.scrollIntoView({ block: "center" }));
+    await page.screenshot({
+      path: testInfo.outputPath(`after-order-${name}-final-cta.png`),
+    });
     const calculator = page.locator("#calculator");
     await calculator
       .getByRole("spinbutton", { name: "Количество участников" })
@@ -385,5 +403,28 @@ test("capture the order page for visual review", async ({ page }, testInfo) => {
     await page.screenshot({
       path: testInfo.outputPath(`after-order-${name}-draft.png`),
     });
+  }
+});
+
+test("the order export includes canonical and social metadata in raw HTML", async ({
+  request,
+}) => {
+  const response = await request.get("/-edem-website/order/");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const url = "https://voshodnavetke.github.io/-edem-website/order/";
+  const title = "Ролевые игры на заказ в Москве — Эдем";
+  const description =
+    "Разрабатываем и проводим живые ролевые игры для дней рождения, компаний друзей и корпоративов. На сайте — форматы и калькулятор стоимости.";
+  for (const tag of [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}"`,
+    `<link rel="canonical" href="${url}"`,
+    `<meta property="og:url" content="${url}"`,
+    `<meta property="og:title" content="${title}"`,
+    `<meta property="og:description" content="${description}"`,
+    '<meta property="og:image" content="https://voshodnavetke.github.io/-edem-website/images/games/kazn-ognya-vechnogo.webp"',
+  ]) {
+    expect(html).toContain(tag);
   }
 });
