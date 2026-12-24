@@ -92,7 +92,7 @@ test("card hover keeps local shine without scanning across text", async ({
   );
   await expect(page.locator(".edem-card-effects__scan")).toHaveCount(0);
 });
-test("link-card lift and outline never alter its SVG fill", async ({
+test("link-card hover highlights the outline without moving or changing the fill", async ({
   page,
 }) => {
   const link = page.locator("#link .edem-link-card");
@@ -103,7 +103,7 @@ test("link-card lift and outline never alter its SVG fill", async ({
   await expect(border).toHaveCSS("transition-property", "color, filter");
   await expect(border).toHaveCSS("transition-duration", "0.42s, 0.52s");
   await link.hover();
-  await expect(link).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -4)");
+  await expect(link).toHaveCSS("transform", "none");
   await expect(link.locator(".edem-frame__border")).toHaveCSS(
     "color",
     "rgb(37, 244, 255)",
@@ -166,7 +166,7 @@ test("all breakpoint boundaries fit without horizontal overflow", async ({
     expect(await page.locator("[data-sample]").count()).toBe(37);
   }
 });
-test("reduced motion disables every optional CSS animation and link lift", async ({
+test("reduced motion disables every optional CSS animation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -193,7 +193,7 @@ test("reduced motion disables every optional CSS animation and link lift", async
     ),
   ).toBe(false);
 });
-test("touch does not activate desktop hover or lift", async ({ browser }) => {
+test("touch does not activate desktop hover", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,

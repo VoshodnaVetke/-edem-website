@@ -126,9 +126,21 @@ test("the homepage leads to the archive and its game galleries", async ({
     );
     await expect(media).toHaveCSS("clip-path", /url\(/);
     if (slug === "kazn-ognya-vechnogo") {
+      const border = card.locator(".edem-frame__border");
+      const title = card.getByRole("heading", { level: 3 });
+      const textColor = await title.evaluate(
+        (node) => getComputedStyle(node).color,
+      );
+      await card.hover();
+      await expect(border).toHaveCSS("color", "rgb(37, 244, 255)");
+      await expect(card).toHaveCSS("transform", "none");
+      await expect(title).toHaveCSS("color", textColor);
+      await page.mouse.move(0, 0);
       await card.press("Tab");
       await page.keyboard.press("Shift+Tab");
       await expect(card).toBeFocused();
+      await expect(border).toHaveCSS("color", "rgb(37, 244, 255)");
+      await expect(title).toHaveCSS("color", textColor);
       await card.press("Enter");
     } else {
       await card.click();
@@ -2509,6 +2521,8 @@ test("desktop and mobile navigation use working route destinations", async ({
 test("public routes remain responsive without horizontal overflow", async ({
   page,
 }) => {
+  // Each viewport visits every published encyclopedia entry as well as the main pages.
+  test.setTimeout(60_000);
   const routes = [
     ...publicPages.map(([path]) => path),
     ...worldArticleEntries

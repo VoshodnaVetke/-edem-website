@@ -204,9 +204,6 @@
   .edem-card-effects__shine {
     transition: opacity 1.8s ease;
   }
-  .edem-link-card {
-    transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1);
-  }
   .edem-link-card .edem-frame__border {
     transition:
       color 0.42s ease-in-out,
@@ -222,9 +219,6 @@
     animation: edem-scan 5.8s linear;
   }
   @media (hover: hover) and (pointer: fine) {
-    .edem-link-card:hover {
-      transform: translateY(-4px);
-    }
     .edem-card:hover > .edem-card-content > .edem-frame .edem-frame__scan-band {
       animation: edem-scan 5.8s linear;
     }

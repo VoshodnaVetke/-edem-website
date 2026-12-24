@@ -54,7 +54,7 @@ export default function GamesPage() {
               }
             >
               <div className={styles.caption}>
-                <h3 className="edem-type-h2">{game.title}</h3>
+                <Heading level={3}>{game.title}</Heading>
                 <GamePreviewTags tagIds={game.tagIds} />
               </div>
             </LinkCard>
