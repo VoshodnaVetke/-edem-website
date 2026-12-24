@@ -766,7 +766,7 @@ test("desktop tree stays above articles and fades behind the commercial hero", a
   await page.goto(exportedPath("/"));
   const lead = page.getByText(/^На несколько часов вы становитесь/);
   await expect(tree).toHaveCSS("position", "absolute");
-  await expect(tree).toHaveCSS("--edem-tree-viewport-opacity", "0.06");
+  await expect(tree).toHaveCSS("--edem-tree-viewport-opacity", /^0?\.06$/);
   const backdrop = () =>
     lead.evaluate((element) => getComputedStyle(element, "::before").filter);
   expect(await backdrop()).toBe("none");
