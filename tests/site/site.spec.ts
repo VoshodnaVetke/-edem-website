@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { gameReviews } from "../../apps/site/config/game-reviews";
 import { games } from "../../apps/site/config/past-games";
 import { socialLinks } from "../../apps/site/config/social-links";
 import { upcomingGame } from "../../apps/site/config/upcoming-game";
@@ -20,7 +19,7 @@ const publicPages = [
   ["/order", "Заказать игру", "Ролевая игра, созданная для вас"],
   ["/collaboration", "Сотрудничество", "Сотрудничество"],
   ["/about", "О мастерской группе", "Мастерская группа «Эдем»"],
-  ["/", "Главная", "Проживите историю, которую создаёте сами"],
+  ["/", "Главная", "Живые сюжетные ролевые игры в Москве"],
 ] as const;
 const articlePath = "/world/neurochip";
 
@@ -35,7 +34,7 @@ test("the homepage leads to the archive and its game galleries", async ({
   await page.goto(exportedPath("/"));
   await page
     .getByRole("main")
-    .getByRole("link", { name: "Наши игры", exact: true })
+    .getByRole("link", { name: "Все прошедшие игры", exact: true })
     .click();
   await expect(page).toHaveURL(new RegExp(`${exportedPath("/games")}$`));
   await expect(
@@ -533,12 +532,10 @@ test("homepage serves the expected revision and loads its resources @published",
       expectedRevision,
     );
   }
-  await expect(page).toHaveTitle(
-    "Живые ролевые игры в Москве — мастерская группа «Эдем»",
-  );
+  await expect(page).toHaveTitle("Эдем — живые сюжетные ролевые игры в Москве");
   await expect(
     page.getByRole("heading", {
-      name: "Проживите историю, которую создаёте сами",
+      name: "Живые сюжетные ролевые игры в Москве",
     }),
   ).toBeVisible();
   await expect(page.locator("header.edem-navigation")).toHaveCount(1);
@@ -747,7 +744,7 @@ test("the tree extends past the top and left edges and respects reduced motion",
   }
 });
 
-test("desktop tree stays above articles and only freestanding copy gets a backdrop", async ({
+test("desktop tree stays above articles and fades behind the commercial hero", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -767,21 +764,16 @@ test("desktop tree stays above articles and only freestanding copy gets a backdr
   await expect(intro).toHaveCSS("background-color", transparent);
 
   await page.goto(exportedPath("/"));
-  const lead = page.locator("main p").filter({ hasText: "Станьте детективом" });
-  const cardCopy = page
-    .locator("main .edem-card p, main .edem-link-card p")
-    .first();
-  await expect(tree).toHaveCSS("position", "fixed");
-  const backdrop = (locator: typeof lead) =>
-    locator.evaluate((element) => getComputedStyle(element, "::before").filter);
-  expect(await backdrop(lead)).toMatch(/^blur\(/);
-  await expect(lead).toHaveCSS("border-top-width", "0px");
+  const lead = page.getByText(/^На несколько часов вы становитесь/);
+  await expect(tree).toHaveCSS("position", "absolute");
+  await expect(tree).toHaveCSS("--edem-tree-viewport-opacity", "0.06");
+  const backdrop = () =>
+    lead.evaluate((element) => getComputedStyle(element, "::before").filter);
+  expect(await backdrop()).toBe("none");
   await expect(heading).toHaveCSS("background-color", transparent);
-  await expect(cardCopy).toHaveCSS("background-color", transparent);
-  expect(await backdrop(cardCopy)).toBe("none");
 
   await page.setViewportSize({ width: 390, height: 800 });
-  expect(await backdrop(lead)).toBe("none");
+  expect(await backdrop()).toBe("none");
   await page.goto(exportedPath("/world/neurochip"));
   await expect(tree).toHaveCSS("position", "fixed");
   await expect(tree).toHaveCSS("mask-image", "none");
@@ -1215,7 +1207,7 @@ test("encyclopedia navigation uses the shared status inside the header", async (
   );
 });
 
-test("the first-visit frame leaves clearance around each line of text", async ({
+test("portfolio frames leave clearance around each line of text", async ({
   page,
 }) => {
   for (const [width, fontSize] of [
@@ -1231,11 +1223,8 @@ test("the first-visit frame leaves clearance around each line of text", async ({
     await page.addStyleTag({ content: `html { font-size: ${fontSize}%; }` });
     await page.evaluate(() => document.fonts.ready);
     const card = page
-      .getByRole("region", {
-        name: "Чтобы стать героем, не нужно быть актёром",
-      })
-      .getByRole("article")
-      .filter({ has: page.getByRole("heading", { level: 2 }) });
+      .getByRole("region", { name: "Прошедшие игры" })
+      .getByRole("link", { name: /Казино Мефиса/ });
     const overlaps = await card.evaluate((element) => {
       const clearance = 8;
       const lines = [...element.querySelectorAll("h2, h3, p")].flatMap(
@@ -1281,24 +1270,13 @@ test("homepage sections lead to the published routes", async ({
   request,
 }) => {
   await page.goto(exportedPath("/"));
-  const frames = await page
-    .locator("main [data-frame]")
-    .evaluateAll((cards) =>
-      cards.map((card) => card.getAttribute("data-frame")),
-    );
-  expect(new Set(frames)).toEqual(new Set(["system", "double", "asym"]));
-
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+  const announcements = main.getByRole("region", { name: "Анонсы и контакты" });
   await expect(
-    main.getByRole("region", { name: "Ближайшая игра" }),
+    announcements.getByRole("region", { name: "Ближайшая игра" }),
   ).toHaveCount(upcomingGame ? 1 : 0);
-  await expect(
-    main.getByRole("region", { name: "Истории глазами участников" }),
-  ).toHaveCount(gameReviews.length >= 3 ? 1 : 0);
-  const pastStories = main.getByRole("region", {
-    name: "Истории, которые уже случились",
-  });
+  const pastStories = main.getByRole("region", { name: "Прошедшие игры" });
   await expect(pastStories.getByRole("heading", { level: 3 })).toHaveCount(3);
   const previewTags = pastStories.getByRole("list", { name: "Теги игры" });
   await expect(previewTags).toHaveCount(3);
@@ -1308,30 +1286,33 @@ test("homepage sections lead to the published routes", async ({
     "16+",
   ]);
   await expect(
-    main.getByRole("link", { name: "Тарифы и условия" }),
-  ).toHaveAttribute("href", `${exportedPath("/order")}#tariffs`);
+    announcements.getByRole("link", { name: "Telegram" }),
+  ).toHaveAttribute("href", socialLinks.telegram);
+  await expect(
+    announcements.getByRole("link", { name: "ВКонтакте" }),
+  ).toHaveAttribute("href", socialLinks.vk);
   if (!upcomingGame) {
     await expect(
-      main.getByRole("link", { name: "Следить за анонсами" }).first(),
-    ).toHaveAttribute("href", "#announcements");
+      announcements.getByText("Сейчас нет открытой регистрации.", {
+        exact: false,
+      }),
+    ).toBeVisible();
   }
-  await expect(
-    main.getByRole("link", { name: "Следить за анонсами" }).last(),
-  ).toHaveAttribute("href", socialLinks.telegram);
-  await main.getByRole("link", { name: "Узнать больше" }).click();
-  await expect(page).toHaveURL(/#how-it-works$/);
+  await main.getByRole("link", { name: "Смотреть анонсы" }).first().click();
+  await expect(page).toHaveURL(/#announcements$/);
+  await expect(announcements.getByRole("heading")).toBeInViewport();
 
   const destinations = [
-    ["Проживите историю, которую создаёте сами", "Заказать игру", "/order"],
-    ["Истории, которые уже случились", "Посмотреть все игры", "/games"],
-    ["Истории, которые уже случились", /Казино Мефиса/, "/games/kazino-mefisa"],
-    ["Следующая история может стать вашей", "Заказать игру", "/order"],
-    ["Некоторые истории не заканчиваются", "Исследовать вселенную", "/world"],
+    ["Живые сюжетные ролевые игры в Москве", "Заказать игру", "/order"],
+    ["Прошедшие игры", "Все прошедшие игры", "/games"],
+    ["Прошедшие игры", /Казино Мефиса/, "/games/kazino-mefisa"],
+    ["Игра для вашей компании", "Заказать игру", "/order"],
     [
-      "Не пропустите начало новой истории",
-      "Познакомиться с командой",
-      "/about",
+      "Мир, который меняется от игры к игре",
+      "Познакомиться со вселенной",
+      "/world",
     ],
+    ["Кто создаёт наши игры", "Наша команда", "/about"],
   ] as const;
 
   for (const [section, name, route] of destinations) {

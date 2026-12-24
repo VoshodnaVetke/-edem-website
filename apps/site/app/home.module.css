@@ -1,81 +1,220 @@
-.home {
+.page {
+  overflow-wrap: anywhere;
+}
+
+.home:global(.edem-layout) {
   display: grid;
+  max-inline-size: 80rem;
   gap: var(--edem-site-section-space);
   padding-block: clamp(1.25rem, 3vw, 2.5rem) var(--edem-site-section-space);
 }
 
-.split {
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.heroGrid,
+.editorial,
+.featureSection,
+.paths {
   display: grid;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3rem);
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 48rem) {
-  .split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+.editorial,
+.featureSection,
+.paths {
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.heroGrid {
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
-.media {
-  position: relative;
-  min-inline-size: 0;
-  aspect-ratio: 3 / 2;
+@media (min-width: 48rem) {
+  .editorial,
+  .paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featureSection {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
 }
 
-.media img,
-.storyCover {
-  display: block;
+.copy {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  align-content: start;
+}
+
+.home :is(h1, h2, h3, p, figure, dl, dd) {
+  margin: 0;
+}
+
+.breadcrumbs {
+  margin-block-end: 1rem;
+}
+
+.eyebrow:global(.edem-type-lead) {
+  color: var(--edem-color-accent-primary);
+  font-size: var(--edem-type-body-size);
+}
+
+.heroPhoto,
+.editorialPhoto,
+.figure img,
+.gameCopy img {
   inline-size: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-.media img {
-  block-size: 100%;
+.heroPhoto {
+  border-radius: 0.375rem;
 }
 
-.storyCover {
-  aspect-ratio: 3 / 2;
-}
-
-.panel,
-.storyCard {
-  min-inline-size: 0;
-  overflow-wrap: break-word;
-  --edem-surface-fill: var(--edem-color-background);
-}
-
-.accent,
-.actions > a:not(:global(.edem-button)) {
-  color: var(--edem-color-accent-primary);
+.figure figcaption {
+  margin-block-start: 0.625rem;
+  color: var(--edem-color-text-secondary);
 }
 
 .actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: var(--edem-card-gap);
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
 .actions > a {
+  min-block-size: 44px;
   max-inline-size: 100%;
 }
 
-.offerFeatures {
-  padding-inline-start: 1.25em;
-  margin-block: 0;
+.actions .secondary[href] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--edem-color-text-primary);
+  text-decoration-style: solid;
 }
 
-.review,
-.review blockquote {
-  margin: 0;
+.highlights,
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
 
-.review figcaption {
-  margin-block-start: 0.75em;
+.highlights {
+  margin-block: 1.5rem 0;
+  padding: 1rem 0 0;
+  border-block-start: 1px solid var(--edem-color-outline-sketch);
+  list-style: none;
   color: var(--edem-color-text-secondary);
 }
 
-.firstGameIntro:global(.edem-card) :global(.edem-card-content__inner) {
-  padding: 48px clamp(28px, 4vw, 56px) 64px;
+.steps {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.steps li {
+  padding-inline-start: 0.375rem;
+}
+
+.steps li::marker {
+  color: var(--edem-color-accent-primary);
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
+}
+
+.steps h3 {
+  margin-block-end: 0.375rem;
+}
+
+.portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--edem-card-gap);
+}
+
+@media (min-width: 48rem) {
+  .highlights,
+  .portfolio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gameCard {
+  min-inline-size: 0;
+  --edem-surface-fill: var(--edem-color-background);
+}
+
+.gameCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.features > div {
+  padding-block: 0.875rem;
+  border-block-start: 1px solid var(--edem-color-outline-sketch);
+}
+
+.features dt {
+  color: var(--edem-color-text-heading);
+  margin-block-end: 0.25rem;
+}
+
+.paths,
+.contact {
+  background: var(--edem-color-surface);
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.faq {
+  max-inline-size: var(--edem-type-reading-max-width);
+}
+
+.faq details {
+  border-block-end: 1px solid var(--edem-color-outline-sketch);
+}
+
+.faq summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
+}
+
+.faq details p {
+  padding-block-end: 1rem;
+}
+
+.contact {
+  scroll-margin-block-start: 1rem;
 }

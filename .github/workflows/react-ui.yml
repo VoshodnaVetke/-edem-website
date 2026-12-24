@@ -19,6 +19,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run format:check
       - run: npm run check
+        env:
+          EDEM_HOME_BASE_URL: ${{ github.head_ref == 'codex/commercial-home' && 'https://voshodnavetke.github.io/-edem-website/' || '' }}
+          EDEM_HOME_BASE_REVISION: ${{ github.event.pull_request.base.sha }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
