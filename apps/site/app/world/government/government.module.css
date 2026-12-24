@@ -14,7 +14,7 @@
   padding: 1rem 0.75rem;
   border: 1px solid var(--edem-color-accent-primary);
   border-radius: 0.8rem;
-  background: var(--edem-color-surface-primary, transparent);
+  background: var(--edem-color-surface);
   min-width: 0;
 }
 .step strong {

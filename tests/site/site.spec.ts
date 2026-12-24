@@ -1131,6 +1131,78 @@ for (const motion of ["no-preference", "reduce"] as const) {
   });
 }
 
+test("encyclopedia navigation uses the shared status inside the header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const [source, target] of [
+    ["/world", "/world/topics/power"],
+    ["/world/topics/power", "/world/government"],
+  ]) {
+    await page.goto(exportedPath(source));
+    await expect(page.locator(".site-progress")).toHaveAttribute(
+      "data-progress",
+      "0",
+    );
+    await page.locator("html").evaluate((element) => {
+      element.style.fontSize = "200%";
+    });
+    await page.evaluate(() => {
+      const observer = new MutationObserver(() => {
+        const loader = document.querySelector(".site-progress-loader");
+        const header = document.querySelector(".site-header-shell");
+        if (!loader || !header) return;
+        const status = loader.getBoundingClientRect();
+        const shell = header.getBoundingClientRect();
+        console.info(
+          "encyclopedia-status",
+          status.bottom <= shell.bottom &&
+            status.right <= shell.right &&
+            status.left >= shell.left,
+        );
+        observer.disconnect();
+      });
+      observer.observe(document.querySelector(".site-progress")!, {
+        childList: true,
+      });
+    });
+    const status = page.waitForEvent("console", {
+      predicate: (message) => message.text().startsWith("encyclopedia-status"),
+      timeout: 8000,
+    });
+    let resume!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    const destination = (url: URL) => url.pathname === exportedPath(target);
+    await page.route(destination, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    const click = page
+      .getByRole("main")
+      .locator(`a[href="${exportedPath(target)}"]`)
+      .first()
+      .click();
+    try {
+      expect((await status).text()).toBe("encyclopedia-status true");
+    } finally {
+      resume();
+      await click;
+    }
+    await expect(page).toHaveURL(destination);
+    await expect(page.locator(".site-progress-loader")).toHaveCount(0);
+    await page.unroute(destination);
+  }
+  const step = page
+    .getByRole("img", { name: /Иерархия власти/ })
+    .getByText("АДАМ", { exact: true });
+  await expect(step.locator("..")).toHaveCSS(
+    "background-color",
+    "rgb(20, 25, 35)",
+  );
+});
+
 test("the first-visit frame leaves clearance around each line of text", async ({
   page,
 }) => {
