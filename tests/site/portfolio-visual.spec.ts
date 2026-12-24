@@ -78,6 +78,12 @@ test("capture the archive, game details and team for visual review", async ({
           });
         }
         if (label === "game" && version === "after") {
+          await page
+            .locator("#game-setup")
+            .evaluate((node) => node.scrollIntoView({ block: "start" }));
+          await page.screenshot({
+            path: testInfo.outputPath(`after-${device}-game-setup.png`),
+          });
           const gallery = page.getByRole("region", { name: "Фотографии" });
           await revealImages(gallery, width > 400 ? 4 : 2);
           await page

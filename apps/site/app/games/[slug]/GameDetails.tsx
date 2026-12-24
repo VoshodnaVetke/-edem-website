@@ -27,6 +27,7 @@ export function GameDetails({
   return (
     <PageShell
       title={game.title}
+      headerClassName={styles.detailsHeader}
       breadcrumbs={
         <SiteBreadcrumbs
           current={game.title}
@@ -76,7 +77,12 @@ export function GameDetails({
         <section className={layout.stack} aria-labelledby="game-order">
           <Heading id="game-order">Игра для вашей компании</Heading>
           <div className={layout.actions}>
-            <ButtonLink href={siteHref("/order")}>Заказать игру</ButtonLink>
+            <ButtonLink
+              href={siteHref("/order")}
+              className={styles.orderAction}
+            >
+              Заказать игру
+            </ButtonLink>
           </div>
         </section>
       </div>

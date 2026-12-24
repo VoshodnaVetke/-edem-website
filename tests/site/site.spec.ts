@@ -259,6 +259,16 @@ test("Parade displays its taxonomy and game focus above the gallery", async ({
     .getByRole("region", { name: "Игра для вашей компании" })
     .getByRole("link", { name: "Заказать игру" });
   await expect(order).toHaveAttribute("href", exportedPath("/order"));
+  await expect(page.locator(".site-tree")).toHaveCSS(
+    "--edem-tree-viewport-opacity",
+    /^0?\.06$/,
+  );
+  await expect(page.locator(".site-tree")).toHaveCSS("position", "absolute");
+  await expect(order).toHaveCSS("--edem-surface-fill", "#25f4ff");
+  await expect(page.getByRole("link", { name: "Фото в ВК" })).not.toHaveCSS(
+    "--edem-surface-fill",
+    "#25f4ff",
+  );
   const photo = page.getByRole("img", {
     name: "«Парад технологий», фото 1",
     exact: true,

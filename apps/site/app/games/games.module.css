@@ -1,4 +1,5 @@
-:global(body):has(.archiveHeader) :global(.site-tree.edem-tree--viewport) {
+:global(body):has(:is(.archiveHeader, .detailsHeader))
+  :global(.site-tree.edem-tree--viewport) {
   --edem-tree-viewport-opacity: 0.06;
   position: absolute;
   inset-block-end: auto;
@@ -56,6 +57,11 @@
 .teamCopy {
   align-self: center;
   overflow-wrap: anywhere;
+}
+
+.orderAction:global(.edem-button) {
+  --edem-surface-fill: var(--edem-color-accent-primary);
+  color: var(--edem-color-on-accent);
 }
 
 .premise {
