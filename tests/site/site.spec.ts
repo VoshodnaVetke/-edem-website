@@ -16,7 +16,7 @@ const worldTitle = "Добро пожаловать в Эдем.";
 const publicPages = [
   ["/games", "Наши игры", gamesTitle],
   ["/world", "Вселенная", worldTitle],
-  ["/order", "Заказать игру", "Ролевая игра, созданная для вас"],
+  ["/order", "Заказать игру", "Ролевая игра для вашей компании"],
   ["/collaboration", "Сотрудничество", "Сотрудничество"],
   ["/about", "О мастерской группе", "Мастерская группа «Эдем»"],
   ["/", "Главная", "Живые сюжетные ролевые игры в Москве"],
@@ -1853,10 +1853,10 @@ test("public pages and their internal links resolve @published", async ({
 
   await page.goto(exportedPath("/order"));
   await expect(
-    page.getByRole("button", { name: "Заказать игру", exact: true }).first(),
+    page.getByRole("link", { name: "Обсудить игру", exact: true }).first(),
   ).toBeVisible();
   await expect(
-    page.getByRole("dialog", { name: "Создадим вашу историю" }),
+    page.getByRole("dialog", { name: "Черновик для Telegram" }),
   ).toBeHidden();
   await page.goto(exportedPath("/collaboration"));
   const proposal = page.getByRole("dialog", {

@@ -1,5 +1,5 @@
 import type { MouseEvent, MouseEventHandler } from "react";
-import { Button, ButtonLink, Card, Heading, Text } from "@edem/ui";
+import { Button, ButtonLink, Heading, Text } from "@edem/ui";
 import {
   discounts,
   discountConditions,
@@ -11,11 +11,11 @@ import {
 } from "./order-data";
 import {
   discountLimit,
+  estimate,
   isIncluded,
   rubles,
   rushPercent,
 } from "./order-pricing";
-import requestForm from "../../styles/request-form.module.css";
 import styles from "./order.module.css";
 
 function List({ items }: { items: readonly string[] }) {
@@ -38,13 +38,12 @@ export function OrderButton({
   return (
     <Button
       size="lg"
-      className={requestForm.primary}
       aria-haspopup="dialog"
       aria-controls="request"
       aria-label={label}
       onClick={onClick}
     >
-      Заказать игру
+      Подготовить черновик
     </Button>
   );
 }
@@ -66,15 +65,10 @@ export function Tariffs({
         ролевой игры. Тарифы отличаются продолжительностью, количеством
         реквизита, антуражем и дополнительными услугами.
       </Text>
-      <PricingOffers />
       <div className={styles.four}>
         {tiers.map((tier, index) => (
-          <Card
+          <article
             key={tier.id}
-            frame="system"
-            accent={tier.id === "vip" ? "violet" : "cyan"}
-            telemetry
-            reveal={false}
             className={styles.tier}
             data-featured={tier.id === "standard"}
           >
@@ -107,13 +101,39 @@ export function Tariffs({
                 ))}
               </ul>
               <OrderButton
-                label={`Заказать игру — тариф «${tier.name}»`}
+                label={`Подготовить черновик — тариф «${tier.name}»`}
                 onClick={(event) => onRequest(event, tier.id)}
               />
             </div>
-          </Card>
+          </article>
         ))}
       </div>
+      <table className={styles.examples}>
+        <caption>Примеры расчёта без скидок и доплат</caption>
+        <thead>
+          <tr>
+            <th scope="col">Тариф</th>
+            <th scope="col">10 участников</th>
+            <th scope="col">20 участников</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tiers.map((tier) => (
+            <tr key={tier.id}>
+              <th scope="row">{tier.name}</th>
+              {[10n, 20n].map((participants) => (
+                <td key={participants.toString()}>
+                  {rubles(estimate(tier, participants, 0, false).total)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Text>
+        Количество участников в примерах служит для расчёта. Возможность
+        проведения подтверждает мастерская.
+      </Text>
       <Text>
         Все цены предварительные. Итоговая стоимость утверждается после
         согласования технического задания и сметы.
@@ -259,6 +279,7 @@ export function PricingNotes() {
   return (
     <section className={styles.stack} aria-labelledby="expenses-title">
       <Heading id="expenses-title">Доплаты и сроки подготовки</Heading>
+      <PricingOffers />
       <div className={styles.two}>
         <div className={styles.pricingNote} data-framed-copy>
           <Heading level={3}>Что оплачивается отдельно?</Heading>

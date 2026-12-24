@@ -94,7 +94,8 @@ test("enlarged leads reflow on the main pages without changing form fields", asy
       const button = page
         .getByRole("main")
         .getByRole("button", {
-          name: route === "/order/" ? "Заказать игру" : "Оставить заявку",
+          name:
+            route === "/order/" ? "Подготовить черновик" : "Оставить заявку",
           exact: true,
         })
         .first();
