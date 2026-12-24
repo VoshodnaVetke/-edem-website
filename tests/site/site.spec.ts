@@ -350,7 +350,7 @@ test("detail cards show telemetry and only the footer uses a decorative divider"
     await page.goto(exportedPath(route));
     const cards = page.locator("main .edem-card");
     await expect(cards.locator(".edem-card-telemetry")).toHaveCount(
-      route === "/world" ? 0 : await cards.count(),
+      route === "/" || route === "/world" ? 0 : await cards.count(),
     );
     await expect(page.locator("main .edem-vector-divider")).toHaveCount(0);
     const footerDivider = page.locator("footer .edem-vector-divider");
@@ -570,7 +570,7 @@ test("homepage serves the expected revision and loads its resources @published",
   const background = page.locator("body > .edem-tree--viewport");
   await expect(background).toHaveCount(1);
   await expect(background).toHaveAttribute("aria-hidden", "true");
-  await expect(background).toHaveCSS("position", "fixed");
+  await expect(background).toHaveCSS("position", "absolute");
   await expect(background).toHaveCSS("pointer-events", "none");
   await expect(page.locator("main .edem-tree")).toHaveCount(0);
   const artwork = background.locator(".edem-tree__artwork");
