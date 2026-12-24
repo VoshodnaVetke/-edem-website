@@ -13,7 +13,7 @@ test("commercial homepage reflows and keeps its actions readable", async ({
     name: "Живые сюжетные ролевые игры в Москве",
   });
   const title = hero.getByRole("heading", { level: 1 });
-  const lead = hero.getByText(/^На несколько часов вы становитесь/);
+  const lead = hero.getByText(/^Вы получаете персонажа и личные цели/);
   const photo = hero.getByRole("img");
   const order = hero.getByRole("link", { name: "Заказать игру" });
   const announcements = hero.getByRole("link", { name: "Смотреть анонсы" });
@@ -130,5 +130,14 @@ test("capture the commercial home for visual review", async ({
     }
     await page.goto(home);
     await capture(label, "after", "Прошедшие игры");
+    for (const img of await page.locator("main img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate((node: HTMLImageElement) => node.decode());
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.screenshot({
+      fullPage: true,
+      path: testInfo.outputPath(`after-${label}-full-page.png`),
+    });
   }
 });

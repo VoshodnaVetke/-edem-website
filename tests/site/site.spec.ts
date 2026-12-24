@@ -764,7 +764,7 @@ test("desktop tree stays above articles and fades behind the commercial hero", a
   await expect(intro).toHaveCSS("background-color", transparent);
 
   await page.goto(exportedPath("/"));
-  const lead = page.getByText(/^На несколько часов вы становитесь/);
+  const lead = page.getByText(/^Вы получаете персонажа и личные цели/);
   await expect(tree).toHaveCSS("position", "absolute");
   await expect(tree).toHaveCSS("--edem-tree-viewport-opacity", /^0?\.06$/);
   const backdrop = () =>
@@ -1222,46 +1222,54 @@ test("portfolio frames leave clearance around each line of text", async ({
     await page.goto(exportedPath("/"));
     await page.addStyleTag({ content: `html { font-size: ${fontSize}%; }` });
     await page.evaluate(() => document.fonts.ready);
-    const card = page
+    const cards = page
       .getByRole("region", { name: "Прошедшие игры" })
-      .getByRole("link", { name: /Казино Мефиса/ });
-    const overlaps = await card.evaluate((element) => {
-      const clearance = 8;
-      const lines = [...element.querySelectorAll("h2, h3, p")].flatMap(
-        (text) => {
-          const range = document.createRange();
-          range.selectNodeContents(text);
-          return [...range.getClientRects()];
-        },
-      );
-      for (const path of element.querySelectorAll<SVGPathElement>(
-        ".edem-frame__border path",
-      )) {
-        const transform = path.getScreenCTM()!;
-        const length = path.getTotalLength();
-        for (let offset = 0; offset < length; offset += 1) {
-          const { x, y } = path
-            .getPointAtLength(offset)
-            .matrixTransform(transform);
-          if (
-            lines.some(
-              (line) =>
-                x >= line.left - clearance &&
-                x <= line.right + clearance &&
-                y >= line.top - clearance &&
-                y <= line.bottom + clearance,
-            )
-          ) {
-            return true;
+      .locator(".edem-link-card");
+    for (const card of await cards.all()) {
+      const overlaps = await card.evaluate((element) => {
+        const clearance = 8;
+        const lines = [...element.querySelectorAll("h2, h3, p")].flatMap(
+          (text) => {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return [...range.getClientRects()];
+          },
+        );
+        const photo = element.querySelector("img")!.getBoundingClientRect();
+        for (const path of element.querySelectorAll<SVGPathElement>(
+          ".edem-frame__border path, .edem-frame__inner path",
+        )) {
+          const transform = path.getScreenCTM()!;
+          const length = path.getTotalLength();
+          for (let offset = 0; offset < length; offset += 1) {
+            const { x, y } = path
+              .getPointAtLength(offset)
+              .matrixTransform(transform);
+            if (
+              (x >= photo.left &&
+                x <= photo.right &&
+                y >= photo.top &&
+                y <= photo.bottom) ||
+              lines.some(
+                (line) =>
+                  x >= line.left - clearance &&
+                  x <= line.right + clearance &&
+                  y >= line.top - clearance &&
+                  y <= line.bottom + clearance,
+              )
+            ) {
+              return true;
+            }
           }
         }
-      }
-      return false;
-    });
-    expect(
-      overlaps,
-      `frame clearance at ${width}px and ${fontSize}% text`,
-    ).toBe(false);
+        return false;
+      });
+      const game = await card.getAttribute("href");
+      expect(
+        overlaps,
+        `${game} frame clearance at ${width}px and ${fontSize}% text`,
+      ).toBe(false);
+    }
   }
 });
 

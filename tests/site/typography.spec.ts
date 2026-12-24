@@ -13,10 +13,9 @@ test("headings, leads and editorial accents use Tektur without changing reading 
     "font-family",
     display,
   );
-  await expect(page.getByText(/^На несколько часов вы становитесь/)).toHaveCSS(
-    "font-family",
-    display,
-  );
+  await expect(
+    page.getByText(/^Вы получаете персонажа и личные цели/),
+  ).toHaveCSS("font-family", display);
   await expect(page.getByText(/^Проводим открытые игры/)).toHaveCSS(
     "font-family",
     body,

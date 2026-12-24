@@ -9,7 +9,6 @@ import { gameArchiveCover, games, photoPath } from "../config/past-games";
 import { siteHref } from "../config/site-href";
 import { socialLinks } from "../config/social-links";
 import { useUpcomingGame } from "../config/use-upcoming-game";
-import layout from "../styles/page-layout.module.css";
 import { GamePreviewTags } from "./games/GameTagList";
 import styles from "./home.module.css";
 
@@ -112,24 +111,28 @@ export function HomePage() {
             <SiteBreadcrumbs current="Главная" isHome />
           </div>
           <div className={styles.heroGrid}>
-            <div className={styles.copy}>
+            <div className={`${styles.copy} ${styles.heroCopy}`}>
               <Text variant="lead" className={styles.eyebrow}>
                 Мастерская ролевых игр „Эдем“
               </Text>
               <Heading level={1} id="page-title">
                 Живые сюжетные ролевые игры в Москве
               </Heading>
-              <Text variant="lead">
-                На несколько часов вы становитесь участником вымышленного
-                конфликта. У вас есть персонаж, личные цели и другие игроки, с
-                которыми предстоит договариваться, соперничать или объединяться.
+              <Text variant="lead" className={styles.heroLead}>
+                Вы получаете персонажа и личные цели. Договаривайтесь,
+                соперничайте или объединяйтесь с другими игроками — ваши решения
+                определяют, что произойдёт.
               </Text>
               <Text>
                 Проводим открытые игры и создаём индивидуальные сценарии для
                 вашей компании.
               </Text>
               <div className={styles.actions}>
-                <ButtonLink href={order.href} size="lg">
+                <ButtonLink
+                  href={order.href}
+                  size="lg"
+                  className={styles.heroPrimary}
+                >
                   Заказать игру
                 </ButtonLink>
                 <a className={styles.secondary} href="#announcements">
@@ -171,8 +174,8 @@ export function HomePage() {
           </div>
           <figure className={styles.figure}>
             <img
-              src={`${photoPath}/parad-tehnologiy/0032.webp`}
-              alt="Участники выставки на игре «Парад технологий» разговаривают"
+              src={`${photoPath}/parad-tehnologiy/0098.webp`}
+              alt="Трое участников игры «Парад технологий» смотрят на документы на столе"
               width={1440}
               height={960}
               loading="lazy"
@@ -203,9 +206,9 @@ export function HomePage() {
               <LinkCard
                 key={game.slug}
                 href={siteHref(`/games/${game.slug}`)}
-                frame={game.frame}
+                frame={game.frame === "double" ? "asym" : game.frame}
                 reveal={false}
-                className={`${styles.gameCard} ${layout.frameClearance}`}
+                className={styles.gameCard}
               >
                 <div className={styles.gameCopy}>
                   <img
