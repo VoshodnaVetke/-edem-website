@@ -126,7 +126,8 @@
 
 .details summary {
   cursor: pointer;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .details summary::marker {
@@ -230,7 +231,8 @@
   padding: 0.65rem 0.85rem;
   list-style: none;
   cursor: pointer;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--edem-font-weight-display);
 }
 
 .formatCard summary::-webkit-details-marker {
