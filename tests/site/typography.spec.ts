@@ -47,6 +47,32 @@ test("headings, leads and editorial accents use Tektur without changing reading 
     .locator("blockquote p")
     .first();
   await expect(quote).toHaveCSS("font-family", /Caveat/);
+  const storyLines = page
+    .getByRole("region", { name: "Наша команда" })
+    .locator("blockquote p");
+  for (const paragraph of await storyLines.all()) {
+    await expect(paragraph).toHaveCSS("font-family", /Caveat/);
+  }
+  await expect(storyLines.locator("strong").first()).toHaveCSS(
+    "font-family",
+    body,
+  );
+
+  await page.goto(`${base}/order/`);
+  await expect(page.getByText("Сравнить тарифы", { exact: true })).toHaveCSS(
+    "font-family",
+    display,
+  );
+  await expect(
+    page
+      .locator("summary")
+      .getByText("Ролевая игра в помещении (кабинетная)", { exact: true }),
+  ).toHaveCSS("font-family", display);
+  await page.goto(`${base}/games/parad-tehnologiy/`);
+  await expect(page.locator(".edem-game-focus__heading").first()).toHaveCSS(
+    "font-family",
+    display,
+  );
 });
 
 test("enlarged leads reflow on the main pages without changing form fields", async ({

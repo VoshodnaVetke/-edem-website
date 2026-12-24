@@ -105,7 +105,7 @@
 /* Editorial emphasis; controls and quoted character voices keep their own fonts. */
 .edem-type-accent,
 :where(.edem-type-lead, .edem-type-body, .edem-type-reading)
-  strong:not(:where(blockquote *, form *, dialog *)) {
+  :is(strong, b):not(:where(blockquote *, form *, dialog *)) {
   font-family: var(--font-display);
   font-weight: var(--edem-font-weight-display);
 }
