@@ -124,7 +124,7 @@ body {
 }
 
 @media (width >= 48rem) {
-  main:not([data-world-article])
+  main:not([data-world-article], [data-commercial-home])
     :where(p, blockquote, figcaption):not(
       :where(
         .edem-card *,
@@ -376,4 +376,11 @@ html {
   from {
     opacity: 0.54;
   }
+}
+
+body:has([data-commercial-home]) .site-tree.edem-tree--viewport {
+  --edem-tree-viewport-opacity: 0.06;
+  position: absolute;
+  inset-block-end: auto;
+  mask-image: linear-gradient(black 45%, transparent 90%);
 }
