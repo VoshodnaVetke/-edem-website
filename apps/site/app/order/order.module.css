@@ -37,11 +37,6 @@
   align-items: start;
 }
 
-.primary:global(.edem-button) {
-  --edem-surface-fill: var(--edem-color-accent-primary);
-  color: var(--edem-color-on-accent);
-}
-
 .heroPhoto {
   align-self: center;
   min-inline-size: 0;
@@ -70,6 +65,15 @@
   min-inline-size: 0;
 }
 
+.calculator > :global(.edem-card) {
+  --site-frame-padding-inline: clamp(2rem, 11cqi, 4.5rem);
+  --site-frame-min-end: clamp(3rem, 8cqi, 4.5rem);
+}
+
+.calculator :global(.edem-field) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tier {
   --edem-surface-fill: var(--edem-color-surface);
 }
@@ -79,13 +83,7 @@
   padding-block-end: clamp(3rem, 8cqi, 4.5rem);
 }
 
-.stack
-  :is(
-    :global(.edem-card-glitch),
-    :global(.edem-frame__glitch),
-    :global(.edem-frame__detail2),
-    :global(.edem-card-effects__scan)
-  ) {
+.stack :is(:global(.edem-card-glitch), :global(.edem-frame__glitch)) {
   display: none;
 }
 
@@ -315,46 +313,6 @@
   accent-color: var(--edem-color-accent-primary);
 }
 
-.select {
-  display: grid;
-  gap: 0.5rem;
-  min-inline-size: 0;
-}
-
-.control {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  --edem-surface-fill: var(--edem-color-surface);
-}
-
-.control:focus-within {
-  --edem-sketch-ink: var(--edem-color-focus-ring);
-}
-
-.control :is(select, textarea) {
-  position: relative;
-  z-index: 1;
-  inline-size: 100%;
-  min-block-size: 3rem;
-  padding: 0.75rem;
-  border: 0;
-  color: var(--edem-color-text-primary);
-  background: transparent;
-}
-
-.control :is(select, textarea):focus-visible {
-  outline: none;
-}
-
-.control select option {
-  background: var(--edem-color-surface);
-}
-
-.control textarea {
-  resize: vertical;
-}
-
 .breakdown,
 .upgrade {
   display: grid;
@@ -431,35 +389,6 @@
   background: var(--edem-color-background-top);
 }
 
-:global(html):has(.orderDialog[open]) {
-  overflow: hidden;
-}
-
-.orderDialog:global(.edem-dialog) {
-  max-inline-size: min(52rem, calc(100vw - 1.25rem));
-  --edem-surface-fill: var(--edem-color-background-top);
-}
-
-.dialogBody:global(.edem-dialog__body) {
-  padding: clamp(1rem, 4vw, 2rem);
-  overscroll-behavior: contain;
-}
-
-.dialogHeader {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.dialogHeader h2 {
-  margin: 0;
-}
-
-.dialogHeader button {
-  flex: none;
-}
-
 .stack > a:global(.edem-button),
 .stack > button:global(.edem-button) {
   justify-self: start;
@@ -508,10 +437,15 @@
   .hero,
   .stack {
     gap: 0.85rem;
+    overflow-wrap: anywhere;
   }
 
   section.stack + section.stack {
     margin-block-start: 2rem;
+  }
+
+  .calculator > :global(.edem-card) {
+    --site-frame-min-end: 2.5rem;
   }
 
   .heroCtas {
@@ -523,8 +457,8 @@
 
   .heroCtas > :global(.edem-button) {
     min-block-size: 44px;
-    padding: 0.55rem 0.35rem;
-    font-size: clamp(0.65rem, 3vw, 0.85rem);
+    padding-inline: 0.55rem;
+    overflow-wrap: anywhere;
   }
 
   .stack :global(.edem-card)[data-frame] :global(.edem-card-content__inner) {
@@ -533,6 +467,12 @@
 
   .tierBody {
     gap: 0.55rem;
+  }
+}
+
+@media (width < 25rem) {
+  .heroCtas {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

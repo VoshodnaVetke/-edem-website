@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function FreedomArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="freedom">
-          <p>
+          <Text variant="lead">
             «Свобода» — группировка, которая добивается свержения власти Адама,
             отмены{" "}
             <a href={worldArticleHref("neurochip")}>социального рейтинга</a> и
             обязательного чипирования. Группировка действует в{" "}
             <a href={worldArticleHref("western-city")}>Западном городе</a>. Её
             опора — <a href={worldArticleHref("pompeii")}>Помпеи</a>.
-          </p>
+          </Text>
           <section aria-labelledby="vampire">
             <Heading level={2} id="vampire">
               Вампир

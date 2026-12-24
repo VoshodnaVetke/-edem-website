@@ -76,6 +76,22 @@ test("buttons distinguish persistent selection, hover and keyboard focus", async
   );
   await expect(chip).toHaveCSS("outline-style", "none");
 });
+test("card hover keeps local shine without scanning across text", async ({
+  page,
+}) => {
+  const card = page
+    .locator(".edem-card")
+    .filter({
+      has: page.locator(".edem-card-effects__shine"),
+    })
+    .first();
+  await card.hover();
+  await expect(card.locator(".edem-card-effects__shine")).toHaveCSS(
+    "opacity",
+    "1",
+  );
+  await expect(page.locator(".edem-card-effects__scan")).toHaveCount(0);
+});
 test("link-card lift and outline never alter its SVG fill", async ({
   page,
 }) => {
@@ -282,9 +298,34 @@ test("cards and card links vary their glitches and stop outside the viewport", a
       expect(Math.sign(width - height)).toBe(
         shape === "horizontal" ? 1 : shape === "vertical" ? -1 : 0,
       );
+      const clear = await block.evaluate((element) => {
+        const inner = element.parentElement!.nextElementSibling as HTMLElement;
+        const r = inner.getBoundingClientRect();
+        const style = getComputedStyle(inner);
+        const b = element.getBoundingClientRect();
+        return (
+          b.right <= r.left + parseFloat(style.paddingLeft) - 7 ||
+          b.left >= r.right - parseFloat(style.paddingRight) + 7 ||
+          b.bottom <= r.top + parseFloat(style.paddingTop) - 7 ||
+          b.top >= r.bottom - parseFloat(style.paddingBottom) + 7
+        );
+      });
+      expect(clear).toBe(true);
     }
   }
 
+  // If a bespoke card has no safe gutters, use its existing outline only.
+  await content.locator(".edem-card-content__inner").evaluate((element) => {
+    (element as HTMLElement).style.padding = "0";
+  });
+  await page.evaluate(() => {
+    Math.random = () => 0.1;
+  });
+  await page.clock.fastForward(13_000);
+  await expect(block).toHaveAttribute("data-shape", "edge");
+  await page.evaluate(() => {
+    Math.random = () => 0.9;
+  });
   await page.locator("#navigation").scrollIntoViewIfNeeded();
   await expect(content).toHaveAttribute("data-active", "false");
   await expect(block).not.toHaveAttribute("data-shape");

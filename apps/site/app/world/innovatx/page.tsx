@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -18,13 +18,13 @@ export default function InnovatXArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="innovatx">
-          <p>
+          <Text variant="lead">
             InnovatX появилась в 2100-х, когда Эдем ещё восстанавливался после
             войны. Компанию основал инженер Винсент Морган. Его системы на чипах
             помогли вернуть утраченные технологии, а по своим возможностям
             превзошли довоенные разработки. У Holland Industries появился новый
             соперник.
-          </p>
+          </Text>
           <p>
             Спустя два поколения наследником InnovatX считался внук Винсента,
             Кэвин Морган. Талантливый учёный и предприниматель, он уже успел

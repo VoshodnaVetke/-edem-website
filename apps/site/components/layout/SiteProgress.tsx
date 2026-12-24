@@ -5,10 +5,19 @@ import { useEffect, useRef, useState } from "react";
 import { siteNavigation } from "../../config/navigation";
 import { games } from "../../config/past-games";
 import { siteHref } from "../../config/site-href";
+import { siteNavigationEvent } from "../../config/site-navigation-event";
+import {
+  worldArticleEntries,
+  worldArticleGroups,
+  worldArticlesHref,
+} from "../../config/world-articles";
 
 const routes = new Set([
   ...siteNavigation.map(({ href }) => href),
-  siteHref("/world/neurochip"),
+  ...worldArticleGroups.map(({ slug }) => worldArticlesHref(slug)),
+  ...worldArticleEntries
+    .filter(({ status }) => status !== "merged")
+    .map(({ slug }) => siteHref(`/world/${slug}`)),
   ...games.map(({ slug }) => siteHref(`/games/${slug}`)),
 ]);
 
@@ -70,6 +79,21 @@ export function SiteProgress() {
       setWaiting(false);
       setPulse(false);
     }
+    function startWaiting(destination: URL) {
+      if (
+        destination.origin !== location.origin ||
+        destination.pathname === location.pathname ||
+        !routes.has(destination.pathname)
+      )
+        return;
+      stopWaiting();
+      setPulse(true);
+      timer = setTimeout(() => setWaiting(true), 250);
+    }
+    function managedNavigation(event: Event) {
+      if (event instanceof CustomEvent && typeof event.detail === "string")
+        startWaiting(new URL(event.detail, location.href));
+    }
     function click(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -88,21 +112,13 @@ export function SiteProgress() {
         (anchor.target && anchor.target.toLowerCase() !== "_self")
       )
         return;
-      const destination = new URL(anchor.href);
-      if (
-        destination.origin !== location.origin ||
-        destination.pathname === location.pathname ||
-        !routes.has(destination.pathname)
-      )
-        return;
-      stopWaiting();
-      setPulse(true);
-      timer = setTimeout(() => setWaiting(true), 250);
+      startWaiting(new URL(anchor.href));
     }
     function cancel(event: KeyboardEvent) {
       if (event.key === "Escape") stopWaiting();
     }
     document.addEventListener("click", click);
+    window.addEventListener(siteNavigationEvent, managedNavigation);
     document.addEventListener("keydown", cancel);
     function restore(event: PageTransitionEvent) {
       if (event.persisted) stopWaiting();
@@ -112,6 +128,7 @@ export function SiteProgress() {
     return () => {
       clearTimeout(timer);
       document.removeEventListener("click", click);
+      window.removeEventListener(siteNavigationEvent, managedNavigation);
       document.removeEventListener("keydown", cancel);
       window.removeEventListener("pagehide", stopWaiting);
       window.removeEventListener("pageshow", restore);

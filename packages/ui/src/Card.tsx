@@ -67,6 +67,7 @@ function Contents({
         variant={frame}
         mediaClipId={cover ? id : undefined}
         glitchRef={edgeRef}
+        scanId={`${id}-scan`}
       />
       {effects && (
         <div
@@ -76,7 +77,6 @@ function Contents({
         >
           <span className="edem-card-effects__glass" />
           <span className="edem-card-effects__shine" />
-          <span className="edem-card-effects__scan" />
         </div>
       )}
       <div className="edem-card-glitch" style={{ clipPath }} aria-hidden="true">

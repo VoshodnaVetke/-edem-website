@@ -3,6 +3,7 @@ import { useId, type ReactNode } from "react";
 import deployment from "../../config/deployment.json";
 import { extras, formats, occasions, tiers } from "./order-data";
 import { isIncluded, type ExtraId, type Tier } from "./order-pricing";
+import requestForm from "../../styles/request-form.module.css";
 import styles from "./order.module.css";
 
 export type OrderChoices = {
@@ -148,9 +149,9 @@ export function SelectField({
 }) {
   const id = useId();
   return (
-    <div className={styles.select}>
+    <div className={requestForm.field}>
       <label htmlFor={id}>{label}</label>
-      <div className={styles.control}>
+      <div className={requestForm.control}>
         <select
           id={id}
           value={value}

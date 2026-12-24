@@ -17,20 +17,12 @@ export const frames = {
       kind: "detail",
       d: "M7 7H100M433 188V239L393 283H322",
     },
-    {
-      kind: "detail2",
-      d: "M18 18H83M18 269H124",
-    },
   ],
   double: [
     ...outlineLayers(outlines.double),
     {
       kind: "detail",
       d: "M7 17H139M395 17L433 55M433 242V284H358",
-    },
-    {
-      kind: "detail2",
-      d: "M18 56V193L37 217M56 272H115",
     },
     {
       kind: "inner",
@@ -42,10 +34,6 @@ export const frames = {
     {
       kind: "detail",
       d: "M39 7H151M309 18H397M432 197V228L398 282H328",
-    },
-    {
-      kind: "detail2",
-      d: "M18 54V107M7 249V282H84",
     },
   ],
 } as const;

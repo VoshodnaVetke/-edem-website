@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -18,11 +18,11 @@ export default function HollandIndustriesArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="holland-industries">
-          <p>
+          <Text variant="lead">
             Holland Industries остаётся крупнейшей корпорацией Эдема и самым
             устойчивым игроком на его рынке. Её имя можно встретить на тостере,
             городском автомобиле и космическом корабле.
-          </p>
+          </Text>
           <figure className={articleStyles.quote}>
             <blockquote>
               <p>

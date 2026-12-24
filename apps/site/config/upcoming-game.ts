@@ -1,3 +1,5 @@
+import type { GameFocus, GameTagId } from "@edem/ui";
+
 export interface UpcomingGame {
   title: string;
   date: { iso: string; label: string };
@@ -7,6 +9,9 @@ export interface UpcomingGame {
   participationHref: string;
   /** ISO date in Moscow or timestamp with a time zone. */
   registrationCloses?: string;
+  /** Only publicly confirmed values from the shared registry. */
+  tagIds?: readonly GameTagId[];
+  focus?: GameFocus;
   price?: number;
   actionLabel?: string;
 }

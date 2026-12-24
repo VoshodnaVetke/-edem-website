@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function FoundingOfEdemArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="founding-of-edem">
-          <p>
+          <Text variant="lead">
             Эдем ведёт свою историю от общин, переживших{" "}
             <a href={worldArticleHref("history-before-adam")}>ядерную войну</a>.
             По официальной хронологии, Первый Адам появился среди выживших в
             2049 году. К 2102 году хроника относит объединение поселений, из
             которых вырос Эдем. Объединитель собрал людей и заложил поселение.
             При его преемнике, Втором Адаме, Эдем стал империей.
-          </p>
+          </Text>
           <section aria-labelledby="community">
             <Heading level={2} id="community">
               Как возникла община

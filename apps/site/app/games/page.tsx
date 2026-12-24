@@ -19,10 +19,8 @@ import { siteHref } from "../../config/site-href";
 import { useUpcomingGame } from "../../config/use-upcoming-game";
 import { UpcomingGameCard } from "../../components/layout/UpcomingGameCard";
 import layout from "../../styles/page-layout.module.css";
-import { GameTagList } from "./GameTagList";
+import { GamePreviewTags } from "./GameTagList";
 import styles from "./games.module.css";
-
-const previewTagIds = ["chamber", "moscow", "16-plus"] as const;
 
 export default function GamesPage() {
   const upcomingGame = useUpcomingGame();
@@ -57,7 +55,7 @@ export default function GamesPage() {
             >
               <div className={styles.caption}>
                 <h3 className="edem-type-h2">{game.title}</h3>
-                <GameTagList tagIds={previewTagIds} compact />
+                <GamePreviewTags tagIds={game.tagIds} />
               </div>
             </LinkCard>
           ))}

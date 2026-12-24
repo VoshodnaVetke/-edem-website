@@ -206,17 +206,18 @@ html {
 
 .site-progress {
   position: relative;
-  height: 1px;
-  background: color-mix(
-    in srgb,
-    var(--edem-color-text-metadata) 30%,
-    transparent
-  );
+  min-height: 1px;
+  background: linear-gradient(
+      color-mix(in srgb, var(--edem-color-text-metadata) 30%, transparent),
+      color-mix(in srgb, var(--edem-color-text-metadata) 30%, transparent)
+    )
+    top / 100% 1px no-repeat;
 }
 
 .site-progress-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0 auto auto 0;
+  height: 1px;
   background: var(--edem-color-accent-primary);
 }
 
@@ -247,13 +248,13 @@ html {
 }
 
 .site-progress-loader.edem-loader {
-  position: absolute;
-  inset-block-start: 0.45rem;
-  inset-inline-end: var(--edem-layout-padding);
+  position: relative;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.4rem var(--edem-layout-padding) 0.25rem;
+  margin-block-start: 1px;
   background: var(--edem-color-background);
   font-size: 0.8rem;
   pointer-events: none;

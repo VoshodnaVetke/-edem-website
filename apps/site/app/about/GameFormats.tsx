@@ -3,7 +3,6 @@
 import { Button, Card, Grid, Heading, Text } from "@edem/ui";
 import deployment from "../../config/deployment.json";
 import {
-  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -60,10 +59,6 @@ type FormatId = Format["id"];
 const initialDelay = 250;
 const rotationDelay = 9000;
 const fadeOutDuration = 120;
-const layoutMotion = {
-  duration: 580,
-  easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-};
 const motionQuery = "(prefers-reduced-motion: no-preference)";
 const multiColumnQuery = "(min-width: 41rem)";
 
@@ -90,9 +85,6 @@ export function GameFormats() {
   const group = useRef<HTMLDivElement>(null);
   const firstSlot = useRef<HTMLDivElement>(null);
   const featuredCopy = useRef<HTMLDivElement>(null);
-  const cards = useRef(new Map<FormatId, HTMLElement>());
-  const previousGroupHeight = useRef<number | undefined>(undefined);
-  const previousRects = useRef(new Map<FormatId, DOMRect>());
   const focusedToggle = useRef<HTMLButtonElement | null>(null);
 
   const mobileAutoplay = !multiColumn && motionAllowed && playing;
@@ -108,22 +100,6 @@ export function GameFormats() {
   const keepMobileSlots =
     !multiColumn &&
     (mobileAutoplay || (featuredId !== null && expandedId === featuredId));
-
-  const open = useCallback(
-    (id: FormatId | null) => {
-      previousRects.current.clear();
-      previousGroupHeight.current = undefined;
-      if (multiColumn && window.matchMedia(motionQuery).matches) {
-        previousGroupHeight.current =
-          group.current?.getBoundingClientRect().height;
-        for (const [key, card] of cards.current) {
-          previousRects.current.set(key, card.getBoundingClientRect());
-        }
-      }
-      setOpenId(id);
-    },
-    [multiColumn],
-  );
 
   useEffect(() => {
     const preference = window.matchMedia(motionQuery);
@@ -166,9 +142,9 @@ export function GameFormats() {
               fill: "forwards",
             },
           );
-          swap = window.setTimeout(() => open(next), fadeOutDuration);
+          swap = window.setTimeout(() => setOpenId(next), fadeOutDuration);
         } else {
-          open(next);
+          setOpenId(next);
         }
       },
       expandedId === null ? initialDelay : rotationDelay,
@@ -178,21 +154,13 @@ export function GameFormats() {
       window.clearTimeout(swap);
       fade?.cancel();
     };
-  }, [
-    playing,
-    motionAllowed,
-    inView,
-    focused,
-    open,
-    expandedId,
-    mobileAutoplay,
-  ]);
+  }, [playing, motionAllowed, inView, focused, expandedId, mobileAutoplay]);
 
   function toggle(id: FormatId, button: HTMLButtonElement) {
     if (mobileAutoplay) setMobileFeaturedId(featuredId);
     setPlaying(false);
     focusedToggle.current = document.activeElement === button ? button : null;
-    open(expandedId === id ? null : id);
+    setOpenId(expandedId === id ? null : id);
   }
 
   function toggleAutoplay() {
@@ -207,61 +175,6 @@ export function GameFormats() {
     // Moving a focused disclosure in the DOM can drop native focus.
     focusedToggle.current?.focus({ preventScroll: true });
     focusedToggle.current = null;
-
-    const container = group.current;
-    const fromHeight = previousGroupHeight.current;
-    const toHeight = container?.getBoundingClientRect().height;
-    previousGroupHeight.current = undefined;
-
-    // Read the new layout before starting any animations that change its size.
-    const cardsToMove = [...cards.current].flatMap(([id, card]) => {
-      const from = previousRects.current.get(id);
-      return from ? [{ card, from, to: card.getBoundingClientRect() }] : [];
-    });
-    const animations: Animation[] = [];
-    for (const { card, from, to } of cardsToMove) {
-      const x = from.left - to.left;
-      const y = from.top - to.top;
-      const widthChanged = Math.abs(from.width - to.width) > 1;
-      const heightChanged = Math.abs(from.height - to.height) > 1;
-      if (!widthChanged && !heightChanged && Math.abs(x) < 1 && Math.abs(y) < 1)
-        continue;
-
-      animations.push(
-        card.animate(
-          [
-            {
-              transform: `translate(${x}px, ${y}px)`,
-              inlineSize: `${from.width}px`,
-              blockSize: `${from.height}px`,
-              overflow: "clip",
-            },
-            {
-              transform: "none",
-              inlineSize: `${to.width}px`,
-              blockSize: `${to.height}px`,
-              overflow: "clip",
-            },
-          ],
-          layoutMotion,
-        ),
-      );
-    }
-    if (
-      container &&
-      fromHeight !== undefined &&
-      toHeight !== undefined &&
-      Math.abs(fromHeight - toHeight) > 1
-    ) {
-      animations.push(
-        container.animate(
-          { blockSize: [`${fromHeight}px`, `${toHeight}px`] },
-          layoutMotion,
-        ),
-      );
-    }
-    previousRects.current.clear();
-    return () => animations.forEach((animation) => animation.cancel());
   }, [multiColumn, openId]);
 
   return (
@@ -301,18 +214,7 @@ export function GameFormats() {
               className={styles.formatSlot}
               data-expanded={expanded}
             >
-              <Card
-                ref={
-                  multiColumn
-                    ? (card) => {
-                        if (card) cards.current.set(id, card);
-                        else cards.current.delete(id);
-                      }
-                    : undefined
-                }
-                className={styles.formatCard}
-                telemetry
-              >
+              <Card className={styles.formatCard} telemetry>
                 <div
                   className={keepMobileSlots ? styles.formatLayers : undefined}
                 >

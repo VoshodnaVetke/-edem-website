@@ -64,12 +64,6 @@
   font-size: 1.15em;
 }
 
-.proposalButton:global(.edem-button),
-.form .formSubmit {
-  --edem-surface-fill: var(--edem-color-accent-primary);
-  color: var(--edem-color-background);
-}
-
 .benefits,
 .benefitCopy {
   display: grid;
@@ -78,24 +72,16 @@
 
 .benefit {
   --edem-surface-fill: var(--edem-color-surface-raised);
-}
-
-.benefit:global(.edem-card)[data-frame] :global(.edem-card-content__inner) {
-  padding-block: clamp(4rem, 6cqi, 5.25rem);
-  padding-inline: clamp(2.625rem, 7cqi, 5.5rem);
+  --site-frame-min-start: clamp(4rem, 6cqi, 5.25rem);
+  --site-frame-min-end: var(--site-frame-min-start);
+  --site-frame-padding-inline: clamp(2.625rem, 7cqi, 5.5rem);
 }
 
 .benefit :global(.edem-card-telemetry) {
   margin-block-end: 1.25rem;
 }
 
-.benefit
-  :is(
-    :global(.edem-card-glitch),
-    :global(.edem-frame__glitch),
-    :global(.edem-frame__detail2),
-    :global(.edem-card-effects__scan)
-  ) {
+.benefit :is(:global(.edem-card-glitch), :global(.edem-frame__glitch)) {
   display: none;
 }
 
@@ -121,9 +107,7 @@
   max-inline-size: 58ch;
 }
 
-.heroCopy p,
-.benefit p,
-.termsList {
+.heroCopy p {
   font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
 }
 
@@ -132,6 +116,7 @@
   gap: 0.75rem;
   margin: 0;
   padding-inline-start: 1.5em;
+  font-size: var(--edem-type-body-size);
   line-height: var(--edem-type-body-leading);
 }
 
@@ -249,42 +234,6 @@
   margin: 0;
 }
 
-:global(html):has(.formPanel[open]) {
-  overflow: hidden;
-}
-
-.formPanel:global(.edem-dialog) {
-  max-inline-size: min(52rem, calc(100vw - 1.25rem));
-  --edem-surface-fill: var(--edem-color-background-top);
-}
-
-.dialogBody:global(.edem-dialog__body) {
-  padding: clamp(1rem, 4vw, 2rem);
-  overscroll-behavior: contain;
-}
-
-.dialogHeader {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.dialogHeader button {
-  flex: none;
-}
-
-@media (width < 25rem) {
-  .dialogHeader {
-    display: grid;
-  }
-
-  .dialogHeader button {
-    grid-row: 1;
-    justify-self: end;
-  }
-}
-
 .formHeader {
   display: grid;
   gap: var(--edem-card-gap);
@@ -336,8 +285,7 @@
   cursor: pointer;
 }
 
-.form fieldset label > :is(input, span),
-.textareaControl textarea {
+.form fieldset label > :is(input, span) {
   position: relative;
   z-index: 1;
 }
@@ -352,8 +300,7 @@
   --edem-surface-fill: var(--edem-color-surface-raised);
 }
 
-.form fieldset label:has(input:focus-visible),
-.textareaControl:focus-within {
+.form fieldset label:has(input:focus-visible) {
   --edem-sketch-ink: var(--edem-color-focus-ring);
 }
 
@@ -369,33 +316,6 @@
   .formSubmit {
     justify-self: start;
   }
-}
-
-.comment {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.textareaControl {
-  display: grid;
-  position: relative;
-  isolation: isolate;
-  min-inline-size: 0;
-  --edem-surface-fill: var(--edem-color-surface);
-}
-
-.textareaControl textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 0;
-  background: transparent;
-  color: var(--edem-color-text-primary);
-  font: inherit;
-  resize: vertical;
-}
-
-.textareaControl textarea:focus-visible {
-  outline: none;
 }
 
 .draft {

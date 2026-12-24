@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -15,13 +15,13 @@ export default function BeaconsArticle() {
       title="Светочи"
       intro={
         <WorldArticleReading slug="beacons">
-          <p>
+          <Text variant="lead">
             Светочи — выдающиеся граждане Эдема, которым Верховный понтифик Адам
             присваивает особый статус. Светочи руководят государственными
             отделами, входят в Совет Светочей и могут возглавлять крупные
             корпорации. В учении Высшего Пути их заслуги перед обществом
             считаются свидетельством продвижения к идеалу сверхчеловека.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

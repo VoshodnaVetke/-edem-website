@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { siteHref } from "../../config/site-href";
+import { notifySiteNavigation } from "../../config/site-navigation-event";
 import {
   worldArticlesHref,
   type WorldArticleTopic,
@@ -37,6 +38,7 @@ export function followWithReturnPosition(
     origin.pathname + origin.search + origin.hash,
   );
   event.preventDefault();
+  notifySiteNavigation(destination.href);
   window.location.assign(destination.href);
 }
 

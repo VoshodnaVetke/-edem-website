@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { siteHref } from "../../../config/site-href";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
@@ -17,7 +17,7 @@ export default function CyberneticsAndImplantsArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="cybernetics-and-implants">
-          <p>
+          <Text variant="lead">
             Удачный протез может вернуть человеку возможность ходить, а его
             создателю — дать имя в профессии. В Эдеме, где хорошие клиники и
             современная техника доступны не всем, знание кибернетики даёт шанс
@@ -30,7 +30,7 @@ export default function CyberneticsAndImplantsArticle() {
             <a href={worldArticleHref("pompeii")}>Помпеях</a>. Теперь его
             разработки выпускают в промышленных масштабах на заводах InnovatX, а
             его основательница лично знакома с Адамом.
-          </p>
+          </Text>
           <section aria-labelledby="implant-functions">
             <Heading level={2} id="implant-functions">
               Что умеют импланты

@@ -28,6 +28,10 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+.edem-navigation__menu-toggle {
+  flex: none;
+  align-self: center;
+}
 .edem-navigation__desktop {
   display: flex;
   gap: 1.5rem;

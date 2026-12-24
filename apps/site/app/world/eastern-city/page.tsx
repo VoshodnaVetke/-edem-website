@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
 import { WorldArticleFooter } from "../WorldArticleFooter";
@@ -16,14 +16,14 @@ export default function EasternCityArticle() {
       title="Восточный город"
       intro={
         <WorldArticleReading slug="eastern-city">
-          <p>
+          <Text variant="lead">
             В Восточном городе ещё можно увидеть, что осталось от довоенной
             Азии. Здесь сохранились старые здания, статуи и памятники, а
             традиционные силуэты и узоры живут в современной уличной моде.
             Восточный занимает меньшую площадь, чем{" "}
             <a href={worldArticleHref("western-city")}>Западный город</a>, и
             заселён плотнее.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

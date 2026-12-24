@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Reading } from "@edem/ui";
+import { Heading, Reading, Text } from "@edem/ui";
 import { siteHref } from "../../../config/site-href";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
@@ -17,13 +17,13 @@ export default function HigherPathArticle() {
       title="Высший Путь"
       intro={
         <WorldArticleReading slug="higher-path">
-          <p>
+          <Text variant="lead">
             Высший Путь — государственная религия Эдема. Согласно её учению,
             Вселенная предназначила человечеству духовное, научное и
             технологическое совершенствование. Конечная цель этого развития —
             становление сверхчеловечества и освоение Галактики. Верховный
             понтифик Адам возглавляет религию и государство.
-          </p>
+          </Text>
         </WorldArticleReading>
       }
     >

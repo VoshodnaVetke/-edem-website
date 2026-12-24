@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@edem/ui";
+import { Heading, Text } from "@edem/ui";
 import { siteHref } from "../../../config/site-href";
 import { worldArticleHref } from "../../../config/world-articles";
 import styles from "../../../styles/page-layout.module.css";
@@ -17,7 +17,7 @@ export default function TechnologyTriumphCultArticle() {
     >
       <article aria-labelledby="page-title" className={styles.stack}>
         <WorldArticleReading slug="technology-triumph-cult">
-          <p>
+          <Text variant="lead">
             Культ Триумфа Технологий вырос в{" "}
             <a href={worldArticleHref("pompeii")}>Помпеях</a>, где его участники
             изготавливали и устанавливали импланты. Для Культа эта работа стала
@@ -26,7 +26,7 @@ export default function TechnologyTriumphCultArticle() {
             тела. Ещё недавно Культ работал в серой зоне. После Парада
             технологий он получил личное разрешение Адама на деятельность и
             контракт с <a href={worldArticleHref("innovatx")}>InnovatX</a>.
-          </p>
+          </Text>
           <section aria-labelledby="evolution">
             <Heading level={2} id="evolution">
               Великая эволюция

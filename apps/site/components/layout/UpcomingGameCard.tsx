@@ -1,8 +1,16 @@
 "use client";
 
-import { ButtonLink, Card, Grid, Heading, Text } from "@edem/ui";
+import {
+  ButtonLink,
+  Card,
+  GameFocusDisplay,
+  Grid,
+  Heading,
+  Text,
+} from "@edem/ui";
 import deployment from "../../config/deployment.json";
 import type { UpcomingGame } from "../../config/upcoming-game";
+import { GameTagList } from "../../app/games/GameTagList";
 import { rubles } from "../../app/order/order-pricing";
 import layout from "../../styles/page-layout.module.css";
 import styles from "./UpcomingGameCard.module.css";
@@ -14,7 +22,7 @@ export function UpcomingGameCard({ game }: { game: UpcomingGame }) {
       aria-labelledby="upcoming-game"
       className={layout.stack}
     >
-      <Card telemetry reveal={false}>
+      <Card telemetry reveal={false} className={layout.frameClearance}>
         <Grid>
           <img
             className={`edem-span--half ${styles.cover}`}
@@ -33,6 +41,10 @@ export function UpcomingGameCard({ game }: { game: UpcomingGame }) {
               {` · ${game.venue}`}
             </Text>
             <Text>{game.description}</Text>
+            {game.tagIds && game.tagIds.length > 0 && (
+              <GameTagList tagIds={game.tagIds} compact />
+            )}
+            {game.focus && <GameFocusDisplay focus={game.focus} />}
             {game.price !== undefined && (
               <Text>{game.price === 0 ? "Бесплатно" : rubles(game.price)}</Text>
             )}

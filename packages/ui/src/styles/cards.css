@@ -56,14 +56,8 @@
   color: var(--edem-color-accent-primary);
   opacity: 0;
 }
-.edem-frame__detail2 {
-  color: var(--edem-color-accent-secondary);
-  opacity: 0;
-}
 .edem-card:not(.edem-link-card):is(:focus-visible, :has(:focus-visible))
-  .edem-frame__detail,
-.edem-card:not(.edem-link-card):is(:focus-visible, :has(:focus-visible))
-  .edem-frame__detail2 {
+  .edem-frame__detail {
   opacity: 1;
 }
 .edem-link-card {
@@ -141,15 +135,12 @@
     transparent
   );
 }
-.edem-card-effects__scan {
-  inset: 0;
+.edem-frame__scan {
+  color: var(--edem-color-accent-primary);
+}
+.edem-frame__scan-band {
   opacity: 0;
-  background: linear-gradient(
-    transparent 45%,
-    rgb(37 244 255 / 18%) 50%,
-    transparent 55%
-  );
-  transform: translateY(-100%);
+  transform-box: fill-box;
 }
 .edem-card-glitch {
   position: absolute;
@@ -190,8 +181,7 @@
   transform: rotate(180deg);
 }
 @media (hover: hover) and (pointer: fine) {
-  .edem-card:not(.edem-link-card):hover .edem-frame__detail,
-  .edem-card:not(.edem-link-card):hover .edem-frame__detail2 {
+  .edem-card:not(.edem-link-card):hover .edem-frame__detail {
     opacity: 1;
   }
   .edem-card:hover .edem-card-effects__shine {
@@ -211,7 +201,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .edem-frame__detail,
-  .edem-frame__detail2,
   .edem-card-effects__shine {
     transition: opacity 1.8s ease;
   }
@@ -226,14 +215,17 @@
   .edem-card-content[data-revealed="true"] .edem-frame__border path {
     animation: edem-trace 4.3s linear backwards;
   }
-  .edem-card:is(:focus-visible, :has(:focus-visible)) .edem-card-effects__scan {
+  .edem-card:is(:focus-visible, :has(:focus-visible))
+    > .edem-card-content
+    > .edem-frame
+    .edem-frame__scan-band {
     animation: edem-scan 5.8s linear;
   }
   @media (hover: hover) and (pointer: fine) {
     .edem-link-card:hover {
       transform: translateY(-4px);
     }
-    .edem-card:hover .edem-card-effects__scan {
+    .edem-card:hover > .edem-card-content > .edem-frame .edem-frame__scan-band {
       animation: edem-scan 5.8s linear;
     }
   }

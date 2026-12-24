@@ -257,7 +257,7 @@ export default function AboutPage() {
             }) => (
               <Card
                 key={name}
-                className={`${styles.member} ${restricted ? styles.restrictedMember : ""}`}
+                className={`${styles.member} ${layout.frameClearance} ${restricted ? styles.restrictedMember : ""}`}
                 telemetry
                 frame="asym"
               >
