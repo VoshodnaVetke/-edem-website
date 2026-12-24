@@ -10,7 +10,6 @@ import {
 import {
   Button,
   ButtonLink,
-  Card,
   ControlBorder,
   Heading,
   Text,
@@ -18,6 +17,7 @@ import {
 } from "@edem/ui";
 import { PageShell } from "../../components/layout/PageShell";
 import deployment from "../../config/deployment.json";
+import { socialLinks } from "../../config/social-links";
 import { siteHref } from "../../config/site-href";
 import { extras, formats, occasions, tiers } from "./order-data";
 import {
@@ -29,6 +29,7 @@ import {
   focusDescription,
   FormatIcon,
   SelectField,
+  TimingFields,
   type OrderChoices,
 } from "./OrderFields";
 import {
@@ -47,12 +48,12 @@ import {
   ProcessAndFaq,
   Tariffs,
 } from "./OrderSections";
-import layout from "../../styles/page-layout.module.css";
 import requestForm from "../../styles/request-form.module.css";
 import styles from "./order.module.css";
 
-const frames = ["system", "asym", "double", "system"] as const;
 const telegram = "https://t.me/VoshodnaVetke";
+const contactMessage = "Здравствуйте! Хочу обсудить заказ ролевой игры.";
+const quickContact = `${telegram}?text=${encodeURIComponent(contactMessage)}`;
 
 export default function OrderPage() {
   const [choices, setChoices] = useState(emptyChoices);
@@ -110,7 +111,7 @@ export default function OrderPage() {
     const line = (label: string, value: string) =>
       value.trim() ? `${label}: ${value.trim()}` : "";
     const message = [
-      "Здравствуйте! Хочу заказать ролевую игру в «Эдеме».",
+      contactMessage,
       line("Имя", String(data.get("name") ?? "")),
       line("Телефон или Telegram", String(data.get("contact") ?? "")),
       line("Повод", occasion?.title ?? ""),
@@ -145,9 +146,13 @@ export default function OrderPage() {
   async function copyDraft() {
     try {
       await navigator.clipboard.writeText(draft);
-      setCopyStatus("Заявка скопирована.");
+      setCopyStatus(
+        "Текст скопирован. Отправьте его в Telegram. Заявка ещё не отправлена",
+      );
     } catch {
-      setCopyStatus("Выделите текст заявки и скопируйте его вручную.");
+      setCopyStatus(
+        "Выделите текст и скопируйте его вручную. Заявка ещё не отправлена.",
+      );
     }
   }
 
@@ -167,27 +172,32 @@ export default function OrderPage() {
   return (
     <PageShell
       eyebrow="Индивидуальные ролевые игры в Москве"
-      title="Ролевая игра, созданная для вас"
+      title="Ролевая игра для вашей компании"
       headerClassName={styles.hero}
-      description="Разрабатываем и проводим сюжетные ролевые игры для частных и корпоративных мероприятий. Любой сеттинг, уникальные персонажи и история, созданная специально для вашей компании."
+      description="Разрабатываем и проводим сюжетные ролевые игры для дней рождения, корпоративов и встреч с друзьями. Создаём сценарий, персонажей и игровые правила с учётом формата вашего мероприятия"
       intro={
         <>
-          <ul className={styles.keyPoints}>
-            <li>Любой сеттинг</li>
-            <li>Индивидуальный сценарий</li>
-            <li>
-              <strong className="edem-type-accent">
-                От {rubles(tiers[0].base)}
-              </strong>{" "}
-              + стоимость за участников
-            </li>
-            <li>Стандартный срок подготовки — один месяц</li>
-          </ul>
-          <div className={`${styles.heroActions} ${styles.heroCtas}`}>
-            <OrderButton onClick={showForm} />
-            <ButtonLink size="lg" href="#tariffs">
-              Рассчитать стоимость
-            </ButtonLink>
+          <div className={styles.stack}>
+            <div className={styles.heroActions}>
+              <ButtonLink
+                className={requestForm.primary}
+                href={quickContact}
+                size="lg"
+              >
+                Обсудить игру
+              </ButtonLink>
+              <ButtonLink size="lg" href="#calculator">
+                Рассчитать стоимость
+              </ButtonLink>
+            </div>
+            <Text>
+              Откроется Telegram. Дату, количество гостей и формат можно
+              обсудить в переписке
+            </Text>
+            <div className={styles.contactLinks}>
+              <a href={telegram}>Открыть Telegram без черновика</a>
+              <a href={socialLinks.vk}>Открыть сообщество ВКонтакте</a>
+            </div>
           </div>
           <figure className={styles.heroPhoto}>
             <img
@@ -202,11 +212,22 @@ export default function OrderPage() {
         </>
       }
     >
+      <section aria-labelledby="deliverables-title" className={styles.stack}>
+        <Heading id="deliverables-title">Что получает ваша компания</Heading>
+        <Text>
+          Мы разрабатываем сценарий, персонажей и правила, готовим игровые
+          материалы и реквизит по выбранному тарифу и проводим игру.
+        </Text>
+        <ButtonLink href={siteHref("/games")}>
+          Посмотреть примеры наших работ
+        </ButtonLink>
+      </section>
+
       <section aria-labelledby="occasions-title" className={styles.stack}>
-        <Heading id="occasions-title">Любой повод для новой истории</Heading>
+        <Heading id="occasions-title">Поводы для игры</Heading>
         <div className={styles.four}>
-          {occasions.map(({ id, title, text }, index) => (
-            <Card key={id} frame={frames[index]} telemetry reveal={false}>
+          {occasions.map(({ id, title, text }) => (
+            <article key={id} className={styles.panel}>
               <div className={styles.stack}>
                 <Heading level={3}>{title}</Heading>
                 {id === "birthday" && (
@@ -216,13 +237,13 @@ export default function OrderPage() {
                 )}
                 <Text>{text}</Text>
                 <OrderButton
-                  label={`Заказать игру — повод «${title}»`}
+                  label={`Подготовить черновик — повод «${title}»`}
                   onClick={(event) =>
                     showForm(event, { key: "occasion", value: id })
                   }
                 />
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </section>
@@ -242,9 +263,6 @@ export default function OrderPage() {
             </li>
           ))}
         </ul>
-        <ButtonLink href={siteHref("/games")}>
-          Посмотреть примеры наших работ
-        </ButtonLink>
       </section>
 
       <Tariffs
@@ -266,55 +284,46 @@ export default function OrderPage() {
           стоимость разработки и проведения.
         </Text>
         <div className={styles.calculator}>
-          <Card
-            frame="system"
-            telemetry
-            reveal={false}
-            className={layout.frameClearance}
+          <article
+            className={`${styles.panel} ${styles.stack}`}
+            data-framed-copy
           >
-            <div className={styles.stack}>
-              <Heading level={3}>Параметры мероприятия</Heading>
-              <EventFields
-                choices={choices}
-                update={update}
-                today={today}
-                calculator
-              />
-              {today && choices.date && choices.date < today && (
-                <Text>Выберите дату сегодня или позже.</Text>
-              )}
-              <label className={styles.check}>
-                <input
-                  type="checkbox"
-                  checked={choices.returning}
-                  onChange={(event) =>
-                    update("returning", event.target.checked)
-                  }
+            <Heading level={3}>Участники и тариф</Heading>
+            <EventFields choices={choices} update={update} calculator />
+            <details className={styles.details}>
+              <summary>Дополнительные настройки расчёта</summary>
+              <div className={styles.stack}>
+                <TimingFields choices={choices} update={update} today={today} />
+                {today && choices.date && choices.date < today && (
+                  <Text>Выберите дату сегодня или позже.</Text>
+                )}
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={choices.returning}
+                    onChange={(event) =>
+                      update("returning", event.target.checked)
+                    }
+                  />
+                  Повторный заказ
+                </label>
+                <TextField
+                  label="Промокод"
+                  value={choices.promo}
+                  onChange={(event) => update("promo", event.target.value)}
                 />
-                Повторный заказ
-              </label>
-              <TextField
-                label="Промокод"
-                value={choices.promo}
-                onChange={(event) => update("promo", event.target.value)}
-              />
-              <Text>
-                Промокод, повторный заказ и накопленную реферальную скидку
-                подтверждает мастерская.{" "}
-                <a href="#discounts-title">Как получить скидку</a>
-              </Text>
-              <ExtraFields choices={choices} update={update} tier={tier} />
-              <Text>
-                Возможность проведения мероприятия для выбранного количества
-                участников подтверждает мастерская.
-              </Text>
-            </div>
-          </Card>
-          <Card
-            frame="system"
-            telemetry
-            reveal={false}
-            className={styles.resultCard}
+                <Text>
+                  Промокод, повторный заказ и накопленную реферальную скидку
+                  подтверждает мастерская.{" "}
+                  <a href="#discounts-title">Как получить скидку</a>
+                </Text>
+                <ExtraFields choices={choices} update={update} tier={tier} />
+              </div>
+            </details>
+          </article>
+          <article
+            className={`${styles.panel} ${styles.resultCard}`}
+            data-framed-copy
           >
             <div className={styles.stack}>
               <Heading level={3}>Предварительная стоимость</Heading>
@@ -416,13 +425,17 @@ export default function OrderPage() {
                   <Text>{nextTier.features.slice(0, 3).join(" ")}</Text>
                 </div>
               )}
+              <Text>
+                Расчёт предварительный. Доплаты за услуги вне тарифа
+                согласовываются отдельно.
+              </Text>
               <OrderButton
                 onClick={(event) =>
                   showForm(event, { key: "tier", value: tier.id })
                 }
               />
             </div>
-          </Card>
+          </article>
         </div>
       </section>
 
@@ -435,7 +448,16 @@ export default function OrderPage() {
           Расскажите о мероприятии. Мы обсудим идею, формат и итоговую
           стоимость.
         </Text>
-        <OrderButton onClick={showForm} />
+        <div className={styles.heroActions}>
+          <ButtonLink
+            href={quickContact}
+            className={requestForm.primary}
+            size="lg"
+          >
+            Обсудить игру
+          </ButtonLink>
+          <OrderButton onClick={showForm} />
+        </div>
       </section>
 
       <dialog
@@ -450,14 +472,14 @@ export default function OrderPage() {
         <div className={`edem-dialog__body ${requestForm.body}`}>
           <div className={styles.stack}>
             <div className={requestForm.header}>
-              <Heading id="request-title">Создадим вашу историю</Heading>
+              <Heading id="request-title">Черновик для Telegram</Heading>
               <Button size="sm" onClick={() => requestDialog.current?.close()}>
                 Закрыть
               </Button>
             </div>
             <Text id="request-intro">
-              Расскажите о вашем мероприятии. Мы обсудим детали, предложим
-              концепцию и согласуем итоговую стоимость.
+              Заполните только те поля, которые хотите включить в сообщение.
+              Сайт подготовит текст на этой странице.
             </Text>
             <form
               className={styles.stack}
@@ -469,19 +491,11 @@ export default function OrderPage() {
               }}
             >
               <div className={styles.fields}>
-                <TextField
-                  label="Имя"
-                  name="name"
-                  autoComplete="name"
-                  required
-                />
-                <TextField
-                  label="Телефон или Telegram"
-                  name="contact"
-                  required
-                />
+                <TextField label="Имя" name="name" autoComplete="name" />
+                <TextField label="Телефон или Telegram" name="contact" />
               </div>
-              <EventFields choices={choices} update={update} today={today} />
+              <EventFields choices={choices} update={update} />
+              <TimingFields choices={choices} update={update} today={today} />
               <details className={styles.details}>
                 <summary>Параметры игры</summary>
                 <div className={styles.stack}>
@@ -524,35 +538,34 @@ export default function OrderPage() {
                   <ControlBorder />
                 </span>
               </label>
-              <label className={styles.check}>
-                <input type="checkbox" required />
-                Согласен на обработку указанных данных для связи по заявке после
-                её отправки.
-              </label>
+              <Text>
+                Если вы укажете контактные данные и отправите сообщение,
+                мастерская будет использовать их для связи по вашему запросу.
+              </Text>
               <div className={styles.stack}>
                 <Text>
-                  После заполнения скопируйте готовую заявку и отправьте её в
-                  Telegram.
+                  Скопируйте черновик, вставьте его в Telegram и отправьте
+                  самостоятельно.
                 </Text>
                 <Button type="submit" size="lg" className={requestForm.primary}>
-                  Подготовить заявку
+                  Подготовить текст
                 </Button>
               </div>
             </form>
             {draft && (
               <div className={styles.upgrade}>
                 <Text role="status">
-                  Заявка готова для отправки в Telegram.
+                  Текст готов к копированию. Заявка ещё не отправлена.
                 </Text>
                 <label className={requestForm.field}>
-                  Текст заявки
+                  Текст черновика
                   <span className={requestForm.control}>
                     <textarea readOnly value={draft} rows={8} />
                     <ControlBorder />
                   </span>
                 </label>
                 <div className={styles.heroActions}>
-                  <Button onClick={copyDraft}>Скопировать заявку</Button>
+                  <Button onClick={copyDraft}>Скопировать текст</Button>
                   <ButtonLink
                     href={telegram}
                     target="_blank"

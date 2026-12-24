@@ -168,9 +168,8 @@ export function SelectField({
 export function EventFields({
   choices,
   update,
-  today,
   calculator = false,
-}: ChoiceProps & { today: string; calculator?: boolean }) {
+}: ChoiceProps & { calculator?: boolean }) {
   return (
     <div className={styles.fields}>
       <TextField
@@ -181,6 +180,29 @@ export function EventFields({
         value={choices.participants}
         onChange={(event) => update("participants", event.target.value)}
       />
+      <SelectField
+        label="Тариф"
+        value={choices.tier || (calculator ? tiers[0].id : "")}
+        onChange={(value) => update("tier", value)}
+      >
+        {!calculator && <option value="">Не выбран</option>}
+        {tiers.map(({ id, name }) => (
+          <option key={id} value={id}>
+            {name}
+          </option>
+        ))}
+      </SelectField>
+    </div>
+  );
+}
+
+export function TimingFields({
+  choices,
+  update,
+  today,
+}: ChoiceProps & { today: string }) {
+  return (
+    <div className={styles.fields}>
       <TextField
         label="Желаемая дата"
         type="date"
@@ -197,18 +219,6 @@ export function EventFields({
         {occasions.map(({ id, title }) => (
           <option key={id} value={id}>
             {title}
-          </option>
-        ))}
-      </SelectField>
-      <SelectField
-        label="Тариф"
-        value={choices.tier || (calculator ? tiers[0].id : "")}
-        onChange={(value) => update("tier", value)}
-      >
-        {!calculator && <option value="">Не выбран</option>}
-        {tiers.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name}
           </option>
         ))}
       </SelectField>

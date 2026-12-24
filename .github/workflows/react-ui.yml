@@ -22,6 +22,8 @@ jobs:
         env:
           EDEM_HOME_BASE_URL: ${{ github.head_ref == 'codex/commercial-home' && 'https://voshodnavetke.github.io/-edem-website/' || '' }}
           EDEM_HOME_BASE_REVISION: ${{ github.event.pull_request.base.sha }}
+          EDEM_ORDER_BASE_URL: ${{ github.head_ref == 'codex/commercial-order' && 'https://voshodnavetke.github.io/-edem-website/order/' || '' }}
+          EDEM_ORDER_BASE_REVISION: ${{ github.event.pull_request.base.sha }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
