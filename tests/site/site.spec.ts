@@ -938,7 +938,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".site-progress-impulse")).toHaveCount(0);
     await page
       .getByRole("main")
-      .getByRole("link", { name: "Наши игры", exact: true })
+      .getByRole("link", { name: "Все прошедшие игры", exact: true })
       .click();
     await expect(page).toHaveURL(
       (url) => url.pathname === exportedPath("/games"),
@@ -1105,7 +1105,7 @@ for (const motion of ["no-preference", "reduce"] as const) {
     });
     const click = page
       .getByRole("main")
-      .getByRole("link", { name: "Наши игры", exact: true })
+      .getByRole("link", { name: "Все прошедшие игры", exact: true })
       .click();
     try {
       expect((await started).text()).toBe(
