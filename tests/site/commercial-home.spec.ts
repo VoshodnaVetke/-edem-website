@@ -49,7 +49,7 @@ test("commercial homepage reflows and keeps its actions readable", async ({
           expect(box.y + box.height).toBeLessThan(imageTop);
         }
       }
-      await zoom.evaluate((node) => node.remove());
+      await zoom.evaluate((node) => node.parentNode?.removeChild(node));
     }
   }
 
